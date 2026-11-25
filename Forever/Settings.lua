@@ -206,6 +206,11 @@ local function tabsPage(page)
     iconPicker(page, wt.ProfessionIcon)
     checkbox(page, wt.L.HIDE_PROFESSION_TAB, function() return WT_HideProfessionTab == true end,
         function(hidden) wt.MoveProfessionTab(hidden and "hide" or "show") end)
+    local pins = wt.RecipeSources.Pins
+    dropdown(page, wt.L.RECIPE_SOURCE_PIN_SIZE, function() return pins.Scale() * 100 .. "%" end,
+        function(_, menu) pins.GenerateSizeMenu(menu) end)
+    dropdown(page, wt.L.RECIPE_SOURCE_MINIMAP_PIN_SIZE, function() return pins.MinimapScale() * 100 .. "%" end,
+        function(_, menu) pins.GenerateMinimapSizeMenu(menu) end)
     heading(page, wt.L.SETTINGS_MINIMAP)
     checkbox(page, wt.L.HIDE_MINIMAP_ICON, function() return WT_Minimap and WT_Minimap.hide == true end,
         function(hidden) wt.SetMinimapHidden(hidden) end)

@@ -1,0 +1,300 @@
+local _, wt = ...
+local RS = wt.RecipeSources
+local colors, fonts = RS.Style.colors, RS.Style.fonts
+
+local HEADER, FOOTER, INDENT = 94, 48, 12
+local heights = {section = 24, entry = 40, line = 22, position = 18}
+local frame
+
+local function text(parent, font)
+    local label = parent:CreateFontString(nil, "OVERLAY", font)
+    label:SetJustifyH("LEFT")
+    label:SetWordWrap(false)
+    return label
+end
+
+local function rule(parent)
+    local line = parent:CreateTexture(nil, "ARTWORK")
+    line:SetHeight(1)
+    line:SetColorTexture(unpack(colors.rule))
+    return line
+end
+
+local function visibleHeight()
+    local height = 0
+    for _, node in frame.provider:Enumerate(nil, nil, true) do height = height + heights[node:GetData().kind] end
+    return height
+end
+
+local function resize()
+    frame:SetHeight(math.min(HEADER + visibleHeight() + FOOTER, math.min(700, UIParent:GetHeight() - 140)))
+end
+
+local function setToggle(row, node)
+    local expandable = node:GetData().children ~= nil
+    row.toggle:SetShown(expandable)
+    if expandable then
+        row.toggle:SetTexture(node:IsCollapsed() and "Interface\\Buttons\\UI-PlusButton-Up"
+            or "Interface\\Buttons\\UI-MinusButton-Up")
+    end
+end
+
+local function onClick(row)
+    local node = row:GetElementData()
+    if not node:GetData().children then return end
+    node:SetCollapsed(not node:IsCollapsed())
+    setToggle(row, node)
+    resize()
+end
+
+local function truncated(label) return label:IsShown() and label:IsTruncated() end
+
+local function onEnter(row)
+    if not truncated(row.name) and not truncated(row.detail) then return end
+    GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
+    GameTooltip:SetText(row.name:GetText(), 1, 1, 1)
+    if row.detail:IsShown() then GameTooltip:AddLine(row.detail:GetText(), 1, 1, 1) end
+    GameTooltip:Show()
+end
+
+local function onLeave(row)
+    if GameTooltip:IsOwned(row) then GameTooltip:Hide() end
+end
+
+local function mapShown(data)
+    local source, place = RS.MapPane.Shown()
+    return source == data.source and place == data.place
+end
+
+local function showButtonTooltip(button)
+    GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
+    GameTooltip:SetText(button.tooltip)
+    GameTooltip:Show()
+end
+
+local function setState(button, active, tooltip)
+    button.Active:SetShown(active)
+    button.tooltip = tooltip
+    if GameTooltip:IsOwned(button) then showButtonTooltip(button) end
+end
+
+local function refresh(row)
+    local data = row.data
+    if not (data and data.place) then return end
+    local shown = mapShown(data)
+    setState(row.mapButton, shown, shown and wt.L.RECIPE_SOURCE_HIDE_MAP or wt.L.RECIPE_SOURCE_SHOW_MAP)
+    local pin = RS.Pins.Find(frame.current.recipe.spell, data.place)
+    setState(row.pinButton, pin ~= nil, pin and wt.L.RECIPE_SOURCE_UNPIN or wt.L.RECIPE_SOURCE_PIN)
+    row.name:SetTextColor(unpack(pin and pin.color or colors[data.color or "text"]))
+end
+
+local function refreshAll() frame.scroll:ForEachFrame(refresh) end
+
+local function texture(button, layer, sublevel, path, size, x, y, relativeTo)
+    local result = button:CreateTexture(nil, layer, nil, sublevel)
+    result:SetTexture(path)
+    result:SetSize(size, size)
+    result:SetPoint("TOPLEFT", relativeTo or button, "TOPLEFT", x, y)
+    return result
+end
+
+-- the art of WorldMapTrackingPinButtonTemplate (Blizzard_WorldMap/Blizzard_WorldMapTemplates.xml)
+-- inheriting it would bring Blizzard's waypoint click handler
+local function button(row, atlas, onButtonClick)
+    local result = CreateFrame("Button", nil, row)
+    result:SetSize(32, 32)
+    result:SetScale(0.75)
+    texture(result, "BACKGROUND", 0, "Interface\\Minimap\\UI-Minimap-Background", 25, 3, -4)
+    local icon = result:CreateTexture(nil, "ARTWORK")
+    icon:SetAtlas(atlas)
+    icon:SetSize(20, 20)
+    icon:SetPoint("TOPLEFT", 7, -6)
+    local border = texture(result, "OVERLAY", 1, "Interface\\Minimap\\MiniMap-TrackingBorder", 54, 0, 0)
+    result.Active = texture(result, "OVERLAY", 2, "Interface\\Minimap\\UI-Minimap-ZoomButton-Toggle", 37, -2, 1, border)
+    result.Active:SetBlendMode("ADD")
+    result.Active:Hide()
+    result:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight", "ADD")
+    result:SetScript("OnClick", function() onButtonClick(row.data) end)
+    result:SetScript("OnEnter", showButtonTooltip)
+    result:SetScript("OnLeave", onLeave)
+    return result
+end
+
+local function toggleMap(data)
+    if mapShown(data) then
+        RS.MapPane.Hide()
+    else
+        RS.MapPane.Show(frame, data.source, data.place, frame.current.name)
+    end
+    refreshAll()
+end
+
+local function togglePin(data)
+    RS.Pins.Toggle(frame.current.recipe.spell, data.source, data.place)
+end
+
+-- every kind shares one frame type, so each row gets every part and shows what its kind needs
+local function prepare(row, node, font)
+    if not row.name then
+        row.toggle = row:CreateTexture(nil, "ARTWORK")
+        row.toggle:SetSize(14, 14)
+        row.toggle:SetPoint("RIGHT", -4, 0)
+        row.name, row.detail = text(row, font), text(row, fonts.text)
+        row.top, row.bottom = rule(row), rule(row)
+        row.top:SetPoint("TOPLEFT"); row.top:SetPoint("TOPRIGHT")
+        row.bottom:SetPoint("BOTTOMLEFT"); row.bottom:SetPoint("BOTTOMRIGHT")
+        row:SetScript("OnClick", onClick)
+        row:SetScript("OnEnter", onEnter)
+        row:SetScript("OnLeave", onLeave)
+        row:SetScript("OnHide", onLeave)
+        row.pinButton = button(row, "Waypoint-MapPin-Untracked", togglePin)
+        row.mapButton = button(row, "common-search-magnifyingglass", toggleMap)
+        row.pinButton:SetPoint("RIGHT", row.toggle, "LEFT", -4, 0)
+        row.mapButton:SetPoint("RIGHT", row.pinButton, "LEFT", -2, 0)
+    end
+    local data = node:GetData()
+    row.data = data
+    row.pinButton:SetShown(data.place ~= nil)
+    row.mapButton:SetShown(data.place ~= nil)
+    row.edge = data.place and row.mapButton or row.toggle
+    row.name:SetFontObject(font)
+    row.name:SetText(data.text)
+    row.name:SetTextColor(unpack(colors[data.color or "text"]))
+    row.name:ClearAllPoints()
+    row.detail:ClearAllPoints()
+    row.detail:Hide()
+    row.top:Hide()
+    row.bottom:Hide()
+    setToggle(row, node)
+    return data
+end
+
+local function oneLine(row, data)
+    row.name:SetPoint("LEFT", 4, 0)
+    row.name:SetPoint("RIGHT", row.edge, "LEFT", -4, 0)
+    refresh(row)
+    return data
+end
+
+local factories = {
+    section = function(row, node)
+        local data = oneLine(row, prepare(row, node, fonts.title))
+        row.top:Show()
+        row.bottom:Show()
+        return data
+    end,
+    entry = function(row, node)
+        local data = prepare(row, node, fonts.text)
+        row.name:SetPoint("TOPLEFT", 4, -5)
+        row.name:SetPoint("RIGHT", row.edge, "LEFT", -4, 0)
+        row.detail:SetPoint("TOPLEFT", row.name, "BOTTOMLEFT", 0, -4)
+        row.detail:SetPoint("RIGHT", row.edge, "LEFT", -4, 0)
+        row.detail:SetText(data.detail)
+        row.detail:SetTextColor(unpack(colors.text))
+        row.detail:Show()
+        refresh(row)
+    end,
+    line = function(row, node) oneLine(row, prepare(row, node, fonts.text)) end,
+    position = function(row, node) oneLine(row, prepare(row, node, fonts.small)) end,
+}
+
+local function create()
+    frame = CreateFrame("Frame", "WhatsTrainingRecipeSources", UIParent, "UIPanelDialogTemplate")
+    frame:SetSize(345, 400)
+    frame:SetPoint("CENTER", 0, 30)
+    frame:SetClampedToScreen(true)
+    frame:SetMovable(true)
+    frame:EnableMouse(true)
+    frame:RegisterForDrag("LeftButton")
+    frame:SetScript("OnDragStart", frame.StartMoving)
+    frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
+    RS.Style.SkinDialog(frame)
+    tinsert(UISpecialFrames, frame:GetName())
+
+    -- the quest log's settings cog
+    local cog = CreateFrame("DropdownButton", nil, frame, "UIPanelIconDropdownButtonTemplate")
+    cog:SetPoint("TOP", _G[frame:GetName() .. "Close"], "BOTTOM", 0, 0)
+    cog:SetupMenu(function(_, menu)
+        menu:CreateTitle(wt.L.RECIPE_SOURCE_PIN_SIZE)
+        RS.Pins.GenerateSizeMenu(menu)
+        menu:CreateDivider()
+        menu:CreateTitle(wt.L.RECIPE_SOURCE_MINIMAP_PIN_SIZE)
+        RS.Pins.GenerateMinimapSizeMenu(menu)
+    end)
+
+    frame.icon = frame:CreateTexture(nil, "ARTWORK")
+    frame.icon:SetSize(36, 36)
+    frame.icon:SetPoint("TOPLEFT", 18, -36)
+    frame.recipeName = text(frame, fonts.title)
+    frame.recipeName:SetPoint("TOPLEFT", 66, -40)
+    frame.recipeName:SetPoint("RIGHT", cog, "LEFT", -4, 0)
+    frame.profession = text(frame, fonts.text)
+    frame.profession:SetPoint("TOPLEFT", frame.recipeName, "BOTTOMLEFT", 0, -6)
+    frame.profession:SetPoint("RIGHT", -16, 0)
+    frame.profession:SetTextColor(unpack(colors.text))
+    local headerRule, footerRule = rule(frame), rule(frame)
+    headerRule:SetPoint("TOPLEFT", 16, -86)
+    headerRule:SetPoint("TOPRIGHT", -16, -86)
+    footerRule:SetPoint("BOTTOMLEFT", 16, 40)
+    footerRule:SetPoint("BOTTOMRIGHT", -16, 40)
+
+    local scroll = CreateFrame("Frame", nil, frame, "WowScrollBoxList")
+    frame.scroll = scroll
+    scroll:SetPoint("TOPLEFT", 16, -HEADER)
+    scroll:SetPoint("BOTTOMRIGHT", -30, FOOTER)
+    local scrollbar = CreateFrame("EventFrame", nil, frame, "MinimalScrollBar")
+    scrollbar:SetPoint("TOPLEFT", scroll, "TOPRIGHT", 6, 0)
+    scrollbar:SetPoint("BOTTOMLEFT", scroll, "BOTTOMRIGHT", 6, 0)
+    local view = CreateScrollBoxListTreeListView(0, 0, 0, 0, 0, 0)
+    view:SetElementIndentCalculator(function(node) return node:GetData().depth * INDENT end)
+    view:SetElementExtentCalculator(function(_, node) return heights[node:GetData().kind] end)
+    view:SetElementFactory(function(factory, node) factory("Button", factories[node:GetData().kind]) end)
+    view:SetElementResetter(onLeave)
+    ScrollUtil.InitScrollBoxListWithScrollBar(scroll, scrollbar, view)
+
+    local close = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
+    close:SetSize(96, 22)
+    close:SetText(CLOSE)
+    close:SetPoint("BOTTOM", 0, 10)
+    close:SetScript("OnClick", function() frame:Hide() end)
+    RS.Pins.Subscribe(refreshAll)
+end
+
+local function insert(parent, nodes, depth)
+    for _, data in ipairs(nodes) do
+        data.depth = depth
+        local node = parent:Insert(data)
+        if data.children then
+            insert(node, data.children, depth + 1)
+            if data.collapsed then node:SetCollapsed(true, false, true) end
+        end
+    end
+end
+
+function RS.Show(row)
+    local loaded, reason = RS.Load()
+    if not loaded then
+        print(string.format(wt.L.RECIPE_SOURCE_LOAD_FAILED, reason and _G["ADDON_" .. reason] or reason or UNKNOWN))
+        return
+    end
+    if not frame then create() end
+    -- the shown map belongs to the previous recipe's rows
+    RS.MapPane.Hide()
+    local model = RS.Model.Build(row)
+    frame.current = row
+    frame:SetWidth(model.width)
+    frame.Title:SetText(model.title or wt.L.RECIPE_SOURCES)
+    frame.icon:SetTexture(row.icon)
+    frame.recipeName:SetText(row.name)
+    frame.profession:SetText(row.requiredSkill
+        and string.format(wt.L.RECIPE_SOURCE_PROFESSION, row.profession, row.requiredSkill) or row.profession)
+    local provider = CreateTreeDataProvider()
+    insert(provider, model.nodes, 0)
+    frame.provider = provider
+    frame.scroll:SetDataProvider(provider)
+    frame:SetFrameStrata(wt.ControllerFrame and wt.ControllerFrame:IsShown() and "TOOLTIP" or "DIALOG")
+    frame:Show()
+    frame:Raise()
+    resize()
+    return frame
+end

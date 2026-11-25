@@ -104,6 +104,7 @@ local function categoryFor(recipe, required, skill, level, reputationMet)
 end
 
 local function sourceFaction(recipe, sources)
+    if wt.gameVersion == "forever" then return recipe.sourceFaction end
     local faction = recipe.side
     for _, source in ipairs(sources) do
         if source ~= "quest" and source ~= "vendor" then return end
@@ -120,23 +121,33 @@ local function sourceFaction(recipe, sources)
     return faction
 end
 
--- drops quest/vendor sources if every location belongs to another faction
+-- forever recipes carry a faction summary, era and tbc a faction per location
+local function usableForFaction(playerFaction, faction, locations)
+    if faction then return playerFaction == faction end
+    if not locations or #locations == 0 then return true end
+    for _, location in ipairs(locations) do
+        if not location.faction or location.faction == playerFaction then return true end
+    end
+    return false
+end
+
+-- drops quest/vendor sources that only another faction can use
 local function usableSources(recipe, sources, playerFaction)
+    if #sources < 2 then return sources end
     local usable = {}
     for _, source in ipairs(sources) do
-        local locations = (source == "quest" or source == "vendor")
-            and recipe[source == "quest" and "quests" or "vendors"]
-        local keep = not locations or #locations == 0
-        for _, location in ipairs(locations or {}) do
-            if not location.faction or location.faction == playerFaction then keep = true end
+        local keep = true
+        if source == "quest" then
+            keep = usableForFaction(playerFaction, recipe.questFaction, recipe.quests)
+        elseif source == "vendor" then
+            keep = usableForFaction(playerFaction, recipe.vendorFaction, recipe.vendors)
         end
         if keep then tinsert(usable, source) end
     end
     return (#usable == #sources or #usable == 0) and sources or usable
 end
 
--- returns the row and its category, or nil when the recipe is hidden
-local function rowFor(recipe, skill, id)
+function wt.RecipeName(recipe)
     local info = C_Spell.GetSpellInfo(recipe.spell)
     if not info and requested[recipe.spell] == nil then
         requested[recipe.spell] = true
@@ -146,6 +157,12 @@ local function rowFor(recipe, skill, id)
     local rank = recipe.rank and C_Spell.GetSpellSubtext(recipe.spell)
     if recipe.rank and (not rank or rank == "") then rank = wt.L[recipe.rank] or recipe.rank end
     if rank and rank ~= "" then name = string.format(wt.L.NAME_WITH_RANK, name, rank) end
+    return name, rank, info
+end
+
+-- returns the row and its category, or nil when the recipe is hidden
+local function rowFor(recipe, skill, id)
+    local name, rank, info = wt.RecipeName(recipe)
     local playerFaction = UnitFactionGroup("player")
     local allSources, labels = wt.GetRecipeSources(recipe), {}
     local sources = usableSources(recipe, allSources, playerFaction)

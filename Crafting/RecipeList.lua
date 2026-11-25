@@ -21,27 +21,6 @@ local function label(parent, font)
     return text
 end
 
-local function addSourceZones(tooltip, locations, format)
-    local zones, seen = {}, {}
-    local faction = UnitFactionGroup("player")
-    local function addArea(area)
-        local zone = area and area > 0 and C_Map.GetAreaInfo(area)
-        if zone and zone ~= "" and not seen[zone] then
-            seen[zone] = true
-            tinsert(zones, zone)
-        end
-    end
-    for _, location in ipairs(locations or {}) do
-        if not location.faction or location.faction == faction then
-            addArea(location.area)
-            for _, area in ipairs(location.areas or {}) do addArea(area) end
-        end
-    end
-    if #zones > 0 then
-        tooltip:AddLine(string.format(format, table.concat(zones, ", ")), 0.8, 0.8, 0.8, true)
-    end
-end
-
 local function addRecipeTooltip(view, tooltip, tooltipData)
     local row = view.tooltipRow
     if tooltip ~= GameTooltip or not row or not tooltip:IsOwned(row) then return end
@@ -53,8 +32,6 @@ local function addRecipeTooltip(view, tooltip, tooltipData)
     if data.otherFactionSource then
         tooltip:AddLine(string.format(wt.L.OBTAINED_FROM, wt.L[data.otherFactionSource]), 0.8, 0.8, 0.8, true)
     end
-    addSourceZones(tooltip, data.recipe.quests, wt.L.QUEST_STARTS_IN)
-    addSourceZones(tooltip, data.recipe.vendors, wt.L.SOLD_IN)
     if data.category == Category.MISSING and data.requirement then tooltip:AddLine(data.requirement, 1, 0, 0) end
     if data.reputationRequirement then
         if data.reputationMet then
@@ -93,6 +70,50 @@ local function layoutRow(row)
         cell:SetPoint("LEFT", row, "LEFT", width * columns[j] + inset, 0)
         cell:SetWidth(math.max(1, width * (columns[j + 1] - columns[j]) - inset - 4))
     end
+    local sources, source = wt.RecipeSources, row.cells[3]
+    local hasSource = sources and sources.CanShow(data.recipe.spell)
+    row.sourceLink:SetShown(hasSource)
+    if hasSource then
+        source:SetTextColor(unpack(sources.Style.colors.heading))
+        row.sourceLink:SetPoint("LEFT", source, "LEFT")
+        row.sourceLink:SetSize(math.max(1, math.min(source:GetStringWidth(), width * (columns[4] - columns[3]) - 8)),
+            row:GetHeight())
+    else
+        source:SetTextColor(1, 1, 1)
+    end
+end
+
+-- the source text links to the recipe sources popup
+-- other clicks and hovers act on the row
+local function createSourceLink(row)
+    local link = CreateFrame("Button", nil, row)
+    link:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    link.underline = link:CreateTexture(nil, "OVERLAY")
+    link.underline:SetPoint("TOPLEFT", row.cells[3], "BOTTOMLEFT", 0, -1)
+    link.underline:SetPoint("RIGHT", link, "RIGHT")
+    link.underline:SetHeight(1)
+    link.underline:Hide()
+    link:SetScript("OnClick", function(_, button)
+        if button == "LeftButton" and not IsControlKeyDown() and not IsShiftKeyDown() then
+            wt.RecipeSources.Show(row.data)
+        else
+            row:GetScript("OnClick")(row, button)
+        end
+    end)
+    link:SetScript("OnEnter", function()
+        local color = wt.RecipeSources.Style.colors.heading
+        link.underline:SetColorTexture(color[1], color[2], color[3])
+        link.underline:Show()
+        row:LockHighlight()
+        row:GetScript("OnEnter")(row)
+    end)
+    link:SetScript("OnLeave", function()
+        link.underline:Hide()
+        row:UnlockHighlight()
+        row:GetScript("OnLeave")(row)
+    end)
+    link:Hide()
+    row.sourceLink = link
 end
 
 local function updateSeparator(row, node)
@@ -125,6 +146,7 @@ local function createRow(view, row)
     separator:SetHeight(1)
     separator:SetColorTexture(1, 1, 1, 0.08)
     row.separator = separator
+    createSourceLink(row)
     row:SetScript("OnSizeChanged", layoutRow)
     row:SetScript("OnEnter", function(self)
         local data = self.data

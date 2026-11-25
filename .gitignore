@@ -1,4 +1,5 @@
 .release/
 beta.sh
 .vscode/
+recipe-tools/
 RecipeSourceData/

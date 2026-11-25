@@ -1,0 +1,23 @@
+## Interface: 20506, 16001, 11509
+## Title: What's Training? - Recipe Sources
+## Notes: Recipe source data for What's Training?, loaded on demand.
+## Version: @project-version@
+## Author: Sveng
+## Dependencies: WhatsTraining
+## LoadOnDemand: 1
+## Group: WhatsTraining
+## AllowLoadGameType: camelot
+
+Data.lua
+FirstAid.lua
+Mining.lua
+Cooking.lua
+Skinning.lua
+Herbalism.lua
+Blacksmithing.lua
+Fishing.lua
+Alchemy.lua
+Leatherworking.lua
+Tailoring.lua
+Enchanting.lua
+Engineering.lua

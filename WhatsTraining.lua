@@ -144,16 +144,14 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         end
         ignoreStore:MigrateOrUse(WT_IgnoredSpells)
         if wt.gameVersion == "forever" then
-            if WT_Crafting == nil then
-                WT_Crafting = {
-                    selectedProfessions = {},
-                    selectedSources = {trainer = true, vendor = true, quest = true, drop = false, crafted = false,
-                        world_object = false},
-                    settings = {showReputationRecipes = false, showMerchantsFavorRecipes = false,
-                        showOtherFactionRecipes = false},
-                    expandedProfessions = {{}, {}, {}, {}, {}},
-                }
-            end
+            -- filled per key: wt.RecipeSources.Pins.Settings may create WT_Crafting first
+            WT_Crafting = WT_Crafting or {}
+            WT_Crafting.selectedProfessions = WT_Crafting.selectedProfessions or {}
+            WT_Crafting.selectedSources = WT_Crafting.selectedSources or {trainer = true, vendor = true, quest = true,
+                drop = false, crafted = false, world_object = false}
+            WT_Crafting.settings = WT_Crafting.settings or {showReputationRecipes = false,
+                showMerchantsFavorRecipes = false, showOtherFactionRecipes = false}
+            WT_Crafting.expandedProfessions = WT_Crafting.expandedProfessions or {{}, {}, {}, {}, {}}
             if wt.AttachCrafting then wt.AttachCrafting() end
         end
         if WT_LearnedPetAbilities == nil then
