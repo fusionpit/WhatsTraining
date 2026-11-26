@@ -165,3 +165,20 @@ function wt.PaintCraftingHeader(title, portrait, window)
 end
 
 wt.Theme = parchment
+
+-- a 1px line that stays one physical pixel at any UI scale
+function wt.PixelLine(parent, layer)
+    local line = parent:CreateTexture(nil, layer)
+    line:SetRoundLayoutToNearestPixel(true)
+    line:SetHeight(1)
+    line:SetSnapToPixelGrid(false)
+    line:SetTexelSnappingBias(0)
+    return line
+end
+
+-- ProfessionsRecipeListCategoryTemplate as a plain collapsible header
+function wt.SetCategoryHeader(button, text, isCollapsed)
+    button.RankBar:Hide()
+    button:SetHeaderText(text)
+    button:UpdateCollapsedState(isCollapsed)
+end

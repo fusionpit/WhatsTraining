@@ -210,7 +210,7 @@ function Model.Build(row)
             children = {{kind = "line", text = L.RECIPE_SOURCE_DETAILS_UNKNOWN, color = "muted"}}
         end
         if children then
-            nodes[#nodes + 1] = {kind = "section", text = L["RECIPE_SOURCE_SECTION_" .. key:upper()], color = "heading",
+            nodes[#nodes + 1] = {kind = "section", text = L["RECIPE_SOURCE_SECTION_" .. key:upper()],
                 children = children, collapsed = alternatives and key == "trainers"}
             longest = math.max(longest, #children)
             questsShown = questsShown or key == "quests"

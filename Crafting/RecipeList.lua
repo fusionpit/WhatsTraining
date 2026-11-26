@@ -74,10 +74,12 @@ local function layoutRow(row)
     local hasSource = sources and sources.CanShow(data.recipe.spell)
     row.sourceLink:SetShown(hasSource)
     if hasSource then
-        source:SetTextColor(unpack(sources.Style.colors.heading))
+        local heading = sources.Style.colors.heading
+        source:SetTextColor(unpack(heading))
         row.sourceLink:SetPoint("LEFT", source, "LEFT")
         row.sourceLink:SetSize(math.max(1, math.min(source:GetStringWidth(), width * (columns[4] - columns[3]) - 8)),
             row:GetHeight())
+        row.sourceLink.underline:SetColorTexture(unpack(heading))
     else
         source:SetTextColor(1, 1, 1)
     end
@@ -88,11 +90,9 @@ end
 local function createSourceLink(row)
     local link = CreateFrame("Button", nil, row)
     link:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-    link.underline = link:CreateTexture(nil, "OVERLAY")
+    link.underline = wt.PixelLine(link, "OVERLAY")
     link.underline:SetPoint("TOPLEFT", row.cells[3], "BOTTOMLEFT", 0, -1)
     link.underline:SetPoint("RIGHT", link, "RIGHT")
-    link.underline:SetHeight(1)
-    link.underline:Hide()
     link:SetScript("OnClick", function(_, button)
         if button == "LeftButton" and not IsControlKeyDown() and not IsShiftKeyDown() then
             wt.RecipeSources.Show(row.data)
@@ -101,14 +101,10 @@ local function createSourceLink(row)
         end
     end)
     link:SetScript("OnEnter", function()
-        local color = wt.RecipeSources.Style.colors.heading
-        link.underline:SetColorTexture(color[1], color[2], color[3])
-        link.underline:Show()
         row:LockHighlight()
         row:GetScript("OnEnter")(row)
     end)
     link:SetScript("OnLeave", function()
-        link.underline:Hide()
         row:UnlockHighlight()
         row:GetScript("OnLeave")(row)
     end)
@@ -140,10 +136,9 @@ local function createRow(view, row)
     local highlight = row:CreateTexture(nil, "HIGHLIGHT")
     highlight:SetAllPoints()
     highlight:SetColorTexture(1, 1, 1, 0.06)
-    local separator = row:CreateTexture(nil, "BACKGROUND")
+    local separator = wt.PixelLine(row, "BACKGROUND")
     separator:SetPoint("BOTTOMLEFT", 38, 0)
     separator:SetPoint("BOTTOMRIGHT", -4, 0)
-    separator:SetHeight(1)
     separator:SetColorTexture(1, 1, 1, 0.08)
     row.separator = separator
     createSourceLink(row)
@@ -289,7 +284,6 @@ local function initializeProfessionHeader(button, node)
         button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     end
     button.data = data
-    button.RankBar:Hide()
     local count = data.recipeCount > 0
         and string.format(data.recipeCount == 1 and wt.L.RECIPE_COUNT or wt.L.RECIPES_COUNT, data.recipeCount) or ""
     local notice = data.notice or ""
@@ -297,12 +291,11 @@ local function initializeProfessionHeader(button, node)
         notice = "|cffaaaaaa"
             .. string.format(data.rankCount == 1 and wt.L.RANK_COUNT or wt.L.RANKS_COUNT, data.rankCount) .. "|r"
     end
-    button:SetHeaderText(data.profession)
+    wt.SetCategoryHeader(button, data.profession, node:IsCollapsed())
     button.details:SetText("|cffaaaaaa" .. count .. "|r")
     button.rankNotice:SetText(notice)
     button.rankNotice:SetTextColor(unpack(categories[data.category].text))
     layoutProfessionHeader(button)
-    button:UpdateCollapsedState(node:IsCollapsed())
 end
 
 local function updateRetainedRow(row, node)

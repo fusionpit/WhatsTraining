@@ -3,7 +3,7 @@ local RS = wt.RecipeSources
 local colors, fonts = RS.Style.colors, RS.Style.fonts
 
 local HEADER, FOOTER, INDENT = 94, 48, 12
-local heights = {section = 24, entry = 40, line = 22, position = 18}
+local heights = {section = 28, entry = 40, line = 22, position = 18}
 local frame
 
 local function text(parent, font)
@@ -11,13 +11,6 @@ local function text(parent, font)
     label:SetJustifyH("LEFT")
     label:SetWordWrap(false)
     return label
-end
-
-local function rule(parent)
-    local line = parent:CreateTexture(nil, "ARTWORK")
-    line:SetHeight(1)
-    line:SetColorTexture(unpack(colors.rule))
-    return line
 end
 
 local function visibleHeight()
@@ -31,6 +24,10 @@ local function resize()
 end
 
 local function setToggle(row, node)
+    if node:GetData().kind == "section" then
+        row:UpdateCollapsedState(node:IsCollapsed())
+        return
+    end
     local expandable = node:GetData().children ~= nil
     row.toggle:SetShown(expandable)
     if expandable then
@@ -133,16 +130,17 @@ local function togglePin(data)
     RS.Pins.Toggle(frame.current.recipe.spell, data.source, data.place)
 end
 
--- every kind shares one frame type, so each row gets every part and shows what its kind needs
+-- Item rows share a frame pool.
 local function prepare(row, node, font)
     if not row.name then
         row.toggle = row:CreateTexture(nil, "ARTWORK")
         row.toggle:SetSize(14, 14)
         row.toggle:SetPoint("RIGHT", -4, 0)
         row.name, row.detail = text(row, font), text(row, fonts.text)
-        row.top, row.bottom = rule(row), rule(row)
-        row.top:SetPoint("TOPLEFT"); row.top:SetPoint("TOPRIGHT")
-        row.bottom:SetPoint("BOTTOMLEFT"); row.bottom:SetPoint("BOTTOMRIGHT")
+        row.separator = wt.PixelLine(row, "ARTWORK")
+        row.separator:SetColorTexture(unpack(colors.rule))
+        row.separator:SetPoint("TOPLEFT", 4, 0)
+        row.separator:SetPoint("TOPRIGHT", -4, 0)
         row:SetScript("OnClick", onClick)
         row:SetScript("OnEnter", onEnter)
         row:SetScript("OnLeave", onLeave)
@@ -163,25 +161,25 @@ local function prepare(row, node, font)
     row.name:ClearAllPoints()
     row.detail:ClearAllPoints()
     row.detail:Hide()
-    row.top:Hide()
-    row.bottom:Hide()
+    -- only between sources: a source's own zones and coordinates read as one block
+    local parent = node:GetParent()
+    local parentData = parent:GetData() -- nil at the root, where a lone section's sources sit
+    row.separator:SetShown((not parentData or parentData.kind == "section") and node ~= parent:GetNodes()[1])
     setToggle(row, node)
     return data
 end
 
-local function oneLine(row, data)
+local function oneLine(row, node, font)
+    prepare(row, node, font)
     row.name:SetPoint("LEFT", 4, 0)
     row.name:SetPoint("RIGHT", row.edge, "LEFT", -4, 0)
     refresh(row)
-    return data
 end
 
 local factories = {
     section = function(row, node)
-        local data = oneLine(row, prepare(row, node, fonts.title))
-        row.top:Show()
-        row.bottom:Show()
-        return data
+        wt.SetCategoryHeader(row, node:GetData().text, node:IsCollapsed())
+        row:SetScript("OnClick", onClick)
     end,
     entry = function(row, node)
         local data = prepare(row, node, fonts.text)
@@ -194,8 +192,8 @@ local factories = {
         row.detail:Show()
         refresh(row)
     end,
-    line = function(row, node) oneLine(row, prepare(row, node, fonts.text)) end,
-    position = function(row, node) oneLine(row, prepare(row, node, fonts.small)) end,
+    line = function(row, node) oneLine(row, node, fonts.text) end,
+    position = function(row, node) oneLine(row, node, fonts.small) end,
 }
 
 local function create()
@@ -213,7 +211,7 @@ local function create()
 
     -- the quest log's settings cog
     local cog = CreateFrame("DropdownButton", nil, frame, "UIPanelIconDropdownButtonTemplate")
-    cog:SetPoint("TOP", _G[frame:GetName() .. "Close"], "BOTTOM", 0, 0)
+    cog:SetPoint("TOP", _G[frame:GetName() .. "Close"], "BOTTOM", -6, -6)
     cog:SetupMenu(function(_, menu)
         menu:CreateTitle(wt.L.RECIPE_SOURCE_PIN_SIZE)
         RS.Pins.GenerateSizeMenu(menu)
@@ -232,12 +230,6 @@ local function create()
     frame.profession:SetPoint("TOPLEFT", frame.recipeName, "BOTTOMLEFT", 0, -6)
     frame.profession:SetPoint("RIGHT", -16, 0)
     frame.profession:SetTextColor(unpack(colors.text))
-    local headerRule, footerRule = rule(frame), rule(frame)
-    headerRule:SetPoint("TOPLEFT", 16, -86)
-    headerRule:SetPoint("TOPRIGHT", -16, -86)
-    footerRule:SetPoint("BOTTOMLEFT", 16, 40)
-    footerRule:SetPoint("BOTTOMRIGHT", -16, 40)
-
     local scroll = CreateFrame("Frame", nil, frame, "WowScrollBoxList")
     frame.scroll = scroll
     scroll:SetPoint("TOPLEFT", 16, -HEADER)
@@ -248,7 +240,10 @@ local function create()
     local view = CreateScrollBoxListTreeListView(0, 0, 0, 0, 0, 0)
     view:SetElementIndentCalculator(function(node) return node:GetData().depth * INDENT end)
     view:SetElementExtentCalculator(function(_, node) return heights[node:GetData().kind] end)
-    view:SetElementFactory(function(factory, node) factory("Button", factories[node:GetData().kind]) end)
+    view:SetElementFactory(function(factory, node)
+        local kind = node:GetData().kind
+        factory(kind == "section" and "ProfessionsRecipeListCategoryTemplate" or "Button", factories[kind])
+    end)
     view:SetElementResetter(onLeave)
     ScrollUtil.InitScrollBoxListWithScrollBar(scroll, scrollbar, view)
 

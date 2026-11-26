@@ -4,6 +4,8 @@ local MapPane = {}
 RS.MapPane = MapPane
 
 local MIN_WIDTH, MAX_WIDTH, GAP, MAX_ART_HEIGHT, MARK_SIZE = 242, 460, 8, 280, 30
+-- zoom moves in half-stops, 2 ^ (step / 2): 1x at step 0, 4x at the last
+local MAX_ZOOM_STEP = 4
 -- the map sits inside the tooltip border, below the title and its rule
 local INSET, TOP, BOTTOM = 8, 32, 8
 
@@ -96,8 +98,34 @@ local function applyView()
     local view = pane.view
     local w, h = view:GetWidth(), view:GetHeight()
     pane.content:SetScale(view.zoom)
+    view.zoomIn:SetEnabled(view.step < MAX_ZOOM_STEP)
+    view.zoomOut:SetEnabled(view.step > 0)
     pan()
     pane.hover = RS.Marks.Draw(pane.marks, view.marks, w, h, MARK_SIZE * RS.Pins.Scale() / view.zoom)
+end
+
+local function zoomAt(view, delta, x, y)
+    local step = math.max(0, math.min(MAX_ZOOM_STEP, view.step + delta))
+    if step == view.step then return end
+    local zoom = 2 ^ (step / 2)
+    local ratio = zoom / view.zoom
+    view.step, view.zoom = step, zoom
+    view.panX, view.panY = (view.panX + x) * ratio - x, (view.panY + y) * ratio - y
+    applyView()
+end
+
+local function zoomButton(view, atlas, height, delta)
+    local button = CreateFrame("Button", nil, view)
+    button:SetFrameLevel(pane.marks:GetFrameLevel() + 1)
+    button:SetSize(17, height)
+    button:SetNormalAtlas(atlas)
+    button:SetPushedAtlas(atlas .. "-down")
+    button:SetHighlightAtlas(atlas .. "-mouseover")
+    button:SetDisabledAtlas(atlas)
+    button:GetDisabledTexture():SetDesaturated(true)
+    button:SetScript("OnClick", function() zoomAt(view, delta, view:GetWidth() / 2, view:GetHeight() / 2) end)
+    button:Hide()
+    return button
 end
 
 local function create()
@@ -113,10 +141,9 @@ local function create()
     pane.Title:SetPoint("TOPLEFT", INSET, -INSET)
     pane.Title:SetPoint("TOPRIGHT", -INSET, -INSET)
     pane.Title:SetHeight(16)
-    local rule = pane:CreateTexture(nil, "ARTWORK")
+    local rule = wt.PixelLine(pane, "ARTWORK")
     rule:SetPoint("TOPLEFT", INSET, -TOP + 4)
     rule:SetPoint("TOPRIGHT", -INSET, -TOP + 4)
-    rule:SetHeight(1)
     rule:SetColorTexture(unpack(colors.rule))
 
     local view = CreateFrame("Frame", nil, pane)
@@ -124,12 +151,16 @@ local function create()
     view:SetClipsChildren(true)
     view:EnableMouse(true)
     view:EnableMouseWheel(true)
-    view.zoom, view.panX, view.panY = 1, 0, 0
+    view.step, view.zoom, view.panX, view.panY = 0, 1, 0, 0
     pane.view = view
     pane.content = CreateFrame("Frame", nil, view)
     pane.marks = CreateFrame("Frame", nil, pane.content)
     pane.marks:SetAllPoints()
     pane.marks:SetFrameLevel(pane.content:GetFrameLevel() + 1)
+    view.zoomIn = zoomButton(view, "ui-hud-minimap-zoom-in", 17, 1)
+    view.zoomOut = zoomButton(view, "ui-hud-minimap-zoom-out", 9, -1)
+    view.zoomOut:SetPoint("BOTTOMRIGHT", -8, 8)
+    view.zoomIn:SetPoint("BOTTOM", view.zoomOut, "TOP", 0, 5)
     pane.message = pane:CreateFontString(nil, "OVERLAY")
     pane.message:SetFontObject(RS.Style.fonts.small)
     pane.message:SetPoint("TOPLEFT", INSET, -TOP)
@@ -137,12 +168,7 @@ local function create()
     pane.message:SetText(wt.L.RECIPE_SOURCE_MAP_UNAVAILABLE)
 
     view:SetScript("OnMouseWheel", function(_, delta)
-        local zoom = math.max(1, math.min(4, view.zoom * 2 ^ (delta / 2)))
-        if zoom == view.zoom then return end
-        local x, y = RS.Marks.CursorIn(view)
-        local ratio = zoom / view.zoom
-        view.zoom, view.panX, view.panY = zoom, (view.panX + x) * ratio - x, (view.panY + y) * ratio - y
-        applyView()
+        zoomAt(view, delta, RS.Marks.CursorIn(view))
     end)
     view:SetScript("OnMouseDown", function(_, button)
         if button == "LeftButton" and view.zoom > 1 then
@@ -159,7 +185,11 @@ local function create()
             view.panX, view.panY = view.drag[3] + view.drag[1] - x, view.drag[4] + view.drag[2] - y
             pan()
         end
-        local hovering = shown and view:IsMouseOver() and RS.Marks.Hovered(pane.hover)
+        local overMap = view:IsMouseOver()
+        view.zoomIn:SetShown(overMap)
+        view.zoomOut:SetShown(overMap)
+        local hovering = shown and overMap and not view.zoomIn:IsMouseOver() and not view.zoomOut:IsMouseOver()
+            and RS.Marks.Hovered(pane.hover)
         if hovering and not GameTooltip:IsOwned(view) then
             RS.Marks.Tooltip(view, shown.source, shown.recipeName)
         elseif not hovering and GameTooltip:IsOwned(view) then
@@ -231,7 +261,7 @@ function MapPane.Show(popup, source, place, recipeName)
     view:SetSize(w, h)
     pane.content:SetSize(w, h)
     pane:SetSize(w + INSET * 2, TOP + h + BOTTOM) -- height-capped art is narrower than the space
-    if changed then view.zoom, view.panX, view.panY = 1, 0, 0 end
+    if changed then view.step, view.zoom, view.panX, view.panY = 0, 1, 0, 0 end
     drawArt(place.map, layer, textures, columns, scale)
     view.marks = RS.Spawns.Marks(source, place)
     applyView()
