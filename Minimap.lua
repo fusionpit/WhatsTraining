@@ -24,7 +24,7 @@ EventUtil.ContinueOnAddOnLoaded(addonName, function()
         OnClick = function(self, mouseButton)
             GameTooltip:Hide()
             if mouseButton == "RightButton" then
-                if wt.gameVersion == "forever" then
+                if wt.isForever() then
                     wt.OpenSettings()
                 else
                     if not self.optionsPopup then
@@ -34,9 +34,9 @@ EventUtil.ContinueOnAddOnLoaded(addonName, function()
                     self.optionsPopup:SetShown(not self.optionsPopup:IsShown())
                 end
             elseif mouseButton == "LeftButton" then
-                if wt.gameVersion == "forever" and wt.FloatingFrame and wt.FloatingFrame:IsShown() then
+                if wt.isForever() and wt.FloatingFrame and wt.FloatingFrame:IsShown() then
                     wt.FloatingFrame:Hide()
-                elseif wt.gameVersion ~= "forever" and SpellBookFrame:IsShown() and not InCombatLockdown() then
+                elseif not wt.isForever() and SpellBookFrame:IsShown() and not InCombatLockdown() then
                     ToggleSpellBook("spell")
                 else
                     wt.Open(false)
@@ -45,7 +45,7 @@ EventUtil.ContinueOnAddOnLoaded(addonName, function()
         end,
         OnTooltipShow = function(tooltip)
             tooltip:SetText(wt.L.TAB_TEXT)
-            local openHint = wt.gameVersion == "forever" and wt.L.MINIMAP_TOGGLE_WINDOW_HINT
+            local openHint = wt.isForever() and wt.L.MINIMAP_TOGGLE_WINDOW_HINT
                 or wt.L.MINIMAP_TOGGLE_SPELLBOOK_HINT
             tooltip:AddLine(openHint, 1, 1, 1)
             tooltip:AddLine(wt.L.MINIMAP_OPTIONS_HINT, 1, 1, 1)

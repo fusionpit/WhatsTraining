@@ -26,7 +26,7 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
     search:SetPoint("TOPLEFT", 8, -8)
     search:HookScript("OnHide", function(self) self:ClearFocus() end)
     view.searchBox = search
-    local dropdown = wt.gameVersion == "forever" and wt.Forever.createDropdown(view, prefix .. "Filter", true)
+    local dropdown = wt.isForever() and wt.Forever.createDropdown(view, prefix .. "Filter", true)
         or CreateFrame("DropdownButton", prefix .. "Filter", view, "WowStyle1FilterDropdownTemplate")
     dropdown.resizeToText = false
     dropdown:SetSize(90, 20)
@@ -69,7 +69,7 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
         end
         tooltip:Show()
     end
-    if wt.gameVersion == "forever" then
+    if wt.isForever() then
         TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Spell, function(tooltip, data)
             addRecipeTooltip(tooltip, data.id)
         end)
@@ -279,7 +279,7 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
                             for _, recipe in ipairs(profession.items) do tinsert(menuData.items, recipe) end
                         end
                     end
-                    local openMenu = wt.gameVersion == "forever" and wt.Forever.openContextMenu or MenuUtil.CreateContextMenu
+                    local openMenu = wt.isForever() and wt.Forever.openContextMenu or MenuUtil.CreateContextMenu
                     openMenu(self, function(_, menu)
                         wt.GenerateRecipeRowMenu(menuData, menu, not view.scoped and function(isCollapsed)
                             for _, profession in ipairs(professions) do

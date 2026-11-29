@@ -31,7 +31,7 @@ end
 
 -- UnitPVPRank 7 is rank 3 (Sergeant), which gets the faction vendor discount
 function wt.hasPvpRankDiscount()
-    return wt.gameVersion == "era" and (UnitPVPRank("player") or 0) >= 7
+    return wt.isEra() and (UnitPVPRank("player") or 0) >= 7
 end
 
 local function factionRow(key)
@@ -40,7 +40,7 @@ local function factionRow(key)
         return { key = key, name = C_Map.GetAreaInfo(faction.area) or ("Area " .. faction.area), pct = 0, noRep = true }
     end
     local name, standing
-    if wt.gameVersion == "forever" then
+    if wt.isForever() then
         local d = C_Reputation.GetFactionDataByID(key)
         if d then name, standing = d.name, d.reaction end
     else
@@ -48,7 +48,7 @@ local function factionRow(key)
     end
     name, standing = name or ("Faction " .. key), standing or 4
     local pct
-    if wt.gameVersion == "tbc" then
+    if wt.isTBC() then
         pct = standingPct[standing] or 0
     else
         -- forever (1.60.1.70205): Friendly pays full price and Honored gets 10%; Revered and Exalted are unchecked

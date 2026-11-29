@@ -143,7 +143,7 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
             WT_IgnoredSpells = {}
         end
         ignoreStore:MigrateOrUse(WT_IgnoredSpells)
-        if wt.gameVersion == "forever" then
+        if wt.isForever() then
             -- filled per key: wt.RecipeSources.Pins.Settings may create WT_Crafting first
             WT_Crafting = WT_Crafting or {}
             WT_Crafting.selectedProfessions = WT_Crafting.selectedProfessions or {}
@@ -203,4 +203,4 @@ eventFrame:RegisterEvent("PLAYER_LEVEL_UP")
 eventFrame:RegisterEvent("SKILL_LINES_CHANGED")
 eventFrame:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
 -- handle warrior/rogue/druid override spells correctly
-if wt.gameVersion == "forever" then eventFrame:RegisterEvent("SPELLS_CHANGED") end
+if wt.isForever() then eventFrame:RegisterEvent("SPELLS_CHANGED") end

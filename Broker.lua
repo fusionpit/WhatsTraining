@@ -19,7 +19,7 @@ local function refreshTooltip()
 end
 
 local function needsBeastTraining()
-    return wt.gameVersion ~= "forever" and wt.needsBeastTraining()
+    return not wt.isForever() and wt.needsBeastTraining()
 end
 
 plugin = ldb:NewDataObject(addonName, {
@@ -61,7 +61,7 @@ factionEvents:RegisterEvent("UPDATE_FACTION")
 factionEvents:RegisterEvent("PLAYER_PVP_RANK_CHANGED")
 factionEvents:SetScript("OnEvent", refreshTooltip)
 
-local OPEN_HINT = formatGreen(wt.gameVersion == "forever" and wt.L.BROKER_CLICK_OPEN_WINDOW or wt.L.BROKER_CLICK_OPEN)
+local OPEN_HINT = formatGreen(wt.isForever() and wt.L.BROKER_CLICK_OPEN_WINDOW or wt.L.BROKER_CLICK_OPEN)
 local OPEN_BEAST_TRAINING_HINT = formatGreen(wt.L.BROKER_CLICK_BEAST_TRAIN)
 local TOGGLE_SPELLS_HINT = formatGreen(wt.L.BROKER_CLICK_TOGGLE_SPELLS)
 local TOGGLE_WEAPONS_HINT = formatGreen(wt.L.BROKER_CLICK_TOGGLE_WEAPONS)

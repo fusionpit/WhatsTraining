@@ -172,7 +172,7 @@ local function updateToggleIcon(frame)
 end
 
 local function updateGroupingButton(frame)
-    if wt.gameVersion ~= "forever" or wt.showingWeaponSkills then
+    if not wt.isForever() or wt.showingWeaponSkills then
         frame.groupingButton:Show()
     else
         frame.groupingButton:Hide()
@@ -325,7 +325,7 @@ function wt.CreateCompactFrame(mainFrame)
     noticeButton:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(wt.L.OPEN_BEAST_TRAINING, 1, 1, 1, 1, true)
-        if wt.gameVersion ~= "forever" then
+        if not wt.isForever() then
             GameTooltip:AddLine(wt.L.CLICK_TO_OPEN,
                                 GREEN_FONT_COLOR.r, GREEN_FONT_COLOR.g, GREEN_FONT_COLOR.b, true)
         end
@@ -336,7 +336,7 @@ function wt.CreateCompactFrame(mainFrame)
     end
     noticeButton:SetScript("OnLeave", hideNoticeTooltip)
     noticeButton:SetScript("OnHide", hideNoticeTooltip)
-    if wt.gameVersion == "forever" then
+    if wt.isForever() then
         noticeButton:RegisterForClicks()
         noticeButton:SetScript("OnMouseDown", nil)
         noticeButton:SetScript("OnMouseUp", nil)
@@ -601,7 +601,7 @@ function wt.CreateOptionsPopup(parent)
 
     -- forever has this in its settings window
     local hideMinimap, enableProfessions
-    if wt.gameVersion ~= "forever" then
+    if not wt.isForever() then
         hideMinimap = CreateFrame("CheckButton", "$parentHideMinimap", popup, "UICheckButtonTemplate")
         hideMinimap:SetSize(22, 22)
         hideMinimap:SetPoint("TOPLEFT", showKnown, "BOTTOMLEFT", 0, -4)

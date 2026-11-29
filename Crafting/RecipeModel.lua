@@ -15,7 +15,7 @@ local professions = {
     333, -- Enchanting
     202, -- Engineering
 }
-if wt.gameVersion == "tbc" then tinsert(professions, 755) end -- Jewelcrafting
+if wt.isTBC() then tinsert(professions, 755) end -- Jewelcrafting
 wt.Professions = professions
 local secondaryProfessions = {
     [129] = true, -- First Aid
@@ -79,7 +79,7 @@ local function reputationRequirement(recipe)
     local alternatives, met = {}, false
     for i = 1, #rep, 3 do
         local name, standing
-        if wt.gameVersion == "forever" then
+        if wt.isForever() then
             local faction = C_Reputation.GetFactionDataByID(rep[i])
             if faction then name, standing = faction.name, faction.reaction end
         else
@@ -104,7 +104,7 @@ local function categoryFor(recipe, required, skill, level, reputationMet)
 end
 
 local function sourceFaction(recipe, sources)
-    if wt.gameVersion == "forever" then return recipe.sourceFaction end
+    if wt.isForever() then return recipe.sourceFaction end
     local faction = recipe.side
     for _, source in ipairs(sources) do
         if source ~= "quest" and source ~= "vendor" then return end

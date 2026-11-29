@@ -93,7 +93,7 @@ function wt.SetTooltip(tooltip, row, palette)
 end
 
 local function openContextMenu(owner, generator)
-    if wt.gameVersion == "forever" then return wt.Forever.openContextMenu(owner, generator) end
+    if wt.isForever() then return wt.Forever.openContextMenu(owner, generator) end
     return MenuUtil.CreateContextMenu(owner, generator)
 end
 

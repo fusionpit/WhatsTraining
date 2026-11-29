@@ -25,7 +25,7 @@ local function floatingFrame()
             WT_FloatingFramePoint = { point, relativePoint, x, y }
         end)
         frame.Title:SetText(wt.L.TAB_TEXT)
-        if wt.gameVersion ~= "forever" then
+        if not wt.isForever() then
             -- era/anni and forever have differently sized close buttons
             -- blizzard nudges it the same way for GearManagerDialog
             _G[frame:GetName() .. "Close"]:SetPoint("TOPRIGHT", 2.2, 0)
@@ -62,7 +62,7 @@ local function floatingFrame()
         toggle:SetSize(32, 32)
         toggle:SetPoint("TOPRIGHT", -12, -29)
         function frame:SetProfessionView(shown)
-            shown = shown and (wt.gameVersion == "forever" or WT_EnableProfessions ~= false)
+            shown = shown and (wt.isForever() or WT_EnableProfessions ~= false)
             spells:SetShown(not shown)
             professions:SetShown(shown)
             toggle:SetIcon(shown and "Interface\\Icons\\INV_Misc_Book_09"
@@ -83,7 +83,7 @@ local function floatingFrame()
         end
         toggle:SetScript("OnLeave", hideTooltip)
         toggle:SetScript("OnHide", hideTooltip)
-        if wt.gameVersion ~= "forever" then
+        if not wt.isForever() then
             local function syncProfessions()
                 toggle:SetShown(WT_EnableProfessions ~= false)
                 if WT_EnableProfessions == false then frame:SetProfessionView(false) end
@@ -124,7 +124,7 @@ end
 
 -- Forever's broker opens this window, not the spellbook as that taints a whoooole lotta things
 -- Era/Anni opens the spellbook tab
-if wt.gameVersion == "forever" then
+if wt.isForever() then
     function wt.Open(toWeapons)
         wt.showingWeaponSkills = toWeapons == true
         local frame = floatingFrame()

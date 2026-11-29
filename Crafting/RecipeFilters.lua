@@ -80,7 +80,7 @@ local function buildFilterMenu(view, menu)
         return MenuResponse.Refresh
     end
     menu:CreateCheckbox(wt.L.SHOW_REPUTATION_RECIPES, selected, toggle, "showReputationRecipes")
-    if wt.gameVersion == "forever" then
+    if wt.isForever() then
         menu:CreateCheckbox(string.format(wt.L.SHOW_MERCHANTS_FAVOR_RECIPES, wt.L.MERCHANTS_FAVOR),
             selected, toggle, "showMerchantsFavorRecipes")
     end
