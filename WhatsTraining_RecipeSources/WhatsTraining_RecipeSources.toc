@@ -6,18 +6,5 @@
 ## Dependencies: WhatsTraining
 ## LoadOnDemand: 1
 ## Group: WhatsTraining
-## AllowLoadGameType: camelot
 
-Data.lua
-FirstAid.lua
-Mining.lua
-Cooking.lua
-Skinning.lua
-Herbalism.lua
-Blacksmithing.lua
-Fishing.lua
-Alchemy.lua
-Leatherworking.lua
-Tailoring.lua
-Enchanting.lua
-Engineering.lua
+[Game]\Sources.xml
