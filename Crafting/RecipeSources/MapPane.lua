@@ -4,9 +4,9 @@ local MapPane = {}
 RS.MapPane = MapPane
 
 local MIN_WIDTH, MAX_WIDTH, GAP, MAX_ART_HEIGHT, MARK_SIZE = 242, 460, 8, 280, 30
--- zoom moves in half-stops, 2 ^ (step / 2): 1x at step 0, 4x at the last
+-- every two zoom steps double the scale
 local MAX_ZOOM_STEP = 4
--- the map sits inside the tooltip border, below the title and its rule
+-- leave room for the tooltip border and title
 local INSET, TOP, BOTTOM = 8, 32, 8
 
 local pane, shown
@@ -33,7 +33,7 @@ local function paddedSize(size, tileSize)
     return padded
 end
 
--- the file covers fw x fh layer pixels from (x, y); only its left..right, top..bottom part is shown
+-- crop in layer pixels before scaling the tile
 local function tile(pool, index, sublevel, scale, fileID, x, y, fw, fh, left, top, right, bottom)
     local texture = pool[index] or pane.content:CreateTexture(nil, "BACKGROUND")
     pool[index] = texture
@@ -114,15 +114,25 @@ local function zoomAt(view, delta, x, y)
     applyView()
 end
 
-local function zoomButton(view, atlas, height, delta)
+local function zoomButton(view, delta)
     local button = CreateFrame("Button", nil, view)
     button:SetFrameLevel(pane.marks:GetFrameLevel() + 1)
-    button:SetSize(17, height)
-    button:SetNormalAtlas(atlas)
-    button:SetPushedAtlas(atlas .. "-down")
-    button:SetHighlightAtlas(atlas .. "-mouseover")
-    button:SetDisabledAtlas(atlas)
-    button:GetDisabledTexture():SetDesaturated(true)
+    if RS.Style.classic then
+        local file = "Interface\\Minimap\\UI-Minimap-Zoom" .. (delta > 0 and "In" or "Out") .. "Button-"
+        button:SetSize(24, 24)
+        button:SetNormalTexture(file .. "Up")
+        button:SetPushedTexture(file .. "Down")
+        button:SetDisabledTexture(file .. "Disabled")
+        button:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight", "ADD")
+    else
+        local atlas = "ui-hud-minimap-zoom-" .. (delta > 0 and "in" or "out")
+        button:SetSize(17, delta > 0 and 17 or 9)
+        button:SetNormalAtlas(atlas)
+        button:SetPushedAtlas(atlas .. "-down")
+        button:SetHighlightAtlas(atlas .. "-mouseover")
+        button:SetDisabledAtlas(atlas)
+        button:GetDisabledTexture():SetDesaturated(true)
+    end
     button:SetScript("OnClick", function() zoomAt(view, delta, view:GetWidth() / 2, view:GetHeight() / 2) end)
     button:Hide()
     return button
@@ -132,16 +142,13 @@ local function create()
     local colors = RS.Style.colors
     pane = CreateFrame("Frame", nil, UIParent, "BackdropTemplate")
     pane.tiles, pane.explored, pane.hover = {}, {}, {}
-    pane:SetBackdrop({bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
-        edgeSize = 16, insets = {left = 4, right = 4, top = 4, bottom = 4}})
-    pane:SetBackdropColor(unpack(colors.fill))
-    pane:SetBackdropBorderColor(unpack(colors.border))
+    RS.Style.ApplyPanelBackdrop(pane)
     pane.Title = pane:CreateFontString(nil, "OVERLAY")
     pane.Title:SetFontObject(RS.Style.fonts.title)
     pane.Title:SetPoint("TOPLEFT", INSET, -INSET)
     pane.Title:SetPoint("TOPRIGHT", -INSET, -INSET)
     pane.Title:SetHeight(16)
-    local rule = wt.PixelLine(pane, "ARTWORK")
+    local rule = RS.Style.Rule(pane, "ARTWORK")
     rule:SetPoint("TOPLEFT", INSET, -TOP + 4)
     rule:SetPoint("TOPRIGHT", -INSET, -TOP + 4)
     rule:SetColorTexture(unpack(colors.rule))
@@ -157,8 +164,8 @@ local function create()
     pane.marks = CreateFrame("Frame", nil, pane.content)
     pane.marks:SetAllPoints()
     pane.marks:SetFrameLevel(pane.content:GetFrameLevel() + 1)
-    view.zoomIn = zoomButton(view, "ui-hud-minimap-zoom-in", 17, 1)
-    view.zoomOut = zoomButton(view, "ui-hud-minimap-zoom-out", 9, -1)
+    view.zoomIn = zoomButton(view, 1)
+    view.zoomOut = zoomButton(view, -1)
     view.zoomOut:SetPoint("BOTTOMRIGHT", -8, 8)
     view.zoomIn:SetPoint("BOTTOM", view.zoomOut, "TOP", 0, 5)
     pane.message = pane:CreateFontString(nil, "OVERLAY")
@@ -198,7 +205,7 @@ local function create()
     end)
 end
 
--- shifts the popup when neither side has room; returns the pane width
+-- shift the popup when neither side has room for the map
 local function anchor(popup)
     local function spaces()
         local left, right = popup:GetLeft() or 0, popup:GetRight() or 0
@@ -279,5 +286,4 @@ function MapPane.Shown()
     if shown then return shown.source, shown.place end
 end
 
--- redraws at a new pin size
 RS.Pins.Subscribe(function() if shown and pane.view:IsShown() then applyView() end end)

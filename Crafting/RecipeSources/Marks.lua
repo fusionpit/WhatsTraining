@@ -6,16 +6,12 @@ RS.Marks = Marks
 local COLUMNS, CELL_WIDTH, CELL_HEIGHT = 20, 0.05, 0.075
 local FILL_ALPHA, OUTLINE_ALPHA = 0.2, 0.9
 
--- the client's own waypoint pin (Blizzard_SharedMapDataProviders/WaypointLocationDataProvider.xml)
-local PIN_ATLAS = "Waypoint-MapPin-Untracked"
-
 local function rgb(color) return color[1], color[2], color[3] end
 
--- a pin is the atlas desaturated then tinted, so the source's color replaces the gold
 local function paint(texture, color, alpha, isPin)
     local r, g, b = rgb(color)
     if isPin then
-        texture:SetAtlas(PIN_ATLAS)
+        RS.Style.SetPinTexture(texture)
         texture:SetDesaturated(true)
         texture:SetVertexColor(r, g, b, 1)
     else
@@ -41,13 +37,13 @@ local function rect(parent, index, sublevel, x, y, w, h, color, alpha, isPin)
     return texture
 end
 
--- a cell's center as 0-1 map coordinates; the bottom row is clipped to the map, as Marks.Draw draws it
+-- clip the bottom row to the map before finding its center
 function Marks.CellCenter(cell)
     local top = math.floor(cell / COLUMNS) * CELL_HEIGHT
     return (cell % COLUMNS + 0.5) * CELL_WIDTH, (top + math.min(1, top + CELL_HEIGHT)) / 2
 end
 
--- the cursor in a frame's coordinates, from its top left corner
+-- cursor coordinates from the frame's top left
 function Marks.CursorIn(frame)
     local x, y = GetCursorPosition()
     local scale = frame:GetEffectiveScale()
@@ -70,7 +66,7 @@ function Marks.Draw(parent, marks, width, height, size, color)
         used = used + 1
         return rect(parent, used, sublevel, x, y, w, h, color, alpha)
     end
-    -- contiguous cells read as one region: a light fill per row run, an outline only where a neighbor is unmarked
+    -- fill each run once and outline only exposed edges
     local marked, last = {}, -1
     for _, cell in ipairs(marks.cells or {}) do marked[cell], last = true, math.max(last, cell) end
     local cw, line = CELL_WIDTH * width, math.max(1, width / 800)
@@ -89,7 +85,7 @@ function Marks.Draw(parent, marks, width, height, size, color)
                 if not hasRight then bar(right, y, line, h, 2, OUTLINE_ALPHA) end
                 if not hasUp then bar(x, y, cw, line, 2, OUTLINE_ALPHA) end
                 if not hasDown then bar(x, bottom, cw, line, 2, OUTLINE_ALPHA) end
-                -- an inside corner: both sides marked but not the diagonal, so the neighbors' edges meet here
+                -- join the inner edges at missing diagonals
                 local function corner(side, vertical, diagonal, cx, cy)
                     if side and vertical and not marked[diagonal] then bar(cx, cy, line, line, 2, OUTLINE_ALPHA) end
                 end

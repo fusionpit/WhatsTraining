@@ -5,6 +5,10 @@ RS.Pins = Pins
 
 local pins, subscribers = {}, {}
 
+function Pins.Enabled()
+    return wt.isForever() or WT_EnableProfessions ~= false
+end
+
 local function color(slot)
     local fixed = RS.Style.colors.pinPalette
     if slot <= #fixed then return fixed[slot] end
@@ -15,7 +19,6 @@ local function color(slot)
     return {channel(0), channel(4), channel(2)}
 end
 
--- the saved pins table, created on first use; also holds the pins window's position
 function Pins.Settings()
     WT_Crafting = WT_Crafting or {}
     WT_Crafting.recipeSourcePins = WT_Crafting.recipeSourcePins or {}
@@ -29,6 +32,10 @@ local function add(spell, source, place, slot)
     return pin
 end
 
+local function notify()
+    for _, callback in ipairs(subscribers) do callback() end
+end
+
 local function changed()
     local saved = {}
     for i, pin in ipairs(pins) do
@@ -36,10 +43,10 @@ local function changed()
             map = pin.place.map, area = pin.place.area, slot = pin.slot}
     end
     settings().sources = saved
-    for _, callback in ipairs(subscribers) do callback() end
+    notify()
 end
 
--- the live array, callers must not modify it
+-- read-only view of the live pins array
 function Pins.All()
     return pins
 end
@@ -50,7 +57,7 @@ function Pins.Find(spell, place)
     end
 end
 
--- returns the new pin, or nil when it was removed or the place has no map
+-- nil means a pin was removed or the place has no map
 function Pins.Toggle(spell, source, place)
     local existing, index = Pins.Find(spell, place)
     if existing then
@@ -68,7 +75,7 @@ function Pins.Toggle(spell, source, place)
 end
 
 local bySpell
--- looked up when drawn, never saved, so it follows the client's spell cache and language
+-- resolve labels on draw so they follow the spell cache and locale
 function Pins.Label(pin)
     if not bySpell then
         bySpell = {}
@@ -83,7 +90,6 @@ function Pins.Subscribe(callback)
     subscribers[#subscribers + 1] = callback
 end
 
--- key is the saved size: "scale" for the world map and the popup's map, "minimapScale" for the minimap
 local function scale(key)
     local saved = WT_Crafting and WT_Crafting.recipeSourcePins
     return saved and saved[key] or 1
@@ -92,19 +98,18 @@ end
 local function sizeMenu(menu, key)
     local function set(value)
         settings()[key] = value
-        for _, callback in ipairs(subscribers) do callback() end
+        notify()
     end
     for _, value in ipairs({0.5, 0.75, 1, 1.25, 1.5, 2}) do
         menu:CreateRadio(value * 100 .. "%", function(v) return scale(key) == v end, set, value)
     end
 end
 
-function Pins.Scale() return scale("scale") end
+function Pins.Scale() return scale("scale") * (RS.Style.classic and 0.75 or 1) end
 function Pins.MinimapScale() return scale("minimapScale") end
 function Pins.GenerateSizeMenu(menu) sizeMenu(menu, "scale") end
 function Pins.GenerateMinimapSizeMenu(menu) sizeMenu(menu, "minimapScale") end
 
--- only the sources the saved recipe's own facts reference, as the popup offers them
 local function recipeSources(recipe)
     local lists = {recipe.vendors or {}, recipe.trainers or {}}
     for _, drop in ipairs(recipe.drops or {}) do lists[#lists + 1] = drop.sources or {} end
@@ -113,6 +118,9 @@ local function recipeSources(recipe)
             lists[#lists + 1] = alt.starts or {}
             lists[#lists + 1] = alt.startItems or {}
         end
+    end
+    for _, acquisition in ipairs(recipe.acquisition and recipe.acquisition.world_object or {}) do
+        if acquisition.source then lists[#lists + 1] = {acquisition.source} end
     end
     return lists
 end
@@ -132,9 +140,16 @@ local function resolve(ref)
     end
 end
 
-EventUtil.RegisterOnceFrameEventAndCallback("PLAYER_LOGIN", function()
+local restored
+local function restore()
+    if restored or not Pins.Enabled() then return end
     local saved = WT_Crafting and WT_Crafting.recipeSourcePins
-    if not saved or type(saved.sources) ~= "table" or #saved.sources == 0 or not RS.Load() then return end
+    if not saved or type(saved.sources) ~= "table" or #saved.sources == 0 then
+        restored = true
+        return
+    end
+    if not RS.Load() then return end
+    restored = true
     local taken = {}
     for _, ref in ipairs(saved.sources) do
         local source, place = resolve(ref)
@@ -144,4 +159,11 @@ EventUtil.RegisterOnceFrameEventAndCallback("PLAYER_LOGIN", function()
         end
     end
     changed()
-end)
+    return true
+end
+EventUtil.RegisterOnceFrameEventAndCallback("PLAYER_LOGIN", restore)
+if not wt.isForever() and EventRegistry then
+    EventRegistry:RegisterCallback("WhatsTraining.ProfessionsChanged", function()
+        if not restore() then notify() end
+    end, Pins)
+end

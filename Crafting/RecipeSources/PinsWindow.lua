@@ -2,8 +2,8 @@ local _, wt = ...
 local RS = wt.RecipeSources
 
 local viewport, button, window, loader
-local rows = {}
-local INSET, CHROME, ROW_HEIGHT, WIDTH, MAX_ROWS = 8, 34, 34, 270, 5
+local INSET, CHROME, ROW_HEIGHT, WIDTH, MAX_ROWS = 8, 34, 48, 270, 5
+local ROW_EDGE, SWATCH_SIZE, COLUMN_GAP, LINE_GAP = 2, 11, 6, 2
 local dragX, dragY, dragged, moving, reopen
 
 local settings = RS.Pins.Settings
@@ -14,6 +14,13 @@ local function createButton(parent, label, width, onClick)
     control:SetText(label)
     control:SetScript("OnClick", onClick)
     return control
+end
+
+local function zoneName(place)
+    local name = place.area and C_Map.GetAreaInfo(place.area)
+    if name and name ~= "" then return name end
+    local info = C_Map.GetMapInfo(place.map)
+    return info and info.name ~= "" and info.name or nil
 end
 
 local function buttonRange()
@@ -29,7 +36,8 @@ end
 local function restoreButton()
     local width, height = buttonRange()
     local saved = settings()
-    positionButton(saved.buttonX and width * saved.buttonX or math.max(0, width - 46), height * (saved.buttonY or 0))
+    -- default to the lower right to leave room for other addons' map buttons
+    positionButton(width * (saved.buttonX or 1), height * (saved.buttonY or 1))
 end
 
 local function dragButton()
@@ -49,7 +57,11 @@ local function positionWindow()
     if not x or not y then
         local scale = viewport:GetEffectiveScale() / UIParent:GetEffectiveScale()
         x = button:GetLeft() * scale - UIParent:GetLeft()
-        y = (button:GetTop() - button:GetHeight()) * scale - 4 - UIParent:GetTop()
+        if (saved.buttonY or 1) > 0.5 then -- open above a button in the lower half
+            y = button:GetTop() * scale + 4 + window:GetHeight() - UIParent:GetTop()
+        else
+            y = button:GetBottom() * scale - 4 - UIParent:GetTop()
+        end
     end
     window:ClearAllPoints()
     window:SetPoint("TOPLEFT", UIParent, "TOPLEFT", x, y)
@@ -66,37 +78,40 @@ local function stopWindow()
     end
 end
 
-local function createRow(index)
+local function buildRow(row)
     local fonts = RS.Style.fonts
-    local row = CreateFrame("Frame", nil, window.content)
-    row:SetPoint("TOPLEFT", 0, -ROW_HEIGHT * (index - 1))
-    row:SetPoint("TOPRIGHT", 0, -ROW_HEIGHT * (index - 1))
-    row:SetHeight(ROW_HEIGHT)
     row.swatch = row:CreateTexture(nil, "ARTWORK")
-    row.swatch:SetSize(11, 11)
-    row.swatch:SetPoint("LEFT", 2, 0)
+    row.swatch:SetSize(SWATCH_SIZE, SWATCH_SIZE)
+    row.swatch:SetPoint("LEFT", ROW_EDGE, 0)
     local unpin = createButton(row, wt.L.RECIPE_SOURCE_UNPIN, 56, function()
         local pin = row.pin
         RS.Pins.Toggle(pin.spell, pin.source, pin.place)
     end)
-    unpin:SetPoint("RIGHT", -2, 0)
+    unpin:SetPoint("RIGHT", -ROW_EDGE, 0)
+    row.zone = row:CreateFontString(nil, "OVERLAY", fonts.small)
+    row.zone:SetPoint("LEFT", row.swatch, "RIGHT", COLUMN_GAP, 0)
+    row.zone:SetPoint("RIGHT", unpin, "LEFT", -COLUMN_GAP, 0)
+    local muted = RS.Style.colors.muted
+    row.zone:SetTextColor(muted[1], muted[2], muted[3])
     row.source = row:CreateFontString(nil, "OVERLAY", fonts.small)
-    row.source:SetPoint("TOPLEFT", 20, -3)
-    row.source:SetPoint("TOPRIGHT", -62, -3)
+    row.source:SetPoint("BOTTOMLEFT", row.zone, "TOPLEFT", 0, LINE_GAP)
+    row.source:SetPoint("BOTTOMRIGHT", row.zone, "TOPRIGHT", 0, LINE_GAP)
     row.recipe = row:CreateFontString(nil, "OVERLAY", fonts.text)
-    row.recipe:SetPoint("TOPLEFT", row.source, "BOTTOMLEFT", 0, -2)
-    row.recipe:SetPoint("TOPRIGHT", row.source, "BOTTOMRIGHT", 0, -2)
-    for _, label in ipairs({row.source, row.recipe}) do
+    row.recipe:SetPoint("TOPLEFT", row.zone, "BOTTOMLEFT", 0, -LINE_GAP)
+    row.recipe:SetPoint("TOPRIGHT", row.zone, "BOTTOMRIGHT", 0, -LINE_GAP)
+    for _, label in ipairs({row.source, row.zone, row.recipe}) do
         label:SetJustifyH("LEFT")
         label:SetWordWrap(false)
         label:SetMaxLines(1)
     end
     row:EnableMouse(true)
     row:SetScript("OnEnter", function()
-        if row.source:IsTruncated() or row.recipe:IsTruncated() then
+        if row.source:IsTruncated() or row.zone:IsTruncated() or row.recipe:IsTruncated() then
             GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
             GameTooltip:SetText(row.source:GetText())
-            local text = RS.Style.colors.text
+            local muted, text = RS.Style.colors.muted, RS.Style.colors.text
+            local zone = row.zone:GetText()
+            if zone and zone ~= "" then GameTooltip:AddLine(zone, muted[1], muted[2], muted[3]) end
             GameTooltip:AddLine(row.recipe:GetText(), text[1], text[2], text[3])
             GameTooltip:Show()
         end
@@ -106,42 +121,38 @@ local function createRow(index)
     end
     row:SetScript("OnLeave", hideTooltip)
     row:SetScript("OnHide", hideTooltip)
-    rows[index] = row
-    return row
+end
+
+local function initRow(row, pin)
+    if not row.swatch then buildRow(row) end
+    row.pin = pin
+    row.swatch:SetColorTexture(pin.color[1], pin.color[2], pin.color[3])
+    row.source:SetText(pin.source.name or wt.L.RECIPE_SOURCE_UNKNOWN)
+    row.zone:SetText(zoneName(pin.place) or "")
+    row.recipe:SetText(RS.Pins.Label(pin))
 end
 
 local function refreshWindow(pins)
-    window.empty:SetShown(#pins == 0)
-    for index, pin in ipairs(pins) do
-        local row = rows[index] or createRow(index)
-        row.pin = pin
-        row.swatch:SetColorTexture(pin.color[1], pin.color[2], pin.color[3])
-        row.source:SetText(pin.source.name or wt.L.RECIPE_SOURCE_UNKNOWN)
-        row.recipe:SetText(RS.Pins.Label(pin))
-        row:Show()
-    end
-    for index = #pins + 1, #rows do
-        rows[index].pin = nil
-        rows[index]:Hide()
-    end
-    local listHeight = math.min(math.max(#pins, 1), MAX_ROWS) * ROW_HEIGHT
-    window:SetSize(WIDTH, CHROME + listHeight)
-    window.content:SetSize(WIDTH - 38, math.max(1, #pins * ROW_HEIGHT))
-    window.scroll:UpdateScrollChildRect()
-    window.scroll:SetVerticalScroll(math.min(window.scroll:GetVerticalScroll(),
-        math.max(0, #pins * ROW_HEIGHT - listHeight)))
+    window:SetSize(WIDTH, CHROME + math.min(#pins, MAX_ROWS) * ROW_HEIGHT)
+    window.scroll:SetDataProvider(CreateDataProvider(pins), ScrollBoxConstants.RetainScrollPosition)
 end
 
 local function refresh()
     if not button then return end
-    local pins = RS.Pins.All()
+    local pins = RS.Pins.Enabled() and RS.Pins.All() or {}
+    button:SetShown(#pins > 0)
+    if #pins == 0 then
+        window:Hide()
+        reopen = false
+        return
+    end
     button:SetText(string.format(wt.L.RECIPE_SOURCE_PINS_BUTTON, #pins))
     restoreButton()
     refreshWindow(pins)
 end
 
 local function create()
-    local colors, fonts = RS.Style.colors, RS.Style.fonts
+    local fonts = RS.Style.fonts
     viewport = WorldMapFrame.ScrollContainer
     button = createButton(viewport, "", 82, function()
         if dragged then return end
@@ -172,12 +183,7 @@ local function create()
     window = CreateFrame("Frame", nil, UIParent, "BackdropTemplate")
     window:SetFrameStrata("FULLSCREEN_DIALOG")
     window:SetFrameLevel(button:GetFrameLevel() + 1)
-    window:SetBackdrop({
-        bgFile = [[Interface\Buttons\WHITE8X8]], edgeFile = [[Interface\Tooltips\UI-Tooltip-Border]], edgeSize = 12,
-        insets = {left = 2, right = 2, top = 2, bottom = 2},
-    })
-    window:SetBackdropColor(unpack(colors.fill))
-    window:SetBackdropBorderColor(unpack(colors.titleTint))
+    RS.Style.ApplyPanelBackdrop(window)
     window:EnableMouse(true)
     window:SetMovable(true)
     window:SetClampedToScreen(true)
@@ -201,18 +207,18 @@ local function create()
     local close = CreateFrame("Button", nil, window, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", 0, 0)
 
-    local scroll = CreateFrame("ScrollFrame", "WhatsTrainingRecipeSourcePinScroll", window,
-        "UIPanelScrollFrameTemplate")
+    local scroll = CreateFrame("Frame", nil, window, "WowScrollBoxList")
     scroll:SetPoint("TOPLEFT", 8, -30)
     scroll:SetPoint("BOTTOMRIGHT", -30, 4)
-    scroll.scrollBarHideable = true
     window.scroll = scroll
-    window.content = CreateFrame("Frame", nil, scroll)
-    window.content:SetSize(1, 1)
-    scroll:SetScrollChild(window.content)
-    window.empty = window:CreateFontString(nil, "OVERLAY", fonts.text)
-    window.empty:SetPoint("TOPLEFT", scroll, "TOPLEFT", 2, -8)
-    window.empty:SetText(wt.L.RECIPE_SOURCE_PINS_EMPTY)
+    local scrollbar = CreateFrame("EventFrame", nil, window, "MinimalScrollBar")
+    scrollbar:SetPoint("TOPLEFT", scroll, "TOPRIGHT", 6, 0)
+    scrollbar:SetPoint("BOTTOMLEFT", scroll, "BOTTOMRIGHT", 6, 0)
+    local view = CreateScrollBoxListLinearView()
+    view:SetElementExtent(ROW_HEIGHT)
+    view:SetElementInitializer("Frame", initRow)
+    ScrollUtil.InitScrollBoxListWithScrollBar(scroll, scrollbar, view)
+    ScrollUtil.AddManagedScrollBarVisibilityBehavior(scroll, scrollbar)
 
     viewport:HookScript("OnSizeChanged", restoreButton)
     WorldMapFrame:HookScript("OnShow", function()
@@ -228,7 +234,7 @@ local function create()
 end
 
 local function tryCreate()
-    if button or InCombatLockdown() or not WorldMapFrame or not WorldMapFrame.ScrollContainer then return end
+    if button or not RS.Pins.Enabled() or InCombatLockdown() or not WorldMapFrame or not WorldMapFrame.ScrollContainer then return end
     loader:UnregisterAllEvents()
     create()
 end

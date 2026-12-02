@@ -131,7 +131,6 @@ wt.RecipeMatchesFilters = matches
 function wt.GenerateRecipeRowMenu(data, menu, setAllCollapsed)
     menu:CreateTitle(data.recipe and data.name or data.profession or wt.RecipeCategories[data.category].label)
     if data.recipe then
-        -- recipe sources load only on Forever, after this file
         local sources = wt.RecipeSources
         if sources and sources.CanShow(data.recipe.spell) then
             menu:CreateButton(wt.L.FIND_SOURCE, function()

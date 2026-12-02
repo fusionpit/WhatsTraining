@@ -12,7 +12,7 @@ local function readable(value)
 end
 
 local function eligibleMap()
-    if InCombatLockdown() or not Minimap:IsVisible() then return end
+    if not RS.Pins.Enabled() or InCombatLockdown() or not Minimap:IsVisible() then return end
     local indoors, instance = IsIndoors(), IsInInstance()
     if not readable(indoors) or not readable(instance) or indoors or instance then return end
     local shape = GetMinimapShape and GetMinimapShape()
@@ -28,13 +28,13 @@ local function onEnter(icon) RS.Marks.Tooltip(icon, icon.pin.source, RS.Pins.Lab
 local function onLeave(icon) if GameTooltip:IsOwned(icon) then GameTooltip:Hide() end end
 
 local function add(pool, count, isSearchArea, isDot, pin, map, x, y)
-    -- search areas mark ground, not a spot, so only points take the pin size
+    -- keep search areas at a fixed scale
     local size = isSearchArea and SIZE or SIZE * RS.Pins.MinimapScale()
     local icon = RS.Marks.AcquireIcon(pool, count, size, isSearchArea, isDot, pin.color)
     icon.pin = pin
     icon:SetScript("OnEnter", onEnter)
     icon:SetScript("OnLeave", onLeave)
-    -- false when the map has no world coordinates; the pooled frame would linger at its old spot
+    -- hide reused icons when HBD can't place them on this map
     if hbd:AddMinimapIconMap(owner, icon, map, x, y, false, false) == false then icon:Hide() end
 end
 
@@ -70,5 +70,5 @@ for _, event in ipairs({"ZONE_CHANGED_NEW_AREA", "ZONE_CHANGED_INDOORS", "PLAYER
 end
 events:SetScript("OnEvent", function(_, event) update(event == "PLAYER_REGEN_DISABLED") end)
 RS.Pins.Subscribe(function() update() end)
--- events while the UI is hidden clear the icons
+-- restore icons cleared while the minimap was hidden
 Minimap:HookScript("OnShow", function() update() end)

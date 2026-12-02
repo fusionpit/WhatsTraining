@@ -2,22 +2,24 @@ local _, wt = ...
 local RS = wt.RecipeSources
 
 local HBD = LibStub and LibStub("HereBeDragons-Pins-2.0", true)
-if not HBD then return end
+if not HBD or not WorldMapFrame then return end
 
 local ICON_SIZE = 30 -- the waypoint pin template size
 local owner, icons, used, pending = {}, {}, 0, false
 local tiles, last, hover = {}, {}, {dirty = true}
 local events = CreateFrame("Frame")
--- HBD-Pins used WorldMapFrame when it loaded, so the map exists by now
+-- HBD-Pins already touched WorldMapFrame during load
 local provider = CreateFromMixins(MapCanvasDataProviderMixin)
 local monitor = CreateFrame("Frame", nil, WorldMapFrame)
+local pinLevel = (wt.isEra() or wt.isTBC()) and "PIN_FRAME_LEVEL_AREA_POI"
+    or "PIN_FRAME_LEVEL_WAYPOINT_LOCATION"
 
 local function showTooltip(icon) RS.Marks.Tooltip(icon, icon.pin.source, RS.Pins.Label(icon.pin)) end
 local function hideTooltip(icon) if GameTooltip:IsOwned(icon) then GameTooltip:Hide() end end
 
 local function placeIcons()
     if InCombatLockdown() then
-        -- HBD adds and releases icons by reparenting them: hide now, apply after combat
+        -- hide icons until HBD can reparent them after combat
         for i = 1, used do icons[i]:SetAlpha(0) end
         pending = true
         return
@@ -26,7 +28,7 @@ local function placeIcons()
     HBD:RemoveAllWorldMapIcons(owner)
     local n = 0
     local size = ICON_SIZE * RS.Pins.Scale()
-    for _, pin in ipairs(RS.Pins.All()) do
+    for _, pin in ipairs(RS.Pins.Enabled() and RS.Pins.All() or {}) do
         local marks = RS.Spawns.Marks(pin.source, pin.place)
         for kind, list in pairs({pins = marks.pins or {}, dots = marks.dots or {}}) do
             for i = 1, #list - 1, 2 do
@@ -36,7 +38,7 @@ local function placeIcons()
                 icon:SetScript("OnEnter", showTooltip)
                 icon:SetScript("OnLeave", hideTooltip)
                 local ok, added = pcall(HBD.AddWorldMapIconMap, HBD, owner, icon, pin.place.map,
-                    list[i] / 100, list[i + 1] / 100, nil, "PIN_FRAME_LEVEL_WAYPOINT_LOCATION")
+                    list[i] / 100, list[i + 1] / 100, nil, pinLevel)
                 if ok and added then n = n + 1 else icon:Hide() end
             end
         end
@@ -45,24 +47,23 @@ local function placeIcons()
     used = n
 end
 
--- enteringCombat: PLAYER_REGEN_DISABLED fires before InCombatLockdown() turns true
+-- PLAYER_REGEN_DISABLED fires before InCombatLockdown() turns true
 local function drawTiles(enteringCombat)
     local world = WorldMapFrame
     local canvas = world:GetCanvas()
     local width, height = canvas:GetSize()
     local state = {
-        hidden = enteringCombat or InCombatLockdown(),
+        hidden = enteringCombat or InCombatLockdown() or not RS.Pins.Enabled(),
         map = world:GetMapID(), art = world.mapArtID, width = width, height = height,
     }
     local changed = last.dirty
     for key, value in pairs(state) do changed = changed or last[key] ~= value end
-    -- one map change reaches the provider as a size change and then a refresh
+    -- one map change can trigger both size and refresh callbacks
     if not changed then return end
     last = state
     hover.dirty = true
     local level = world:GetPinFrameLevelsManager():GetValidFrameLevel("PIN_FRAME_LEVEL_MAP_HIGHLIGHT")
     local pins = RS.Pins.All()
-    -- tiles stays dense
     local n = 0
     for _, pin in ipairs(pins) do
         local cells = RS.Spawns.Marks(pin.source, pin.place).cells
@@ -77,7 +78,7 @@ local function drawTiles(enteringCombat)
                 tiles[n] = tile
             end
             tile:SetFrameLevel(level)
-            -- a reused tile's open tooltip describes its previous pin
+            -- a reused tile can still own the previous pin's tooltip
             if tile.pin ~= pin then hideTooltip(tile) end
             tile.pin = pin
             tile.hover = RS.Marks.Draw(tile, {cells = cells}, width, height, ICON_SIZE, pin.color)
@@ -88,11 +89,10 @@ local function drawTiles(enteringCombat)
         hideTooltip(tiles[i])
         tiles[i]:Hide()
     end
-    -- hover is only polled while there is a tile to hover
     monitor:SetShown(n > 0)
 end
 
--- the tiles take no mouse input, so hover is checked against the canvas focus
+-- check canvas focus for hover while tiles ignore mouse input
 local function updateHover()
     local x, y = GetCursorPosition()
     local focused = WorldMapFrame:IsCanvasMouseFocus()
@@ -120,7 +120,6 @@ monitor:SetScript("OnUpdate", function(_, delta)
     end
 end)
 
--- the map calls RefreshAllData on map or art change and on show
 function provider:RefreshAllData() drawTiles() end
 function provider:OnCanvasSizeChanged() drawTiles() end
 -- zoom and pan move the tiles under a still cursor
@@ -142,7 +141,7 @@ events:RegisterEvent("PLAYER_REGEN_DISABLED")
 events:RegisterEvent("PLAYER_REGEN_ENABLED")
 events:SetScript("OnEvent", function(_, event)
     if event == "PLAYER_REGEN_ENABLED" and pending then placeIcons() end
-    -- a closed map redraws on show (RefreshAllData), which still sees the combat change
+    -- RefreshAllData redraws when the map opens again
     if WorldMapFrame:IsShown() then drawTiles(event == "PLAYER_REGEN_DISABLED") end
 end)
 RS.Pins.Subscribe(refresh)

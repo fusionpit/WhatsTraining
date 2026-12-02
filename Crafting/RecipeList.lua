@@ -33,6 +33,7 @@ local function addRecipeTooltip(view, tooltip, tooltipData)
         tooltip:AddLine(string.format(wt.L.OBTAINED_FROM, wt.L[data.otherFactionSource]), 0.8, 0.8, 0.8, true)
     end
     if data.category == Category.MISSING and data.requirement then tooltip:AddLine(data.requirement, 1, 0, 0) end
+    if data.specRequirement then tooltip:AddLine(data.specRequirement, 1, 0, 0, true) end
     if data.reputationRequirement then
         if data.reputationMet then
             tooltip:AddLine(data.reputationRequirement, 0, 1, 0, true)
@@ -85,8 +86,6 @@ local function layoutRow(row)
     end
 end
 
--- the source text links to the recipe sources popup
--- other clicks and hovers act on the row
 local function createSourceLink(row)
     local link = CreateFrame("Button", nil, row)
     link:RegisterForClicks("LeftButtonUp", "RightButtonUp")
@@ -413,7 +412,10 @@ local function filter(self, resetScroll)
     if selected then
         local query = strlower(self.searchBox:GetText())
         local searching = query ~= ""
-        for _, categoryNode in ipairs(self.categoryNodes) do
+        local nodes = self.categoryNodes
+        -- category nodes are empty until the first rebuild
+        for _, index in ipairs(#nodes > 0 and wt.RecipeCategoryOrder or nodes) do
+            local categoryNode = nodes[index]
             local category = categoryNode:GetData()
             local professionsShown = categoryNode:GetNodes()
             clear(professionsShown)

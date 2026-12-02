@@ -1,8 +1,11 @@
 local _, wt = ...
 local RS = wt.RecipeSources
 local colors, fonts = RS.Style.colors, RS.Style.fonts
+local classic = RS.Style.classic
+local sectionTemplate = wt.SetCategoryHeader and "ProfessionsRecipeListCategoryTemplate"
+    or "WhatsTrainingRecipeSourceSectionTemplate"
 
-local HEADER, FOOTER, INDENT = 94, 48, 12
+local WIDTH, HEADER, FOOTER, INDENT = 410, 94, 48, 12
 local heights = {section = 28, entry = 40, line = 22, position = 18}
 local frame
 
@@ -24,7 +27,7 @@ local function resize()
 end
 
 local function setToggle(row, node)
-    if node:GetData().kind == "section" then
+    if node:GetData().kind == "section" and wt.SetCategoryHeader then
         row:UpdateCollapsedState(node:IsCollapsed())
         return
     end
@@ -47,10 +50,12 @@ end
 local function truncated(label) return label:IsShown() and label:IsTruncated() end
 
 local function onEnter(row)
-    if not truncated(row.name) and not truncated(row.detail) then return end
+    local details = row.data and row.data.tooltip
+    if not details and not truncated(row.name) and not truncated(row.detail) then return end
     GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
     GameTooltip:SetText(row.name:GetText(), 1, 1, 1)
     if row.detail:IsShown() then GameTooltip:AddLine(row.detail:GetText(), 1, 1, 1) end
+    for _, line in ipairs(details or {}) do GameTooltip:AddLine(line, 1, 1, 1, true) end
     GameTooltip:Show()
 end
 
@@ -95,19 +100,22 @@ local function texture(button, layer, sublevel, path, size, x, y, relativeTo)
     return result
 end
 
--- the art of WorldMapTrackingPinButtonTemplate (Blizzard_WorldMap/Blizzard_WorldMapTemplates.xml)
--- inheriting it would bring Blizzard's waypoint click handler
-local function button(row, atlas, onButtonClick)
+-- use WorldMapTrackingPinButtonTemplate art without its waypoint handler
+local function button(row, onButtonClick, isPin)
     local result = CreateFrame("Button", nil, row)
     result:SetSize(32, 32)
     result:SetScale(0.75)
     texture(result, "BACKGROUND", 0, "Interface\\Minimap\\UI-Minimap-Background", 25, 3, -4)
     local icon = result:CreateTexture(nil, "ARTWORK")
-    icon:SetAtlas(atlas)
+    if isPin then RS.Style.SetPinTexture(icon) else icon:SetAtlas("common-search-magnifyingglass") end
     icon:SetSize(20, 20)
     icon:SetPoint("TOPLEFT", 7, -6)
     local border = texture(result, "OVERLAY", 1, "Interface\\Minimap\\MiniMap-TrackingBorder", 54, 0, 0)
-    result.Active = texture(result, "OVERLAY", 2, "Interface\\Minimap\\UI-Minimap-ZoomButton-Toggle", 37, -2, 1, border)
+    if classic then
+        result.Active = texture(result, "OVERLAY", 2, "Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight", 32, 0, 0)
+    else
+        result.Active = texture(result, "OVERLAY", 2, "Interface\\Minimap\\UI-Minimap-ZoomButton-Toggle", 37, -2, 1, border)
+    end
     result.Active:SetBlendMode("ADD")
     result.Active:Hide()
     result:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight", "ADD")
@@ -130,14 +138,13 @@ local function togglePin(data)
     RS.Pins.Toggle(frame.current.recipe.spell, data.source, data.place)
 end
 
--- Item rows share a frame pool.
 local function prepare(row, node, font)
     if not row.name then
         row.toggle = row:CreateTexture(nil, "ARTWORK")
         row.toggle:SetSize(14, 14)
         row.toggle:SetPoint("RIGHT", -4, 0)
         row.name, row.detail = text(row, font), text(row, fonts.text)
-        row.separator = wt.PixelLine(row, "ARTWORK")
+        row.separator = RS.Style.Rule(row, "ARTWORK")
         row.separator:SetColorTexture(unpack(colors.rule))
         row.separator:SetPoint("TOPLEFT", 4, 0)
         row.separator:SetPoint("TOPRIGHT", -4, 0)
@@ -145,8 +152,8 @@ local function prepare(row, node, font)
         row:SetScript("OnEnter", onEnter)
         row:SetScript("OnLeave", onLeave)
         row:SetScript("OnHide", onLeave)
-        row.pinButton = button(row, "Waypoint-MapPin-Untracked", togglePin)
-        row.mapButton = button(row, "common-search-magnifyingglass", toggleMap)
+        row.pinButton = button(row, togglePin, true)
+        row.mapButton = button(row, toggleMap)
         row.pinButton:SetPoint("RIGHT", row.toggle, "LEFT", -4, 0)
         row.mapButton:SetPoint("RIGHT", row.pinButton, "LEFT", -2, 0)
     end
@@ -161,7 +168,7 @@ local function prepare(row, node, font)
     row.name:ClearAllPoints()
     row.detail:ClearAllPoints()
     row.detail:Hide()
-    -- only between sources: a source's own zones and coordinates read as one block
+    -- keep a source's zones and coordinates together
     local parent = node:GetParent()
     local parentData = parent:GetData() -- nil at the root, where a lone section's sources sit
     row.separator:SetShown((not parentData or parentData.kind == "section") and node ~= parent:GetNodes()[1])
@@ -176,11 +183,30 @@ local function oneLine(row, node, font)
     refresh(row)
 end
 
-local factories = {
-    section = function(row, node)
+local function section(row, node)
+    if wt.SetCategoryHeader then
         wt.SetCategoryHeader(row, node:GetData().text, node:IsCollapsed())
-        row:SetScript("OnClick", onClick)
-    end,
+    else
+        if not row.name then
+            local band = row:CreateTexture(nil, "BACKGROUND")
+            band:SetAllPoints()
+            band:SetColorTexture(unpack(colors.sectionBand))
+            row.toggle = row:CreateTexture(nil, "ARTWORK")
+            row.toggle:SetSize(14, 14)
+            row.toggle:SetPoint("RIGHT", -4, 0)
+            row.name = text(row, fonts.title)
+            row.name:SetPoint("LEFT", 6, 0)
+            row.name:SetPoint("RIGHT", row.toggle, "LEFT", -4, 0)
+            row.name:SetTextColor(unpack(colors.heading))
+        end
+        row.name:SetText(node:GetData().text)
+        setToggle(row, node)
+    end
+    row:SetScript("OnClick", onClick)
+end
+
+local factories = {
+    section = section,
     entry = function(row, node)
         local data = prepare(row, node, fonts.text)
         row.name:SetPoint("TOPLEFT", 4, -5)
@@ -197,20 +223,39 @@ local factories = {
 }
 
 local function create()
-    frame = CreateFrame("Frame", "WhatsTrainingRecipeSources", UIParent, "UIPanelDialogTemplate")
-    frame:SetSize(345, 400)
-    frame:SetPoint("CENTER", 0, 30)
+    frame = wt.CreatePanelDialog("WhatsTrainingRecipeSources")
+    frame:SetSize(WIDTH, 400)
+    local saved = WT_Crafting and WT_Crafting.recipeSourcePopup
+    if type(saved) == "table" and type(saved[1]) == "string" then
+        frame:SetPoint(saved[1], UIParent, saved[2], tonumber(saved[3]) or 0, tonumber(saved[4]) or 0)
+    else
+        frame:SetPoint("CENTER", 0, 30)
+    end
     frame:SetClampedToScreen(true)
     frame:SetMovable(true)
     frame:EnableMouse(true)
     frame:RegisterForDrag("LeftButton")
     frame:SetScript("OnDragStart", frame.StartMoving)
-    frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
+    -- save the position before MapPane shifts the popup
+    frame:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        local point, _, relativePoint, x, y = self:GetPoint()
+        WT_Crafting = WT_Crafting or {}
+        WT_Crafting.recipeSourcePopup = {point, relativePoint, x, y}
+    end)
     RS.Style.SkinDialog(frame)
     tinsert(UISpecialFrames, frame:GetName())
 
-    -- the quest log's settings cog
-    local cog = CreateFrame("DropdownButton", nil, frame, "UIPanelIconDropdownButtonTemplate")
+    local cog
+    if classic then
+        local gear = "Interface\\WorldMap\\Gear_64Grey"
+        cog = CreateFrame("DropdownButton", nil, frame)
+        cog:SetSize(20, 20)
+        cog:SetNormalTexture(gear)
+        cog:SetHighlightTexture(gear, "ADD")
+    else
+        cog = CreateFrame("DropdownButton", nil, frame, "UIPanelIconDropdownButtonTemplate")
+    end
     cog:SetPoint("TOP", _G[frame:GetName() .. "Close"], "BOTTOM", -6, -6)
     cog:SetupMenu(function(_, menu)
         menu:CreateTitle(wt.L.RECIPE_SOURCE_PIN_SIZE)
@@ -230,6 +275,20 @@ local function create()
     frame.profession:SetPoint("TOPLEFT", frame.recipeName, "BOTTOMLEFT", 0, -6)
     frame.profession:SetPoint("RIGHT", -16, 0)
     frame.profession:SetTextColor(unpack(colors.text))
+    local recipeHover = CreateFrame("Frame", nil, frame)
+    recipeHover:SetPoint("TOPLEFT", frame.icon)
+    recipeHover:SetPoint("BOTTOMLEFT", frame.icon)
+    recipeHover:SetPoint("RIGHT", frame.recipeName)
+    recipeHover:SetScript("OnEnter", function(self)
+        local row = frame.current
+        if not row or not row.recipe then return end
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetSpellByID(row.recipe.spell)
+        GameTooltip:Show()
+    end)
+    recipeHover:SetScript("OnLeave", onLeave)
+    recipeHover:SetScript("OnHide", onLeave)
+    recipeHover:SetMouseClickEnabled(false) -- clicks fall through, so the popup still drags from here
     local scroll = CreateFrame("Frame", nil, frame, "WowScrollBoxList")
     frame.scroll = scroll
     scroll:SetPoint("TOPLEFT", 16, -HEADER)
@@ -242,7 +301,7 @@ local function create()
     view:SetElementExtentCalculator(function(_, node) return heights[node:GetData().kind] end)
     view:SetElementFactory(function(factory, node)
         local kind = node:GetData().kind
-        factory(kind == "section" and "ProfessionsRecipeListCategoryTemplate" or "Button", factories[kind])
+        factory(kind == "section" and sectionTemplate or "Button", factories[kind])
     end)
     view:SetElementResetter(onLeave)
     ScrollUtil.InitScrollBoxListWithScrollBar(scroll, scrollbar, view)
@@ -253,6 +312,11 @@ local function create()
     close:SetPoint("BOTTOM", 0, 10)
     close:SetScript("OnClick", function() frame:Hide() end)
     RS.Pins.Subscribe(refreshAll)
+    if not wt.isForever() and EventRegistry then
+        EventRegistry:RegisterCallback("WhatsTraining.ProfessionsChanged", function()
+            if not RS.Pins.Enabled() then frame:Hide() end
+        end, frame)
+    end
 end
 
 local function insert(parent, nodes, depth)
@@ -273,11 +337,9 @@ function RS.Show(row)
         return
     end
     if not frame then create() end
-    -- the shown map belongs to the previous recipe's rows
     RS.MapPane.Hide()
     local model = RS.Model.Build(row)
     frame.current = row
-    frame:SetWidth(model.width)
     frame.Title:SetText(model.title or wt.L.RECIPE_SOURCES)
     frame.icon:SetTexture(row.icon)
     frame.recipeName:SetText(row.name)

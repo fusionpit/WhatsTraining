@@ -35,18 +35,6 @@
     </Button>
     <Script file="RecipeModel.lua"/>
     <Script file="RecipeFilters.lua"/>
-    <Script file="RecipeSources\Style.lua"/>
-    <Script file="RecipeSources\Index.lua"/>
-    <Script file="RecipeSources\Loader.lua"/>
-    <Script file="RecipeSources\Model.lua"/>
-    <Script file="RecipeSources\Spawns.lua"/>
-    <Script file="RecipeSources\Pins.lua"/>
-    <Script file="RecipeSources\Marks.lua"/>
-    <Script file="RecipeSources\MapPane.lua"/>
-    <Script file="RecipeSources\Popup.lua"/>
-    <Script file="RecipeSources\WorldMap.lua"/>
-    <Script file="RecipeSources\PinsWindow.lua"/>
-    <Script file="RecipeSources\Minimap.lua"/>
     <Script file="SkillsRecipeList.lua"/>
     <Script file="RecipeList.lua"/>
     <Script file="Controller.lua"/>

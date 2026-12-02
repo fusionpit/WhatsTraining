@@ -3,7 +3,7 @@ local RS = wt.RecipeSources
 local Spawns = {}
 RS.Spawns = Spawns
 
--- nil = not checked yet, false = unusable, else the QuestieDB Npc table
+-- nil until checked, false when QuestieDB can't supply NPCs
 local npcDB
 
 local function db()
@@ -26,7 +26,7 @@ local function creature(source, place)
     return source.kind == "npc" and source.id and place.area and db()
 end
 
--- returns {dots = {x1, y1, ...}} from QuestieDB, else the place's generated pins and cells
+-- prefer QuestieDB spawn dots when available
 function Spawns.Marks(source, place)
     local npc = creature(source, place)
     if npc then

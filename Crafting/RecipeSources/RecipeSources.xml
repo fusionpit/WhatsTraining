@@ -1,0 +1,13 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <Button name="WhatsTrainingRecipeSourceSectionTemplate" virtual="true"/>
+    <Script file="Loader.lua"/>
+    <Script file="Model.lua"/>
+    <Script file="Spawns.lua"/>
+    <Script file="Pins.lua"/>
+    <Script file="Marks.lua"/>
+    <Script file="MapPane.lua"/>
+    <Script file="Popup.lua"/>
+    <Script file="WorldMap.lua"/>
+    <Script file="PinsWindow.lua"/>
+    <Script file="Minimap.lua"/>
+</Ui>

@@ -26,8 +26,11 @@ local requested = {}
 local sourceNames = {trainer = wt.L.TRAINER, vendor = wt.L.VENDOR, drop = wt.L.DROP, quest = wt.L.QUEST,
     crafted = wt.L.CRAFTED, world_object = wt.L.WORLD_OBJECT, discovery = wt.L.DISCOVERY}
 wt.RecipeSourceNames = sourceNames
-local Category = {AVAILABLE = 1, MISSING = 2, SOON = 3, LATER = 4, IGNORED = 5}
+-- keep Ignored at 5 for saved expansion choices
+local Category = {AVAILABLE = 1, MISSING = 2, SOON = 3, LATER = 4, IGNORED = 5, LOCKED = 6, UNAVAILABLE = 7}
 wt.RecipeCategory = Category
+wt.RecipeCategoryOrder = {Category.AVAILABLE, Category.MISSING, Category.SOON, Category.LATER, Category.LOCKED,
+    Category.UNAVAILABLE, Category.IGNORED}
 local categories = {
     [Category.AVAILABLE] = {label = wt.L.AVAILABLE_HEADER, text = {0.65, 0.9, 0.5}, band = {0.24, 0.48, 0.16},
         heading = {0.65, 1, 0.40}},
@@ -39,8 +42,55 @@ local categories = {
         heading = {1, 0.55, 0.45}},
     [Category.IGNORED] = {label = wt.L.IGNORED_HEADER, text = {0.5, 0.5, 0.5}, band = {0.40, 0.34, 0.24},
         heading = {0.85, 0.80, 0.65}},
+    [Category.LOCKED] = {label = wt.L.LOCKED_HEADER, text = {0.78, 0.62, 1}, band = {0.36, 0.22, 0.58},
+        heading = {0.82, 0.70, 1}},
+    [Category.UNAVAILABLE] = {label = wt.L.UNAVAILABLE_HEADER, text = {0.66, 0.44, 0.44}, band = {0.30, 0.10, 0.10},
+        heading = {0.80, 0.55, 0.55}},
 }
 wt.RecipeCategories = categories
+
+-- fill in categories missing from older saves
+function wt.RecipeExpansion(saved)
+    saved = saved or {}
+    for category = 1, #categories do saved[category] = saved[category] or {} end
+    return saved
+end
+
+-- specializations in the same group normally exclude one another
+local specGroups = {
+    [9788] = "smith", [9787] = "smith", -- Armorsmith, Weaponsmith
+    [17039] = "weapon", [17040] = "weapon", [17041] = "weapon", -- Master Swordsmith, Hammersmith, Axesmith
+    [10656] = "leather", [10658] = "leather", [10660] = "leather", -- Dragonscale, Elemental, Tribal
+    [20219] = "engineer", [20222] = "engineer", -- Gnomish, Goblin
+    [26797] = "tailor", [26798] = "tailor", [26801] = "tailor", -- Spellfire, Mooncloth, Shadoweave
+}
+local specParents = {[17039] = 9787, [17040] = 9787, [17041] = 9787}
+-- TBC trainers can unlearn the listed specializations (2.0.3 and 2.1.0)
+-- engineering still needs a profession reset until 3.2.0
+local switchableSpecs = wt.isTBC() and {smith = true, weapon = true, leather = true, tailor = true} or {}
+-- Season of Discovery lets one character learn every blacksmithing and leatherworking specialization (1.15.4)
+local seasonalSpecs = {smith = true, weapon = true, leather = true}
+
+local function knows(spell)
+    return C_SpellBook.IsSpellKnown(spell, Enum.SpellBookSpellBank.Player)
+end
+
+-- nil means no rival specialization blocks this recipe
+local function specBlock(spec)
+    local discovery = Enum.SeasonID and Enum.SeasonID.SeasonOfDiscovery
+    local shared = discovery and C_Seasons and C_Seasons.GetActiveSeason() == discovery and seasonalSpecs or {}
+    while spec and not knows(spec) do
+        local group = specGroups[spec]
+        if not shared[group] then
+            for rival, rivalGroup in pairs(specGroups) do
+                if rival ~= spec and rivalGroup == group and knows(rival) then
+                    return switchableSpecs[group] and Category.LOCKED or Category.UNAVAILABLE
+                end
+            end
+        end
+        spec = specParents[spec]
+    end
+end
 
 function wt.HasSelection(selection)
     for _, selected in pairs(selection) do
@@ -56,7 +106,8 @@ function wt.ProfessionLess(a, b)
 end
 
 function wt.GetRecipeSources(recipe)
-    return recipe.source or {}
+    local sources = wt.RecipeSources
+    return sources and sources.sourceOverrides and sources.sourceOverrides[recipe.spell] or recipe.source or {}
 end
 
 -- query must already be lower case
@@ -93,14 +144,45 @@ local function reputationRequirement(recipe)
     return string.format(wt.L.REQUIRES_REPUTATION, table.concat(alternatives, wt.L.REPUTATION_OR)), met
 end
 
-local function categoryFor(recipe, required, skill, level, reputationMet)
+-- the optional category overrides skill availability
+local function specRequirement(recipe)
+    local spec = recipe.spec
+    if not spec or knows(spec) then return nil, true end
+    local info = C_Spell.GetSpellInfo(spec)
+    if not info and requested[spec] == nil then
+        requested[spec] = true
+        C_Spell.RequestLoadSpellData(spec)
+    end
+    return string.format(wt.L.RECIPE_SOURCE_REQUIRED_SPELL, info and info.name or string.format(wt.L.SPELL, spec)),
+        false, specBlock(spec)
+end
+
+local function categoryFor(recipe, required, skill, level, requirementsMet)
     if not required then return Category.MISSING end
     if required <= skill.rank then
-        return (not reputationMet or level and level > UnitLevel("player")
+        return (not requirementsMet or level and level > UnitLevel("player")
             or (recipe.rank and not level)) and Category.MISSING or Category.AVAILABLE
     end
     if required <= skill.rank + 10 and required <= skill.maxRank then return Category.SOON end
     return Category.LATER
+end
+
+local function routeFaction(recipe, source, fallback)
+    local index = wt.RecipeSources and wt.RecipeSources.sourceSides
+    local side = index and index[recipe.spell] and index[recipe.spell][source]
+    if side then
+        if side ~= "Both" then return side end
+        return
+    end
+    local summary = recipe[source .. "Faction"]
+    if summary then return summary end
+    local locations = recipe[source .. "s"]
+    if not locations or #locations == 0 then return fallback end
+    local faction = locations[1].faction
+    for _, location in ipairs(locations) do
+        if location.faction ~= faction then return end
+    end
+    return faction
 end
 
 local function sourceFaction(recipe, sources)
@@ -108,41 +190,22 @@ local function sourceFaction(recipe, sources)
     local faction = recipe.side
     for _, source in ipairs(sources) do
         if source ~= "quest" and source ~= "vendor" then return end
-        local locations = recipe[source == "quest" and "quests" or "vendors"]
-        if not locations or #locations == 0 then
-            if not recipe.side then return end
-        else
-            for _, location in ipairs(locations) do
-                if not location.faction or (faction and faction ~= location.faction) then return end
-                faction = location.faction
-            end
-        end
+        local side = routeFaction(recipe, source, recipe.side)
+        if not side or (faction and faction ~= side) then return end
+        faction = side
     end
     return faction
 end
 
--- forever recipes carry a faction summary, era and tbc a faction per location
-local function usableForFaction(playerFaction, faction, locations)
-    if faction then return playerFaction == faction end
-    if not locations or #locations == 0 then return true end
-    for _, location in ipairs(locations) do
-        if not location.faction or location.faction == playerFaction then return true end
-    end
-    return false
-end
+local sided = {quest = true, vendor = true, trainer = true}
 
--- drops quest/vendor sources that only another faction can use
+-- keep the original sources when none are usable by this faction
 local function usableSources(recipe, sources, playerFaction)
     if #sources < 2 then return sources end
     local usable = {}
     for _, source in ipairs(sources) do
-        local keep = true
-        if source == "quest" then
-            keep = usableForFaction(playerFaction, recipe.questFaction, recipe.quests)
-        elseif source == "vendor" then
-            keep = usableForFaction(playerFaction, recipe.vendorFaction, recipe.vendors)
-        end
-        if keep then tinsert(usable, source) end
+        local side = sided[source] and routeFaction(recipe, source)
+        if not side or side == playerFaction then tinsert(usable, source) end
     end
     return (#usable == #sources or #usable == 0) and sources or usable
 end
@@ -160,7 +223,6 @@ function wt.RecipeName(recipe)
     return name, rank, info
 end
 
--- returns the row and its category, or nil when the recipe is hidden
 local function rowFor(recipe, skill, id)
     local name, rank, info = wt.RecipeName(recipe)
     local playerFaction = UnitFactionGroup("player")
@@ -180,7 +242,8 @@ local function rowFor(recipe, skill, id)
     local required = recipe.skill
     local level = recipe.level
     local repRequirement, reputationMet = reputationRequirement(recipe)
-    local category = categoryFor(recipe, required, skill, level, reputationMet)
+    local specText, specMet, specCategory = specRequirement(recipe)
+    local category = specCategory or categoryFor(recipe, required, skill, level, reputationMet and specMet)
     local skillLabel = string.format(wt.L.SKILL, required or wt.L.UNKNOWN_SKILL_VALUE)
     if required and required > skill.rank then
         local color = categories[category].text
@@ -191,6 +254,7 @@ local function rowFor(recipe, skill, id)
     if ignoreStore:IsIgnored(recipe.spell) then category = Category.IGNORED end
     row.requiredSkill, row.skillLabel = required, skillLabel
     row.reputationRequirement, row.reputationMet = repRequirement, reputationMet
+    row.specRequirement = specText
     row.icon = (recipe.creates and C_Item.GetItemIconByID(recipe.creates))
         or (info and info.iconID) or "Interface\\Icons\\INV_Misc_QuestionMark"
     row.source = table.concat(labels, wt.L.SOURCE_SEPARATOR)
@@ -211,7 +275,8 @@ end
 wt.RecipeLess = rowLess
 
 function wt.GetRecipeGroups()
-    local groups = {{}, {}, {}, {}, {}}
+    local groups = {}
+    for category = 1, #categories do groups[category] = {} end
     local playerFaction = UnitFactionGroup("player")
     for _, id in ipairs(professions) do
         local skill = C_SkillInfo.GetSkillLineInfoByID(id)
@@ -239,8 +304,7 @@ function wt.GetRecipeGroups()
 end
 
 function wt.RecipeSpellDataLoaded(spellID, success)
-    -- every recipe view receives the event
-    -- the first must not consume it for the others
+    -- keep the request entry so every recipe view can handle the event
     if requested[spellID] == nil then return false end
     requested[spellID] = false
     return success
