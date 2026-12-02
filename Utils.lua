@@ -3,6 +3,16 @@ local _, wt = ...
 local tinsert = tinsert
 local ipairs = ipairs
 
+function wt.CreatePanelDialog(name)
+    local frame = CreateFrame("Frame", name, UIParent, "UIPanelDialogTemplate")
+    if not wt.isForever() then
+        -- era/anni and forever have differently sized close buttons
+        -- blizzard nudges it the same way for GearManagerDialog
+        _G[name .. "Close"]:SetPoint("TOPRIGHT", 2.2, 0)
+    end
+    return frame
+end
+
 function wt.SetProfessionsEnabled(enabled)
     WT_EnableProfessions = enabled == true
     EventRegistry:TriggerEvent("WhatsTraining.ProfessionsChanged")

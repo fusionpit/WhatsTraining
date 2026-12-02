@@ -151,7 +151,7 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
                 drop = false, crafted = false, world_object = false}
             WT_Crafting.settings = WT_Crafting.settings or {showReputationRecipes = false,
                 showMerchantsFavorRecipes = false, showOtherFactionRecipes = false}
-            WT_Crafting.expandedProfessions = WT_Crafting.expandedProfessions or {{}, {}, {}, {}, {}}
+            WT_Crafting.expandedProfessions = wt.RecipeExpansion(WT_Crafting.expandedProfessions)
             if wt.AttachCrafting then wt.AttachCrafting() end
         end
         if WT_LearnedPetAbilities == nil then

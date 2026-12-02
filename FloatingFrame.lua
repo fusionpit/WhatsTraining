@@ -3,7 +3,7 @@ local _, wt = ...
 local function floatingFrame()
     local frame = wt.FloatingFrame
     if not frame then
-        frame = CreateFrame("Frame", "WhatsTrainingFloatingFrame", UIParent, "UIPanelDialogTemplate")
+        frame = wt.CreatePanelDialog("WhatsTrainingFloatingFrame")
         frame:Hide()
         wt.FloatingFrame = frame
         frame:SetSize(384, 512)
@@ -25,11 +25,6 @@ local function floatingFrame()
             WT_FloatingFramePoint = { point, relativePoint, x, y }
         end)
         frame.Title:SetText(wt.L.TAB_TEXT)
-        if not wt.isForever() then
-            -- era/anni and forever have differently sized close buttons
-            -- blizzard nudges it the same way for GearManagerDialog
-            _G[frame:GetName() .. "Close"]:SetPoint("TOPRIGHT", 2.2, 0)
-        end
         local spells = CreateFrame("Frame", "$parentSpells", frame)
         frame.spellsPage = spells
         spells:SetAllPoints()

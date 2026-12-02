@@ -162,6 +162,7 @@ read_globals = {
     "C_TooltipInfo",
     "C_Trainer",
     "C_SkillInfo",
+    "C_Seasons",
     -- enums
     "MenuResponse",
     "Enum",
