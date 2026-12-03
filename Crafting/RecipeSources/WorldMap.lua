@@ -14,8 +14,31 @@ local monitor = CreateFrame("Frame", nil, WorldMapFrame)
 local pinLevel = (wt.isEra() or wt.isTBC()) and "PIN_FRAME_LEVEL_AREA_POI"
     or "PIN_FRAME_LEVEL_WAYPOINT_LOCATION"
 
-local function showTooltip(icon) RS.Marks.Tooltip(icon, icon.pin.source, RS.Pins.Label(icon.pin)) end
+local function canRemovePin() return not InCombatLockdown() and RS.Pins.Enabled() end
+
+local function showTooltip(icon)
+    local hint = wt.L.RECIPE_SOURCE_CTRL_CLICK_REMOVE
+    RS.Marks.Tooltip(icon, icon.pin.source, RS.Pins.Label(icon.pin), canRemovePin() and hint)
+end
 local function hideTooltip(icon) if GameTooltip:IsOwned(icon) then GameTooltip:Hide() end end
+
+local function updateClicks(enteringCombat)
+    local capture = not enteringCombat and canRemovePin() and IsControlKeyDown() or false
+    for i = 1, used do
+        local icon = icons[i]
+        icon:SetMouseClickEnabled(capture)
+        if enteringCombat then hideTooltip(icon) end
+    end
+end
+
+local function onMouseUp(icon, button, upInside)
+    if button ~= "LeftButton" or not upInside or not icon:IsMouseClickEnabled()
+        or not canRemovePin() or not IsControlKeyDown() then return end
+    local pin = icon.pin
+    if RS.Pins.Find(pin.spell, pin.place) ~= pin then return end
+    hideTooltip(icon)
+    RS.Pins.Toggle(pin.spell, pin.source, pin.place)
+end
 
 local function placeIcons()
     if InCombatLockdown() then
@@ -37,6 +60,9 @@ local function placeIcons()
                 icon.pin = pin
                 icon:SetScript("OnEnter", showTooltip)
                 icon:SetScript("OnLeave", hideTooltip)
+                icon:SetScript("OnHide", hideTooltip)
+                icon:SetScript("OnMouseUp", onMouseUp)
+                icon:SetPassThroughButtons("RightButton")
                 local ok, added = pcall(HBD.AddWorldMapIconMap, HBD, owner, icon, pin.place.map,
                     list[i] / 100, list[i + 1] / 100, nil, pinLevel)
                 if ok and added then n = n + 1 else icon:Hide() end
@@ -45,6 +71,7 @@ local function placeIcons()
     end
     for i = n + 1, #icons do icons[i]:Hide() end
     used = n
+    updateClicks()
 end
 
 -- PLAYER_REGEN_DISABLED fires before InCombatLockdown() turns true
@@ -139,9 +166,15 @@ end
 
 events:RegisterEvent("PLAYER_REGEN_DISABLED")
 events:RegisterEvent("PLAYER_REGEN_ENABLED")
-events:SetScript("OnEvent", function(_, event)
-    if event == "PLAYER_REGEN_ENABLED" and pending then placeIcons() end
+events:RegisterEvent("MODIFIER_STATE_CHANGED")
+events:SetScript("OnEvent", function(_, event, key)
+    if event == "MODIFIER_STATE_CHANGED" then
+        if (key == "LCTRL" or key == "RCTRL") and not InCombatLockdown() then updateClicks() end
+        return
+    end
+    local enteringCombat = event == "PLAYER_REGEN_DISABLED"
+    if not enteringCombat and pending then placeIcons() else updateClicks(enteringCombat) end
     -- RefreshAllData redraws when the map opens again
-    if WorldMapFrame:IsShown() then drawTiles(event == "PLAYER_REGEN_DISABLED") end
+    if WorldMapFrame:IsShown() then drawTiles(enteringCombat) end
 end)
 RS.Pins.Subscribe(refresh)

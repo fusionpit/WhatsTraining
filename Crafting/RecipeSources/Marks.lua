@@ -143,9 +143,9 @@ local RANKS = {"RECIPE_SOURCE_RANK_ELITE", "RECIPE_SOURCE_RANK_RARE_ELITE", "REC
     "RECIPE_SOURCE_RANK_RARE"}
 local last
 
-function Marks.Tooltip(owner, source, recipeName)
+function Marks.Tooltip(owner, source, recipeName, hint)
     local L, colors = wt.L, RS.Style.colors
-    last = {owner, source, recipeName}
+    last = {owner, source, recipeName, hint}
     GameTooltip:SetOwner(owner, "ANCHOR_CURSOR_LEFT")
     GameTooltip:SetText(source.name or L.RECIPE_SOURCE_UNKNOWN)
     GameTooltip:AddLine(string.format(L.RECIPE_SOURCE_MARK_RECIPE, recipeName or ""), rgb(colors.text))
@@ -169,11 +169,12 @@ function Marks.Tooltip(owner, source, recipeName)
     elseif details then
         GameTooltip:AddLine(L.RECIPE_SOURCE_HOLD_SHIFT, rgb(colors.muted))
     end
+    if hint then GameTooltip:AddLine(hint, 0, 1, 0) end
     GameTooltip:Show()
 end
 
 local watcher = CreateFrame("Frame")
 watcher:RegisterEvent("MODIFIER_STATE_CHANGED")
 watcher:SetScript("OnEvent", function()
-    if last and GameTooltip:IsOwned(last[1]) then Marks.Tooltip(last[1], last[2], last[3]) end
+    if last and GameTooltip:IsOwned(last[1]) then Marks.Tooltip(unpack(last, 1, 4)) end
 end)

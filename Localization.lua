@@ -180,6 +180,7 @@ local localeText = {
         RECIPE_SOURCE_UNKNOWN = "Unknown source",
         RECIPE_SOURCE_MARK_RECIPE = "Recipe: %s",
         RECIPE_SOURCE_HOLD_SHIFT = "Hold Shift for details",
+        RECIPE_SOURCE_CTRL_CLICK_REMOVE = "<Ctrl click to remove pin>",
         RECIPE_SOURCE_LEVEL_RANGE = "Level %d–%d",
         RECIPE_SOURCE_RANK_ELITE = "Elite",
         RECIPE_SOURCE_RANK_RARE_ELITE = "Rare Elite",
@@ -260,6 +261,7 @@ local localeText = {
         LEARN_PROFESSION = "Learn a profession to see its recipes.",
     },
     frFR = {
+        RECIPE_SOURCE_CTRL_CLICK_REMOVE = "<Ctrl+clic pour retirer le repère>",
         AVAILABLE_HEADER = "Disponible",
         MISSINGREQS_HEADER = "Disponible mais pré-requis manquants",
         NEXTLEVEL_HEADER = "Bientôt disponible",
@@ -405,6 +407,7 @@ local localeText = {
         LEARN_PROFESSION = "Apprenez un métier pour voir ses recettes.",
     },
     ruRU = {
+        RECIPE_SOURCE_CTRL_CLICK_REMOVE = "<Ctrl+ЛКМ, чтобы убрать точку>",
         AVAILABLE_HEADER = "Доступно сейчас",
         MISSINGREQS_HEADER = "Доступно, но не выполнены требования",
         NEXTLEVEL_HEADER = "Скоро появится",
@@ -504,6 +507,7 @@ local localeText = {
         QUEST_STARTS_IN = "Начинается в: %s",
     },
     zhCN = {
+        RECIPE_SOURCE_CTRL_CLICK_REMOVE = "<按住Ctrl点击以移除标记>",
         AVAILABLE_HEADER = "现在可学",
         MISSINGREQS_HEADER = "可学但缺少条件",
         NEXTLEVEL_HEADER = "即将可学",
@@ -691,6 +695,7 @@ local localeText = {
         LEARN_PROFESSION = "学习一门专业即可查看其配方。",
     },
     zhTW = {
+        RECIPE_SOURCE_CTRL_CLICK_REMOVE = "<按住CTRL鍵再點擊地圖標記，可將其移除>",
         AVAILABLE_HEADER = "現在可以訓練",
         MISSINGREQS_HEADER = "可以訓練但是缺少需求條件",
         NEXTLEVEL_HEADER = "即將可以訓練",
@@ -706,6 +711,7 @@ local localeText = {
         TAB_TEXT = "我可以接受什麼訓練?",
     },
     deDE = {
+        RECIPE_SOURCE_CTRL_CLICK_REMOVE = "<Markierung mit STRG-Klick entfernen>",
         AVAILABLE_HEADER = "Jetzt verfügbar",
         MISSINGREQS_HEADER = "Verfügbar, Voraussetzungen fehlen",
         NEXTLEVEL_HEADER = "Demnächst",
@@ -846,6 +852,7 @@ local localeText = {
         SHOW_OTHER_FACTION_RECIPES = "Rezepte aus Quellen der anderen Fraktion anzeigen",
     },
     koKR = {
+        RECIPE_SOURCE_CTRL_CLICK_REMOVE = "<핀을 제거하려면 CTRL 클릭>",
         AVAILABLE_HEADER = "지금 사용 가능",
         MISSINGREQS_HEADER = "사용 가능하지만 누락된 요구 사항",
         NEXTLEVEL_HEADER = "곧 사용 가능",
@@ -861,11 +868,14 @@ local localeText = {
         TAB_TEXT = "무엇을 훈련할 수 있나요?",
     },
     esES = {
+        RECIPE_SOURCE_CTRL_CLICK_REMOVE = "<Control+clic para quitar marca>",
     },
     esMX = {
+        RECIPE_SOURCE_CTRL_CLICK_REMOVE = "<Ctrl+clic para retirar el marcador>",
     },
     ptBR = {
-        },
+        RECIPE_SOURCE_CTRL_CLICK_REMOVE = "<Ctrl+clique para remover o marcador>",
+    },
 }
 
 wt.L = localeText["enUS"]
