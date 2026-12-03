@@ -47,7 +47,7 @@ function Spawns.Marks(source, place)
             if #dots > 0 then return {dots = dots} end
         end
     end
-    return {pins = place.pins, cells = place.cells}
+    return {pins = place.pins, cells = place.cells, areaWaypoints = place.areaWaypoints}
 end
 
 function Spawns.Details(source)

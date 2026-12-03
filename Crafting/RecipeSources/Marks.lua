@@ -43,6 +43,19 @@ function Marks.CellCenter(cell)
     return (cell % COLUMNS + 0.5) * CELL_WIDTH, (top + math.min(1, top + CELL_HEIGHT)) / 2
 end
 
+function Marks.WaypointDestinations(marks)
+    local destinations = {}
+    local points = marks.dots or marks.pins or {}
+    for i = 1, #points - 1, 2 do
+        destinations[#destinations + 1] = {x = points[i] / 100, y = points[i + 1] / 100}
+    end
+    local areaWaypoints = marks.areaWaypoints or {}
+    for i = 1, #areaWaypoints - 1, 2 do
+        destinations[#destinations + 1] = {x = areaWaypoints[i], y = areaWaypoints[i + 1], searchArea = true}
+    end
+    return destinations
+end
+
 -- cursor coordinates from the frame's top left
 function Marks.CursorIn(frame)
     local x, y = GetCursorPosition()

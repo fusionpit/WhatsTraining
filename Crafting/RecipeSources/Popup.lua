@@ -59,9 +59,21 @@ local function mapShown(data)
     return source == data.source and place == data.place
 end
 
+local function waypointMarks(data)
+    local place = data and data.place
+    if not (place and wt.canSetMapWaypoint(place.map)) then return end
+    local marks = RS.Spawns.Marks(data.source, place)
+    local points = marks.dots or marks.pins
+    if (points and #points >= 2) or (marks.areaWaypoints and #marks.areaWaypoints >= 2) then return marks end
+end
+
 local function showButtonTooltip(button)
     GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
     GameTooltip:SetText(button.tooltip)
+    local row = button:GetParent()
+    if button == row.pinButton and waypointMarks(row.data) then
+        GameTooltip:AddLine(wt.L.RECIPE_SOURCE_SHIFT_CLICK_WAYPOINT, 0, 1, 0)
+    end
     GameTooltip:Show()
 end
 
@@ -110,7 +122,7 @@ local function button(row, onButtonClick, isPin)
     result.Active:SetBlendMode("ADD")
     result.Active:Hide()
     result:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight", "ADD")
-    result:SetScript("OnClick", function() onButtonClick(row.data) end)
+    result:SetScript("OnClick", function(self) onButtonClick(row.data, self) end)
     result:SetScript("OnEnter", function(self)
         row:LockHighlight()
         showButtonTooltip(self)
@@ -133,7 +145,50 @@ local function toggleMap(data)
     refreshAll()
 end
 
-local function togglePin(data)
+local function addWaypointChoices(menu, destinations, send, first, last)
+    local count = last - first + 1
+    if count > 16 then
+        -- keep large QuestieDB spawn lists short enough to fit
+        local size = math.max(16, math.ceil(count / 16))
+        for start = first, last, size do
+            local finish = math.min(start + size - 1, last)
+            local submenu = menu:CreateButton(string.format("%d–%d", start, finish))
+            addWaypointChoices(submenu, destinations, send, start, finish)
+        end
+        return
+    end
+    for i = first, last do
+        local destination = destinations[i]
+        local label = string.format(wt.L.RECIPE_SOURCE_POSITION, destination.x * 100, destination.y * 100)
+        if destination.searchArea then label = string.format(wt.L.RECIPE_SOURCE_WAYPOINT_AREA, label) end
+        menu:CreateButton(label, send, destination)
+    end
+end
+
+local function setWaypoint(data, button)
+    local marks = waypointMarks(data)
+    if not marks then return end
+    local destinations = RS.Marks.WaypointDestinations(marks)
+    local function send(destination)
+        wt.setMapWaypoint(data.place.map, destination.x, destination.y, data.text)
+    end
+    if #destinations == 1 then
+        send(destinations[1])
+    else
+        if GameTooltip:IsOwned(button) then GameTooltip:Hide() end
+        local openMenu = classic and MenuUtil.CreateContextMenu or wt.Forever.openContextMenu
+        openMenu(button, function(_, menu)
+            menu:CreateTitle(data.text)
+            addWaypointChoices(menu, destinations, send, 1, #destinations)
+        end)
+    end
+end
+
+local function togglePin(data, button)
+    if IsShiftKeyDown() then
+        setWaypoint(data, button)
+        return
+    end
     RS.Pins.Toggle(frame.current.recipe.spell, data.source, data.place)
 end
 

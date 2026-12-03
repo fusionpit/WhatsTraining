@@ -52,27 +52,35 @@ function wt.setWaypointProvider(id)
     if providers[id] then WT_WaypointProvider = id end
 end
 
-local function waypointTarget(npcInfo)
-    local uiMapId = wt.npcUiMapId(npcInfo)
+local function providerForMap(uiMapId)
     local provider = uiMapId and wt.activeWaypointProvider()
     if not provider then return end
     if provider.canSetWaypoint then
         local ok, can = xpcall(provider.canSetWaypoint, geterrorhandler(), provider, uiMapId)
         if not (ok and can) then return end
     end
-    return provider, uiMapId
+    return provider
+end
+
+function wt.canSetMapWaypoint(uiMapId)
+    return providerForMap(uiMapId) ~= nil
+end
+
+function wt.setMapWaypoint(uiMapId, x, y, title)
+    local provider = providerForMap(uiMapId)
+    if not provider then return false end
+    local ok, placed = xpcall(provider.setWaypoint, geterrorhandler(), provider, uiMapId, x, y, title)
+    return ok and placed ~= false
 end
 
 function wt.canSetWaypoint(npcInfo)
-    return waypointTarget(npcInfo) ~= nil
+    return wt.canSetMapWaypoint(wt.npcUiMapId(npcInfo))
 end
 
 function wt.setWaypoint(npcInfo)
-    local provider, uiMapId = waypointTarget(npcInfo)
-    if not provider then return false end
-    local ok, placed = xpcall(provider.setWaypoint, geterrorhandler(), provider, uiMapId,
-        npcInfo.x / 100, npcInfo.y / 100, npcInfo.masterName or npcInfo.name)
-    return ok and placed ~= false
+    local uiMapId = wt.npcUiMapId(npcInfo)
+    if not uiMapId then return false end
+    return wt.setMapWaypoint(uiMapId, npcInfo.x / 100, npcInfo.y / 100, npcInfo.masterName or npcInfo.name)
 end
 
 wt.registerWaypointProvider("tomtom", {

@@ -325,7 +325,7 @@ end
 ---tooltips or row clicks.
 ---@class WT_API.WaypointProvider
 ---@field name? string Label in the settings menu. Defaults to the provider's id.
----@field setWaypoint fun(self: WT_API.WaypointProvider, uiMapId: integer, x: number, y: number, title: string): boolean? Places a waypoint at `x`, `y` (0-1) for the trainer named `title`. Return `false` if nothing was placed.
+---@field setWaypoint fun(self: WT_API.WaypointProvider, uiMapId: integer, x: number, y: number, title: string): boolean? Places a waypoint at `x`, `y` (0-1) labeled `title`. Return `false` if nothing was placed.
 ---@field isAvailable? fun(self: WT_API.WaypointProvider): boolean Whether it can be used right now, e.g. its addon is loaded. Missing means always.
 ---@field canSetWaypoint? fun(self: WT_API.WaypointProvider, uiMapId: integer): boolean Whether it can place a waypoint on this map. Missing means every map.
 
