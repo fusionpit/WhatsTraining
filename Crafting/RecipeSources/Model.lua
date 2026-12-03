@@ -200,23 +200,30 @@ end
 local function drops(facts)
     local nodes = {}
     for _, drop in ipairs(facts) do
+        local category = drop.category
+        if wt.isForever() and category == "specific" and drop.instance and not drop.method then
+            category = "dungeon"
+        end
         local method = drop.method and L["RECIPE_SOURCE_DROP_" .. drop.method:upper()]
         local label = method
-            or L[drop.category == "drop" and "DROP" or "RECIPE_SOURCE_DROP_" .. drop.category:upper()] or drop.category
-        if drop.proposed or drop.review then label = string.format(L.RECIPE_SOURCE_DROP_PROPOSED, label) end
+            or L[category == "drop" and "DROP" or "RECIPE_SOURCE_DROP_" .. category:upper()] or category
+        local proposed = drop.proposed or drop.review
+        if proposed then label = string.format(L.RECIPE_SOURCE_DROP_PROPOSED, label) end
         local area = areaName(drop.area)
         local instance = drop.instance and GetRealZoneText and GetRealZoneText(drop.instance)
         if instance == area then instance = nil end
-        local levels = drop.category == "world" and drop.levels
+        local levels = category == "world" and drop.levels
             and string.format(L.RECIPE_SOURCE_CREATURE_LEVELS, drop.levels[1], drop.levels[2])
         local summary = detailJoin(levels, area, instance)
         local sources = sourceNodes(drop.sources or {})
-        if drop.category == "boss" or #sources == 0 then
+        if category == "boss" or category == "dungeon" or #sources == 0 then
             nodes[#nodes + 1] = entry(label, summary, "text", sources)
         else
-            local tooltip = {detailJoin(label, summary)}
             for _, node in ipairs(sources) do
-                node.tooltip = tooltip
+                if method or proposed or category ~= "specific" then
+                    node.detail = detailJoin(label, node.detail or summary)
+                    node.kind = "entry"
+                end
                 nodes[#nodes + 1] = node
             end
         end

@@ -16,6 +16,13 @@ local function text(parent, font)
     return label
 end
 
+local function addHighlight(row)
+    local highlight = row:CreateTexture(nil, "HIGHLIGHT")
+    highlight:SetAllPoints()
+    highlight:SetColorTexture(1, 1, 1, 0.1)
+    row:SetHighlightTexture(highlight)
+end
+
 local function visibleHeight()
     local height = 0
     for _, node in frame.provider:Enumerate(nil, nil, true) do height = height + heights[node:GetData().kind] end
@@ -47,22 +54,6 @@ local function onClick(row)
     resize()
 end
 
-local function truncated(label) return label:IsShown() and label:IsTruncated() end
-
-local function onEnter(row)
-    local details = row.data and row.data.tooltip
-    if not details and not truncated(row.name) and not truncated(row.detail) then return end
-    GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
-    GameTooltip:SetText(row.name:GetText(), 1, 1, 1)
-    if row.detail:IsShown() then GameTooltip:AddLine(row.detail:GetText(), 1, 1, 1) end
-    for _, line in ipairs(details or {}) do GameTooltip:AddLine(line, 1, 1, 1, true) end
-    GameTooltip:Show()
-end
-
-local function onLeave(row)
-    if GameTooltip:IsOwned(row) then GameTooltip:Hide() end
-end
-
 local function mapShown(data)
     local source, place = RS.MapPane.Shown()
     return source == data.source and place == data.place
@@ -74,7 +65,7 @@ local function showButtonTooltip(button)
     GameTooltip:Show()
 end
 
-local function setState(button, active, tooltip)
+local function setButtonState(button, active, tooltip)
     button.Active:SetShown(active)
     button.tooltip = tooltip
     if GameTooltip:IsOwned(button) then showButtonTooltip(button) end
@@ -84,9 +75,9 @@ local function refresh(row)
     local data = row.data
     if not (data and data.place) then return end
     local shown = mapShown(data)
-    setState(row.mapButton, shown, shown and wt.L.RECIPE_SOURCE_HIDE_MAP or wt.L.RECIPE_SOURCE_SHOW_MAP)
+    setButtonState(row.mapButton, shown, shown and wt.L.RECIPE_SOURCE_HIDE_MAP or wt.L.RECIPE_SOURCE_SHOW_MAP)
     local pin = RS.Pins.Find(frame.current.recipe.spell, data.place)
-    setState(row.pinButton, pin ~= nil, pin and wt.L.RECIPE_SOURCE_UNPIN or wt.L.RECIPE_SOURCE_PIN)
+    setButtonState(row.pinButton, pin ~= nil, pin and wt.L.RECIPE_SOURCE_UNPIN or wt.L.RECIPE_SOURCE_PIN)
     row.name:SetTextColor(unpack(pin and pin.color or colors[data.color or "text"]))
 end
 
@@ -120,8 +111,16 @@ local function button(row, onButtonClick, isPin)
     result.Active:Hide()
     result:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight", "ADD")
     result:SetScript("OnClick", function() onButtonClick(row.data) end)
-    result:SetScript("OnEnter", showButtonTooltip)
-    result:SetScript("OnLeave", onLeave)
+    result:SetScript("OnEnter", function(self)
+        row:LockHighlight()
+        showButtonTooltip(self)
+    end)
+    local function endHover(self)
+        row:UnlockHighlight()
+        if GameTooltip:IsOwned(self) then GameTooltip:Hide() end
+    end
+    result:SetScript("OnLeave", endHover)
+    result:SetScript("OnHide", endHover)
     return result
 end
 
@@ -140,6 +139,7 @@ end
 
 local function prepare(row, node, font)
     if not row.name then
+        addHighlight(row)
         row.toggle = row:CreateTexture(nil, "ARTWORK")
         row.toggle:SetSize(14, 14)
         row.toggle:SetPoint("RIGHT", -4, 0)
@@ -149,9 +149,6 @@ local function prepare(row, node, font)
         row.separator:SetPoint("TOPLEFT", 4, 0)
         row.separator:SetPoint("TOPRIGHT", -4, 0)
         row:SetScript("OnClick", onClick)
-        row:SetScript("OnEnter", onEnter)
-        row:SetScript("OnLeave", onLeave)
-        row:SetScript("OnHide", onLeave)
         row.pinButton = button(row, togglePin, true)
         row.mapButton = button(row, toggleMap)
         row.pinButton:SetPoint("RIGHT", row.toggle, "LEFT", -4, 0)
@@ -188,6 +185,7 @@ local function section(row, node)
         wt.SetCategoryHeader(row, node:GetData().text, node:IsCollapsed())
     else
         if not row.name then
+            addHighlight(row)
             local band = row:CreateTexture(nil, "BACKGROUND")
             band:SetAllPoints()
             band:SetColorTexture(unpack(colors.sectionBand))
@@ -209,10 +207,11 @@ local factories = {
     section = section,
     entry = function(row, node)
         local data = prepare(row, node, fonts.text)
-        row.name:SetPoint("TOPLEFT", 4, -5)
-        row.name:SetPoint("RIGHT", row.edge, "LEFT", -4, 0)
-        row.detail:SetPoint("TOPLEFT", row.name, "BOTTOMLEFT", 0, -4)
-        row.detail:SetPoint("RIGHT", row.edge, "LEFT", -4, 0)
+        local halfGap = 2
+        row.name:SetPoint("BOTTOMLEFT", row, "LEFT", 4, halfGap)
+        row.name:SetPoint("BOTTOMRIGHT", row.edge, "LEFT", -4, halfGap)
+        row.detail:SetPoint("TOPLEFT", row, "LEFT", 4, -halfGap)
+        row.detail:SetPoint("TOPRIGHT", row.edge, "LEFT", -4, -halfGap)
         row.detail:SetText(data.detail)
         row.detail:SetTextColor(unpack(colors.text))
         row.detail:Show()
@@ -275,20 +274,6 @@ local function create()
     frame.profession:SetPoint("TOPLEFT", frame.recipeName, "BOTTOMLEFT", 0, -6)
     frame.profession:SetPoint("RIGHT", -16, 0)
     frame.profession:SetTextColor(unpack(colors.text))
-    local recipeHover = CreateFrame("Frame", nil, frame)
-    recipeHover:SetPoint("TOPLEFT", frame.icon)
-    recipeHover:SetPoint("BOTTOMLEFT", frame.icon)
-    recipeHover:SetPoint("RIGHT", frame.recipeName)
-    recipeHover:SetScript("OnEnter", function(self)
-        local row = frame.current
-        if not row or not row.recipe then return end
-        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        GameTooltip:SetSpellByID(row.recipe.spell)
-        GameTooltip:Show()
-    end)
-    recipeHover:SetScript("OnLeave", onLeave)
-    recipeHover:SetScript("OnHide", onLeave)
-    recipeHover:SetMouseClickEnabled(false) -- clicks fall through, so the popup still drags from here
     local scroll = CreateFrame("Frame", nil, frame, "WowScrollBoxList")
     frame.scroll = scroll
     scroll:SetPoint("TOPLEFT", 16, -HEADER)
@@ -303,7 +288,6 @@ local function create()
         local kind = node:GetData().kind
         factory(kind == "section" and sectionTemplate or "Button", factories[kind])
     end)
-    view:SetElementResetter(onLeave)
     ScrollUtil.InitScrollBoxListWithScrollBar(scroll, scrollbar, view)
 
     local close = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
