@@ -207,12 +207,20 @@ local function drops(facts)
         local area = areaName(drop.area)
         local instance = drop.instance and GetRealZoneText and GetRealZoneText(drop.instance)
         if instance == area then instance = nil end
-        local levels = drop.levels and string.format(L.RECIPE_SOURCE_CREATURE_LEVELS, drop.levels[1], drop.levels[2])
-        local node = entry(label, detailJoin(levels, area, instance), "text", sourceNodes(drop.sources or {}))
-        node.bare = not method and drop.category == "specific" and not (drop.proposed or drop.review) and not node.detail
-        nodes[#nodes + 1] = node
+        local levels = drop.category == "world" and drop.levels
+            and string.format(L.RECIPE_SOURCE_CREATURE_LEVELS, drop.levels[1], drop.levels[2])
+        local summary = detailJoin(levels, area, instance)
+        local sources = sourceNodes(drop.sources or {})
+        if drop.category == "boss" or #sources == 0 then
+            nodes[#nodes + 1] = entry(label, summary, "text", sources)
+        else
+            local tooltip = {detailJoin(label, summary)}
+            for _, node in ipairs(sources) do
+                node.tooltip = tooltip
+                nodes[#nodes + 1] = node
+            end
+        end
     end
-    if #nodes == 1 and nodes[1].bare and nodes[1].children then return nodes[1].children end
     return nodes
 end
 

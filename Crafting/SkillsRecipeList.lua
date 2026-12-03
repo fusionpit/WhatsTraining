@@ -79,7 +79,6 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
 
     local function showTooltip(row)
         if not row.data or not row.data.recipe then return end
-        if row.sourceIcons and row.source:IsShown() and row.source:IsMouseOver() then return end
         GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
         view.tooltipRow = row
         GameTooltip:SetSpellByID(row.data.recipe.spell)
@@ -307,13 +306,7 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
                         row:GetScript("OnClick")(row, button)
                     end
                 end)
-                group:SetScript("OnEnter", function()
-                    row:LockHighlight()
-                    hideTooltip(row)
-                end)
-                local function unlockHighlight() row:UnlockHighlight() end
-                group:SetScript("OnLeave", unlockHighlight)
-                group:SetScript("OnHide", unlockHighlight)
+                group:SetMouseMotionEnabled(false)
                 group:Hide()
                 row.source, row.sourceIcons = group, {}
             end
