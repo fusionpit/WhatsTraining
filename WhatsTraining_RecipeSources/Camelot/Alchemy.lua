@@ -68,13 +68,13 @@ r[12609]={trainers={34,44,46,51,57,61,62}}
 r[15833]={trainers={34,51,61}}
 r[17187]={vendors={369}}
 r[17551]={trainers={34,51,61}}
-r[17552]={drops={{category="specific",sources={694}}}}
+r[17552]={drops={{category="specific",sources={701}}}}
 r[17553]={vendors={324,543}}
 r[17554]={vendors={325,326}}
-r[17555]={drops={{category="specific",sources={695,696}}}}
-r[17557]={drops={{category="container",sources={697}}}}
+r[17555]={drops={{category="specific",sources={702,703}}}}
+r[17557]={drops={{category="container",sources={704}}}}
 r[17559]={vendors={661,662,663}}
-r[17560]={vendors={698}}
+r[17560]={vendors={705}}
 r[17561]={vendors={109}}
 r[17562]={vendors={524}}
 r[17563]={drops={{category="world",levels={45,60}}}}
@@ -82,33 +82,29 @@ r[17564]={drops={{category="world",levels={45,60}}}}
 r[17565]={drops={{category="world",levels={45,60}}}}
 r[17566]={drops={{category="world",levels={42,59}}}}
 r[17570]={drops={{category="world",levels={45,61}}}}
-r[17571]={drops={{category="specific",sources={699,700,701}}}}
+r[17571]={drops={{category="specific",sources={706,707,708}}}}
 r[17572]={drops={{category="world",levels={50,60}}}}
 r[17573]={drops={{category="world",levels={50,60}}}}
-r[17574]={drops={{category="specific",instance=229,sources={702,703}}}}
-r[17575]={drops={{category="specific",sources={704}}}}
-r[17576]={drops={{category="specific",sources={705}}}}
-r[17577]={drops={{category="specific",sources={706}}}}
-r[17580]={drops={{category="boss",area=2057,instance=289,sources={707}}},vendors={524}}
-r[17632]={vendors={708}}
-r[17634]={vendors={709}}
-r[17635]={drops={{category="boss",instance=229,sources={710}}},vendors={709}}
-r[17636]={drops={{category="specific",area=2017,instance=329,sources={711}}},vendors={709}}
-r[17637]={drops={{category="boss",area=2057,instance=289,sources={712}}},vendors={709}}
-r[17638]={drops={{category="boss",instance=229,sources={713}}},vendors={709}}
-r[21923]={drops={{category="container",sources={802}}}}
+r[17574]={drops={{category="specific",instance=229,sources={709,710}}}}
+r[17575]={drops={{category="specific",sources={711}}}}
+r[17576]={drops={{category="specific",sources={712}}}}
+r[17577]={drops={{category="specific",sources={713}}}}
+r[17580]={drops={{category="boss",area=2057,instance=289,sources={714}}},vendors={524}}
+r[17632]={vendors={715}}
+r[17634]={vendors={716}}
+r[17635]={drops={{category="boss",instance=229,sources={717}}},vendors={716}}
+r[17636]={drops={{category="specific",area=2017,instance=329,sources={718}}},vendors={716}}
+r[17637]={drops={{category="boss",area=2057,instance=289,sources={719}}},vendors={716}}
+r[17638]={drops={{category="boss",instance=229,sources={720}}},vendors={716}}
+r[21923]={drops={{category="container",sources={805}}}}
 r[22808]={trainers={34,44,46,51,57,61,62}}
-r[24365]={vendors={824}}
-r[24366]={vendors={824}}
+r[25146]={vendors={797}}
+r[26277]={drops={{category="specific",sources={850,851,852}}}}
 end fill() end
 do local function fill()
-r[24367]={vendors={824}}
-r[24368]={vendors={824}}
-r[25146]={vendors={793}}
-r[26277]={drops={{category="specific",sources={848,849,850}}}}
-r[1230564]={trainers={32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62},quests={{name="Camping 101: Alchemy",level=4,alternatives={{areas={1537,1},sides={"Alliance"},starts={33,860},ends={33},id=96045},{areas={14},sides={"Horde"},starts={861},ends={55},id=97899},{areas={12},sides={"Alliance"},starts={862},ends={32},id=97915},{areas={215},sides={"Horde"},starts={863},ends={56},id=97927},{areas={141},sides={"Alliance"},starts={864},ends={42},id=97938},{areas={85},sides={"Horde"},starts={865},ends={36},id=97951},{areas={16593},starts={866},ends={60},id=97963}}}}}
+r[1230564]={trainers={32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62},quests={{name="Camping 101: Alchemy",level=4,alternatives={{areas={1537,1},sides={"Alliance"},starts={33,861},ends={33},id=96045},{areas={14},sides={"Horde"},starts={862},ends={55},id=97899},{areas={12},sides={"Alliance"},starts={863},ends={32},id=97915},{areas={215},sides={"Horde"},starts={864},ends={56},id=97927},{areas={141},sides={"Alliance"},starts={865},ends={42},id=97938},{areas={85},sides={"Horde"},starts={866},ends={36},id=97951},{areas={16593},starts={867},ends={60},id=97963}}}}}
 r[1231583]={trainers={305,306}}
-r[1244421]={quests={{name="Running Firewater",level=47,alternatives={{areas={16},starts={868},ends={869},id=86927}}}}}
+r[1244421]={quests={{name="Running Firewater",level=47,alternatives={{areas={16},starts={869},ends={870},id=86927}}}}}
 r[1244645]={trainers={305,306}}
 r[1244646]={trainers={305,306}}
 r[1244647]={trainers={305,306}}
@@ -117,58 +113,58 @@ r[1249630]={trainers={32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,5
 r[1249631]={trainers={34,36,37,38,39,41,43,44,45,46,47,48,49,51,53,56,57,58,59,60,61,62}}
 r[1249632]={trainers={34,44,46,51,57,61,62}}
 r[1249633]={trainers={32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62}}
-r[1250776]={drops={{category="specific",sources={908}}}}
-r[1250777]={vendors={909,910}}
-r[1250778]={vendors={909,910}}
-r[1250779]={drops={{category="specific",sources={911,912,913}}}}
-r[1250780]={vendors={909,910}}
-r[1250781]={drops={{category="specific",sources={914}}}}
-r[1250782]={vendors={909,910}}
-r[1250783]={drops={{category="specific",sources={915}}}}
-r[1250784]={vendors={909,910}}
-r[1250785]={vendors={909,910}}
-r[1250786]={vendors={909,910}}
-r[1250787]={vendors={909,910}}
-r[1250788]={drops={{category="specific",sources={916,917}}}}
-r[1250789]={vendors={909,910}}
-r[1250790]={vendors={909,910}}
-r[1250791]={vendors={909,910}}
-r[1250792]={vendors={909,910}}
-r[1250793]={drops={{category="specific",sources={918,919}}}}
-r[1250794]={vendors={909,910}}
-r[1250795]={drops={{category="specific",sources={920}}}}
-r[1250796]={vendors={909,910}}
-r[1250797]={vendors={909,910}}
-r[1250798]={drops={{category="specific",sources={921}}}}
-r[1250799]={vendors={909,910}}
-r[1250800]={vendors={909,910}}
-r[1250801]={vendors={909,910}}
-r[1250802]={drops={{category="specific",sources={922}}}}
-r[1251729]={drops={{category="specific",sources={923,924}}}}
-r[1251730]={drops={{category="specific",sources={925,926}}}}
-r[1251731]={vendors={909,910}}
-r[1251732]={vendors={551,550},quests={{name="A New Need for Shadow Protection",level=30,alternatives={{areas={405},starts={927},id=92754}}}}}
-r[1251733]={drops={{category="specific",sources={928}}}}
-r[1251734]={vendors={909,910}}
-r[1251735]={drops={{category="specific",sources={929,930,931,932}}}}
-r[1251736]={drops={{category="specific",sources={933}}}}
-r[1251737]={vendors={909,910}}
-r[1251738]={vendors={551,550},quests={{name="A New Need for Shadow Protection",level=30,alternatives={{areas={405},starts={927},id=92754}}}}}
-r[1251739]={drops={{category="specific",sources={934}}}}
-r[1251740]={vendors={909,910}}
-r[1251741]={drops={{category="specific",sources={935,936}}}}
-r[1251742]={drops={{category="specific",sources={937,352}}}}
-r[1251743]={vendors={909,910}}
-r[1251744]={quests={{name="Badlands Reagent Run II",level=40,alternatives={{areas={3},sides={"Horde"},starts={938},ends={938},id=2203},{areas={38},sides={"Alliance"},starts={35},ends={35},id=2501}}}}}
-r[1251745]={drops={{category="specific",sources={939}}}}
-r[1251747]={vendors={909,910}}
-r[1251748]={vendors={909,910}}
-r[1251749]={vendors={909,910}}
-r[1251750]={vendors={909,910}}
-r[1251751]={vendors={909,910}}
-r[1251752]={vendors={909,910}}
-r[1251753]={vendors={543},quests={{name="Gettin' Buzzed",level=45,alternatives={{areas={16},sides={"Alliance"},starts={940},ends={940},id=89013},{areas={16},sides={"Horde"},starts={941},ends={941},id=91608}}}}}
-r[1263005]={drops={{category="boss",area=16611,instance=2999,sources={1179}}}}
-r[1263078]={drops={{category="boss",area=2057,instance=289,sources={712}}}}
-r[1317279]={drops={{category="specific",sources={1213,1214}}}}
+r[1250776]={drops={{category="specific",sources={909}}}}
+r[1250777]={vendors={910,911}}
+r[1250778]={vendors={910,911}}
+r[1250779]={drops={{category="specific",sources={912,913,914}}}}
+r[1250780]={vendors={910,911}}
+r[1250781]={drops={{category="specific",sources={915}}}}
+r[1250782]={vendors={910,911}}
+r[1250783]={drops={{category="specific",sources={916}}}}
+r[1250784]={vendors={910,911}}
+r[1250785]={vendors={910,911}}
+r[1250786]={vendors={910,911}}
+r[1250787]={vendors={910,911}}
+r[1250788]={drops={{category="specific",sources={917,918}}}}
+r[1250789]={vendors={910,911}}
+r[1250790]={vendors={910,911}}
+r[1250791]={vendors={910,911}}
+r[1250792]={vendors={910,911}}
+r[1250793]={drops={{category="specific",sources={919,920}}}}
+r[1250794]={vendors={910,911}}
+r[1250795]={drops={{category="specific",sources={921}}}}
+r[1250796]={vendors={910,911}}
+r[1250797]={vendors={910,911}}
+r[1250798]={drops={{category="specific",sources={922}}}}
+r[1250799]={vendors={910,911}}
+r[1250800]={vendors={910,911}}
+r[1250801]={vendors={910,911}}
+r[1250802]={drops={{category="specific",sources={923}}}}
+r[1251729]={drops={{category="specific",sources={924,925}}}}
+r[1251730]={drops={{category="specific",sources={926,927}}}}
+r[1251731]={vendors={910,911}}
+r[1251732]={vendors={551,550},quests={{name="A New Need for Shadow Protection",level=30,alternatives={{areas={405},starts={928},id=92754}}}}}
+r[1251733]={drops={{category="specific",sources={929}}}}
+r[1251734]={vendors={910,911}}
+r[1251735]={drops={{category="specific",sources={930,931,932,933}}}}
+r[1251736]={drops={{category="specific",sources={934}}}}
+r[1251737]={vendors={910,911}}
+r[1251738]={vendors={551,550},quests={{name="A New Need for Shadow Protection",level=30,alternatives={{areas={405},starts={928},id=92754}}}}}
+r[1251739]={drops={{category="specific",sources={935}}}}
+r[1251740]={vendors={910,911}}
+r[1251741]={drops={{category="specific",sources={936,937}}}}
+r[1251742]={drops={{category="specific",sources={938,352}}}}
+r[1251743]={vendors={910,911}}
+r[1251744]={quests={{name="Badlands Reagent Run II",level=40,alternatives={{areas={3},sides={"Horde"},starts={939},ends={939},id=2203},{areas={38},sides={"Alliance"},starts={35},ends={35},id=2501}}}}}
+r[1251745]={drops={{category="specific",sources={940}}}}
+r[1251747]={vendors={910,911}}
+r[1251748]={vendors={910,911}}
+r[1251749]={vendors={910,911}}
+r[1251750]={vendors={910,911}}
+r[1251751]={vendors={910,911}}
+r[1251752]={vendors={910,911}}
+r[1251753]={vendors={543},quests={{name="Gettin' Buzzed",level=45,alternatives={{areas={16},sides={"Alliance"},starts={941},ends={941},id=89013},{areas={16},sides={"Horde"},starts={942},ends={942},id=91608}}}}}
+r[1263005]={drops={{category="boss",area=16611,instance=2999,sources={1180}}}}
+r[1263078]={drops={{category="boss",area=2057,instance=289,sources={719}}}}
+r[1317279]={drops={{category="specific",sources={1214,1215}}}}
 end fill() end

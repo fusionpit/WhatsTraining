@@ -58,68 +58,67 @@ r[15910]={vendors={628,256,209}}
 r[15915]={vendors={595,630,318}}
 r[15933]={vendors={631,632,633}}
 r[15935]={vendors={634}}
-r[18238]={vendors={714}}
+r[18238]={vendors={721}}
 r[18239]={vendors={361}}
-r[18240]={vendors={714}}
+r[18240]={vendors={721}}
 r[18241]={vendors={361}}
 r[18242]={vendors={361}}
-r[18243]={vendors={714}}
-r[18244]={vendors={714}}
+r[18243]={vendors={721}}
+r[18244]={vendors={721}}
 r[18245]={vendors={626,627}}
 r[18246]={vendors={626,627}}
 r[18247]={vendors={626,627}}
-r[18260]={quests={{name="Clamlette Surprise",level=35,alternatives={{areas={440},starts={716},ends={716},id=6610}}}}}
-r[20626]={vendors={791,792}}
+r[18260]={quests={{name="Clamlette Surprise",level=35,alternatives={{areas={440},starts={723},ends={723},id=6610}}}}}
+r[20626]={vendors={795,796}}
 r[20916]={vendors={448,361,453,454,319,439,443,215,455}}
-r[21143]={vendors={794,795,796,797,798,799}}
-r[21144]={vendors={794,795,796,797,798,799}}
+r[21143]={vendors={798,799,800,801,802,803}}
+r[21144]={vendors={798,799,800,801,802,803}}
 r[21175]={trainers={113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132}}
-r[22480]={vendors={804,805,716,806}}
-r[22761]={drops={{category="boss",instance=429,sources={808}}}}
+r[22480]={vendors={807,808,723,809}}
+r[22761]={drops={{category="boss",instance=429,sources={811}}}}
 r[24418]={vendors={625}}
-r[24801]={quests={{name="Desert Recipe",level=54,alternatives={{areas={1377},starts={825},ends={826},id=8307}}}}}
-r[25659]={quests={{name="Dirge's Kickin' Chimaerok Chops",level=60,alternatives={{areas={440},starts={716},ends={716},id=8586}}}}}
-r[25704]={vendors={259,449,361,446,830,831,832,438,451,833,834,835,215,836,837,838,839,128,840,841,842,843,844,845,846}}
-r[25954]={vendors={259,449,361,446,830,831,832,438,451,833,834,835,215,836,837,838,839,128,840,841,842,843,844,845,846}}
+r[24801]={quests={{name="Desert Recipe",level=54,alternatives={{areas={1377},starts={827},ends={828},id=8307}}}}}
+r[25704]={vendors={259,449,361,446,832,833,834,438,451,835,836,837,215,838,839,840,841,128,842,843,844,845,846,847,848}}
+r[25954]={vendors={259,449,361,446,832,833,834,438,451,835,836,837,215,838,839,840,841,128,842,843,844,845,846,847,848}}
 r[1229737]={trainers={113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132}}
-r[1249957]={drops={{category="specific",sources={887}}}}
-r[1249958]={drops={{category="specific",sources={888}}}}
+r[1249957]={drops={{category="specific",sources={888}}}}
+r[1249958]={drops={{category="specific",sources={889}}}}
 r[1249959]={drops={{category="specific",sources={581}}}}
-r[1249960]={drops={{category="specific",sources={889}}}}
-r[1249961]={drops={{category="specific",sources={890}}}}
-r[1249962]={drops={{category="specific",sources={891}}}}
-r[1249963]={vendors={839,842}}
-r[1249964]={vendors={839,842}}
-r[1249965]={vendors={839,842}}
-r[1249966]={vendors={839,842}}
-r[1249967]={vendors={839,842}}
-r[1249968]={vendors={839,842}}
-r[1250142]={vendors={718}}
-r[1250144]={drops={{category="specific",sources={892}}}}
-r[1250145]={drops={{category="specific",sources={893}}}}
-r[1250146]={drops={{category="specific",sources={894}}}}
-r[1250147]={drops={{category="specific",sources={895}}}}
-r[1250148]={quests={{name="Now We're Cooking",level=54,alternatives={{areas={616},sides={"Alliance"},starts={896},ends={896},id=92433},{areas={616},sides={"Horde"},starts={873},ends={873},id=97119}}}}}
+r[1249960]={drops={{category="specific",sources={890}}}}
+r[1249961]={drops={{category="specific",sources={891}}}}
+r[1249962]={drops={{category="specific",sources={892}}}}
+r[1249963]={vendors={841,844}}
+r[1249964]={vendors={841,844}}
+r[1249965]={vendors={841,844}}
+r[1249966]={vendors={841,844}}
+r[1249967]={vendors={841,844}}
+r[1249968]={vendors={841,844}}
+r[1250142]={vendors={725}}
+r[1250144]={drops={{category="specific",sources={893}}}}
+r[1250145]={drops={{category="specific",sources={894}}}}
+r[1250146]={drops={{category="specific",sources={895}}}}
+r[1250147]={drops={{category="specific",sources={896}}}}
+r[1250148]={quests={{name="Now We're Cooking",level=54,alternatives={{areas={616},sides={"Alliance"},starts={897},ends={897},id=92433},{areas={616},sides={"Horde"},starts={874},ends={874},id=97119}}}}}
+r[1250149]={drops={{category="specific",sources={898}}}}
 end fill() end
 do local function fill()
-r[1250149]={drops={{category="specific",sources={897}}}}
-r[1250150]={drops={{category="specific",sources={898}}}}
-r[1250151]={drops={{category="specific",sources={899}}}}
-r[1250153]={drops={{category="specific",sources={900}}}}
-r[1250154]={drops={{category="specific",sources={901}}},quests={{name="Changing Tastes",level=24,alternatives={{areas={1637},sides={"Horde"},starts={902},ends={902},id=95697}}}}}
-r[1250155]={drops={{category="specific",sources={903}}}}
-r[1250156]={drops={{category="specific",sources={904,905}}}}
-r[1250157]={drops={{category="specific",sources={906}}}}
-r[1250158]={drops={{category="specific",sources={907}}}}
+r[1250150]={drops={{category="specific",sources={899}}}}
+r[1250151]={drops={{category="specific",sources={900}}}}
+r[1250153]={drops={{category="specific",sources={901}}}}
+r[1250154]={drops={{category="specific",sources={902}}},quests={{name="Changing Tastes",level=24,alternatives={{areas={1637},sides={"Horde"},starts={903},ends={903},id=95697}}}}}
+r[1250155]={drops={{category="specific",sources={904}}}}
+r[1250156]={drops={{category="specific",sources={905,906}}}}
+r[1250157]={drops={{category="specific",sources={907}}}}
+r[1250158]={drops={{category="specific",sources={908}}}}
 r[1252566]={drops={{category="zone",area=44,levels={14,23}}}}
-r[1262978]={drops={{category="boss",area=1581,instance=36,sources={952}}}}
-r[1263067]={drops={{category="boss",instance=229,sources={690}}}}
+r[1262978]={drops={{category="boss",area=1581,instance=36,sources={953}}}}
+r[1263067]={drops={{category="boss",instance=229,sources={697}}}}
 r[1270633]={quests={{name="Restocking the Larders",level=4,alternatives={{areas={16593},starts={128},ends={128},id=92553}}}}}
 r[1270635]={quests={{name="Crab Season",level=4,alternatives={{areas={16593},starts={131},ends={131},id=93317}}}}}
-r[1283400]={drops={{category="boss",area=718,instance=43,sources={978}}}}
-r[1291341]={drops={{category="boss",instance=3039,sources={1203}}}}
-r[1294014]={vendors={708}}
-r[1295805]={vendors={843},quests={{name="A Taste of the Sea",level=36,alternatives={{areas={16591},starts={843},ends={843},id=95121}}}}}
-r[1295834]={vendors={1204,1103},quests={{name="Paletusk Harvesting",level=38,alternatives={{areas={16591},sides={"Horde"},starts={1204},ends={1204},id=95162}}}}}
+r[1283400]={drops={{category="boss",area=718,instance=43,sources={979}}}}
+r[1291341]={drops={{category="boss",instance=3039,sources={1204}}}}
+r[1294014]={vendors={715}}
+r[1295805]={vendors={845},quests={{name="A Taste of the Sea",level=36,alternatives={{areas={16591},starts={845},ends={845},id=95121}}}}}
+r[1295834]={vendors={1205,1104},quests={{name="Paletusk Harvesting",level=38,alternatives={{areas={16591},sides={"Horde"},starts={1205},ends={1205},id=95162}}}}}
 r[1319313]={other={"world_object"}}
 end fill() end

@@ -131,6 +131,5 @@ ns.Recipes[185] = {
     { spell = 1225762, skill = 280, creates = 238641 },
     { spell = 1225763, skill = 280, creates = 238642 },
     { spell = 24801, skill = 285, creates = 20452, source = { "quest" } },
-    { spell = 25659, skill = 300, creates = 21023, count = 5, teach = 21025, source = { "quest" }, reputation = { 910, 4, ns.L.FACTION_910 }, bound = false },
     { spell = 1263067, skill = 300, creates = 279982, teach = 273115, source = { "drop" }, bound = false },
 }

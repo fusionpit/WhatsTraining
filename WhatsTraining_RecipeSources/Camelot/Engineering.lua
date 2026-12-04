@@ -108,98 +108,96 @@ r[13240]={trainers={486,487,488}}
 r[15255]={trainers={272,274,276,283}}
 r[19567]={trainers={274,283}}
 r[19788]={trainers={274,283}}
-r[19790]={vendors={774,498}}
-r[19791]={vendors={774,498}}
+r[19790]={vendors={779,498}}
+r[19791]={vendors={779,498}}
 r[19792]={drops={{category="world",levels={40,55}}}}
 r[19793]={drops={{category="world",levels={46,60}}}}
-r[19794]={drops={{category="specific",sources={775}}}}
-r[19795]={vendors={776,777}}
-r[19796]={drops={{category="specific",area=1584,instance=230,sources={778}}}}
+r[19794]={drops={{category="specific",sources={780}}}}
+r[19795]={vendors={781,782}}
+r[19796]={drops={{category="specific",area=1584,instance=230,sources={783}}}}
 r[19799]={drops={{category="specific",area=1584,instance=230,sources={605}}}}
 r[19800]={drops={{category="world",levels={45,59}}}}
-r[19814]={vendors={776,777}}
-r[19815]={vendors={776}}
-r[19819]={drops={{category="specific",area=2017,instance=329,sources={779}}}}
+r[19814]={vendors={781,782}}
+r[19815]={vendors={781}}
+r[19819]={drops={{category="specific",area=2017,instance=329,sources={784}}}}
 r[19825]={drops={{category="specific",area=1584,instance=230,sources={600}}}}
-r[19830]={drops={{category="specific",sources={706}}}}
+r[19830]={drops={{category="specific",sources={713}}}}
 r[19831]={drops={{category="world",levels={49,60}}}}
-r[19833]={drops={{category="specific",sources={780}}}}
-r[21940]={drops={{category="container",sources={802}}}}
+r[19833]={drops={{category="specific",sources={785}}}}
+r[21940]={drops={{category="container",sources={805}}}}
 r[22704]={other={"world_object"}}
-r[23066]={vendors={774}}
-r[23067]={vendors={814,498}}
-r[23068]={vendors={815,816}}
-r[23069]={vendors={817,818}}
+r[23066]={vendors={779}}
+r[23067]={vendors={817,498}}
+r[23068]={vendors={818,819}}
+r[23069]={vendors={820,821}}
 r[23070]={trainers={274,283}}
 r[23071]={vendors={297}}
-r[23077]={vendors={776}}
-r[23078]={drops={{category="boss",area=1584,instance=230,sources={698}}}}
-r[23079]={drops={{category="object",sources={819}}}}
-r[23080]={vendors={776}}
-r[23081]={drops={{category="boss",instance=229,sources={820}}}}
-r[23082]={drops={{category="specific",area=2017,instance=329,sources={779}}}}
+r[23077]={vendors={781}}
+r[23078]={drops={{category="boss",area=1584,instance=230,sources={705}}}}
+r[23079]={drops={{category="object",sources={822}}}}
+r[23080]={vendors={781}}
+r[23081]={drops={{category="boss",instance=229,sources={823}}}}
+r[23082]={drops={{category="specific",area=2017,instance=329,sources={784}}}}
 r[23096]={drops={{category="specific",area=1584,instance=230,sources={605}}}}
 r[23129]={drops={{category="specific",area=1584,instance=230,sources={605}}}}
-r[23507]={vendors={823}}
-r[24356]={vendors={824}}
-r[24357]={vendors={824}}
-r[26011]={quests={{name="A Yeti of Your Own",level=55,alternatives={{areas={618},starts={847},ends={847},id=8798}}}}}
-r[26442]={quests={{name="Firework Launcher",level=45,alternatives={{areas={493},starts={852},ends={852},id=8877}}}}}
-r[26443]={quests={{name="Cluster Launcher",level=55,alternatives={{areas={493},starts={852},ends={852},id=8882}}}}}
-r[28327]={vendors={857},quests={{name="40 Tickets - Schematic: Steam Tonk Controller",level=45,alternatives={{ends={857},id=9249}}}}}
-r[1230656]={trainers={265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284},quests={{name="Camping 101: Engineering",level=4,alternatives={{areas={1},sides={"Alliance"},starts={860},ends={266},id=96058},{areas={14},sides={"Horde"},starts={861},ends={277},id=97902},{areas={12},sides={"Alliance"},starts={862},ends={278},id=97918},{areas={215},sides={"Horde"},starts={863},ends={275},id=97930},{areas={141},sides={"Alliance"},starts={864},ends={282},id=97941},{areas={85},sides={"Horde"},starts={865},ends={271},id=97954},{areas={16593},starts={284},ends={284},id=98285}}}}}
+r[23507]={vendors={826}}
+r[26011]={quests={{name="A Yeti of Your Own",level=55,alternatives={{areas={618},starts={849},ends={849},id=8798}}}}}
+r[26442]={quests={{name="Firework Launcher",level=45,alternatives={{areas={493},starts={854},ends={854},id=8877}}}}}
+r[26443]={quests={{name="Cluster Launcher",level=55,alternatives={{areas={493},starts={854},ends={854},id=8882}}}}}
+r[28327]={vendors={858},quests={{name="40 Tickets - Schematic: Steam Tonk Controller",level=45,alternatives={{ends={858},id=9249}}}}}
+r[1230656]={trainers={265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284},quests={{name="Camping 101: Engineering",level=4,alternatives={{areas={1},sides={"Alliance"},starts={861},ends={266},id=96058},{areas={14},sides={"Horde"},starts={862},ends={277},id=97902},{areas={12},sides={"Alliance"},starts={863},ends={278},id=97918},{areas={215},sides={"Horde"},starts={864},ends={275},id=97930},{areas={141},sides={"Alliance"},starts={865},ends={282},id=97941},{areas={85},sides={"Horde"},starts={866},ends={271},id=97954},{areas={16593},starts={284},ends={284},id=98285}}}}}
 r[1249634]={trainers={272,274,276,283}}
-r[1263034]={drops={{category="boss",area=1581,instance=36,sources={950}}}}
-r[1263083]={drops={{category="specific",area=2017,instance=329,sources={1188}}}}
-r[1266893]={vendors={1189,1190}}
-r[1266905]={vendors={1189,1190}}
-r[1266906]={vendors={1189,1190}}
-r[1266907]={vendors={1189,1190}}
-r[1266908]={vendors={1189,1190}}
-r[1266909]={vendors={1189,1190}}
-r[1266910]={drops={{category="specific",sources={1191}}}}
+r[1263034]={drops={{category="boss",area=1581,instance=36,sources={951}}}}
+r[1263083]={drops={{category="specific",area=2017,instance=329,sources={1189}}}}
+r[1266893]={vendors={1190,1191}}
+r[1266905]={vendors={1190,1191}}
+r[1266906]={vendors={1190,1191}}
+r[1266907]={vendors={1190,1191}}
+r[1266908]={vendors={1190,1191}}
+r[1266909]={vendors={1190,1191}}
+r[1266910]={drops={{category="specific",sources={1192}}}}
 r[1266911]={drops={{category="specific",area=16732,instance=2998,sources={569}},{category="specific",sources={573}}}}
-r[1266912]={vendors={1189,1190}}
-r[1266913]={drops={{category="specific",sources={1192}}}}
-r[1266914]={vendors={1189,1190}}
-r[1266915]={drops={{category="specific",sources={1193}}}}
-r[1266916]={drops={{category="specific",area=1337,instance=70,sources={1194}}}}
-r[1266917]={drops={{category="specific",sources={1195}}}}
+r[1266912]={vendors={1190,1191}}
+r[1266913]={drops={{category="specific",sources={1193}}}}
+r[1266914]={vendors={1190,1191}}
+r[1266915]={drops={{category="specific",sources={1194}}}}
+r[1266916]={drops={{category="specific",area=1337,instance=70,sources={1195}}}}
+r[1266917]={drops={{category="specific",sources={1196}}}}
 r[1266918]={drops={{category="specific",sources={529}}}}
-r[1266919]={vendors={1189,1190}}
-r[1266920]={vendors={1189,1190}}
-r[1266921]={drops={{category="specific",sources={1196}}}}
-r[1266922]={drops={{category="specific",sources={1197}}}}
-r[1266923]={vendors={1189,1190}}
-r[1266924]={vendors={1189,1190}}
-r[1266925]={vendors={1189,1190}}
-r[1266926]={drops={{category="specific",sources={723}}}}
-r[1266927]={drops={{category="specific",sources={1198}}}}
-r[1266928]={drops={{category="specific",sources={782}}}}
-r[1266929]={drops={{category="specific",sources={1199}}}}
-r[1266931]={drops={{category="specific",sources={1200}}}}
-r[1266932]={drops={{category="specific",area=2057,instance=289,sources={885}}}}
-r[1266933]={drops={{category="specific",area=2017,instance=329,sources={779}}}}
-r[1266934]={drops={{category="specific",instance=2974,sources={1201}}}}
-r[1266935]={vendors={1189,1190}}
-r[1266936]={vendors={872},quests={{name="Itching for a Fixing",level=54,alternatives={{areas={616},sides={"Alliance"},id=91564}}}}}
-r[1266937]={vendors={1189,1190}}
-r[1266938]={vendors={1189,1190}}
-r[1266940]={vendors={1189,1190}}
-r[1286792]={vendors={551,550},quests={{name="Gizmo for Warug",level=30,alternatives={{areas={405},starts={1202},ends={1202},id=1371}}}}}
-r[1286796]={vendors={551,550},quests={{name="Gizmo for Warug",level=30,alternatives={{areas={405},starts={1202},ends={1202},id=1371}}}}}
-r[1293088]={drops={{category="boss",area=721,instance=90,sources={1007}}}}
-r[1302161]={drops={{category="specific",sources={1209}}},quests={{name="Harvesting the Harvesters",level=8,alternatives={{areas={40},sides={"Alliance"},starts={1210},ends={1210},id=92911}}}}}
-r[1308178]={vendors={1189,1190}}
-r[1308179]={vendors={1189,1190}}
-r[1308180]={vendors={1189,1190}}
-r[1308183]={vendors={1189,1190}}
-r[1308184]={vendors={1189,1190}}
-r[1308185]={vendors={1189,1190}}
-r[1308186]={vendors={1189,1190}}
-r[1317270]={drops={{category="specific",sources={1212}}}}
-r[1317958]={vendors={1189,1190}}
-r[1317959]={vendors={1189,1190}}
-r[1317960]={vendors={1189,1190}}
-r[1317961]={vendors={1189,1190}}
+r[1266919]={vendors={1190,1191}}
+r[1266920]={vendors={1190,1191}}
+r[1266921]={drops={{category="specific",sources={1197}}}}
+r[1266922]={drops={{category="specific",sources={1198}}}}
+r[1266923]={vendors={1190,1191}}
+r[1266924]={vendors={1190,1191}}
+r[1266925]={vendors={1190,1191}}
+r[1266926]={drops={{category="specific",sources={730}}}}
+r[1266927]={drops={{category="specific",sources={1199}}}}
+r[1266928]={drops={{category="specific",sources={787}}}}
+r[1266929]={drops={{category="specific",sources={1200}}}}
+r[1266931]={drops={{category="specific",sources={1201}}}}
+r[1266932]={drops={{category="specific",area=2057,instance=289,sources={886}}}}
+r[1266933]={drops={{category="specific",area=2017,instance=329,sources={784}}}}
+r[1266934]={drops={{category="specific",instance=2974,sources={1202}}}}
+r[1266935]={vendors={1190,1191}}
+r[1266936]={vendors={873},quests={{name="Itching for a Fixing",level=54,alternatives={{areas={616},sides={"Alliance"},id=91564}}}}}
+r[1266937]={vendors={1190,1191}}
+r[1266938]={vendors={1190,1191}}
+r[1266940]={vendors={1190,1191}}
+r[1286792]={vendors={551,550},quests={{name="Gizmo for Warug",level=30,alternatives={{areas={405},starts={1203},ends={1203},id=1371}}}}}
+r[1286796]={vendors={551,550},quests={{name="Gizmo for Warug",level=30,alternatives={{areas={405},starts={1203},ends={1203},id=1371}}}}}
+r[1293088]={drops={{category="boss",area=721,instance=90,sources={1008}}}}
+r[1302161]={drops={{category="specific",sources={1210}}},quests={{name="Harvesting the Harvesters",level=8,alternatives={{areas={40},sides={"Alliance"},starts={1211},ends={1211},id=92911}}}}}
+r[1308178]={vendors={1190,1191}}
+r[1308179]={vendors={1190,1191}}
+r[1308180]={vendors={1190,1191}}
+r[1308183]={vendors={1190,1191}}
+r[1308184]={vendors={1190,1191}}
+r[1308185]={vendors={1190,1191}}
+r[1308186]={vendors={1190,1191}}
+r[1317270]={drops={{category="specific",sources={1213}}}}
+r[1317958]={vendors={1190,1191}}
+r[1317959]={vendors={1190,1191}}
+r[1317960]={vendors={1190,1191}}
+r[1317961]={vendors={1190,1191}}
 end fill() end
