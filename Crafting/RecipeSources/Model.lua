@@ -74,7 +74,8 @@ end
 
 local function questName(id)
     local name = id and C_QuestLog and C_QuestLog.GetTitleForQuestID and C_QuestLog.GetTitleForQuestID(id)
-    return name and name ~= "" and name or nil
+    if name and name ~= "" then return name end
+    return RS.questNames and RS.questNames[id]
 end
 
 local function skillName(id, row)

@@ -245,5 +245,6 @@ globals = {
     "WhatsTrainingRecipeSources",
     "WhatsTrainingRecipeSourcePinScroll",
     "WhatsTraining_RecipeSourcesData",
+    "WhatsTraining_RecipeSourcesNames",
     "WT_API"
 }

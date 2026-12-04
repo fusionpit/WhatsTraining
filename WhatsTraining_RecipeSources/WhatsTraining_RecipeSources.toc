@@ -7,4 +7,5 @@
 ## LoadOnDemand: 1
 ## Group: WhatsTraining
 
+Names\Names.xml
 [Game]\Sources.xml

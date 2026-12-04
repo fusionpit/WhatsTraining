@@ -23,5 +23,13 @@ function RS.Load()
     local _, reason = C_AddOns.LoadAddOn(ADDON)
     RS.data = WhatsTraining_RecipeSourcesData
     failed = RS.data == nil
+    local names = WhatsTraining_RecipeSourcesNames
+    if RS.data and names then
+        RS.questNames = names.quest
+        for _, source in ipairs(RS.data.sources) do
+            local localized = names[source.kind]
+            source.name = localized and localized[source.id] or source.name
+        end
+    end
     return not failed, reason
 end
