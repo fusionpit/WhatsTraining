@@ -125,7 +125,7 @@ ns.Recipes[185] = {
     { spell = 1250147, skill = 275, creates = 250070, teach = 250178, source = { "drop" }, bound = true },
     { spell = 1250148, skill = 275, creates = 250071, teach = 250179, source = { "quest" }, bound = true },
     { spell = 1250149, skill = 275, creates = 250072, teach = 250180, source = { "drop" }, bound = true },
-    { spell = 1250152, skill = 275, creates = 250075, teach = 250183, bound = true },
+    { spell = 1250152, skill = 275, creates = 250075, teach = 250183, source = { "drop" }, bound = true },
     { spell = 1250158, skill = 275, creates = 250081, teach = 250189, source = { "drop" }, bound = true },
     { spell = 1294014, skill = 275, creates = 267341, teach = 274415, source = { "vendor" }, reputation = { 2747, 5, ns.L.FACTION_2747 }, bound = true },
     { spell = 1225762, skill = 280, creates = 238641 },

@@ -231,7 +231,7 @@ ns.Recipes[202] = {
     { spell = 23082, skill = 300, creates = 18639, teach = 18658, source = { "drop" }, bound = false },
     { spell = 1226213, skill = 300, teach = 238789, creates = 238781, bound = true },
     { spell = 1263083, skill = 300, creates = 279989, teach = 273117, source = { "drop" }, bound = false },
-    { spell = 1266930, skill = 300, creates = 260817, teach = 264227, bound = false },
+    { spell = 1266930, skill = 300, creates = 260817, teach = 264227, source = { "drop" }, bound = false },
     { spell = 1266931, skill = 300, creates = 260818, teach = 264228, source = { "drop" }, bound = false },
     { spell = 1266932, skill = 300, creates = 260819, teach = 264229, source = { "drop" }, bound = false },
     { spell = 1266933, skill = 300, creates = 260820, teach = 264230, source = { "drop" }, bound = false },
