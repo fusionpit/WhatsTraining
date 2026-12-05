@@ -249,6 +249,9 @@ function MapPane.Show(popup, source, place, recipeName)
     shown = {popup = popup, source = source, place = place, recipeName = recipeName}
     pane:SetParent(popup)
     pane:SetFrameStrata(popup:GetFrameStrata())
+    local active = RS.ControllerActive and RS.ControllerActive() or false
+    if active and not pane.glow then pane.glow = RS.Style.FocusGlow(pane, "map") end
+    if pane.glow then pane.glow:SetShown(active) end
     pane:Show()
     pane.width = anchor(popup)
 
@@ -281,6 +284,21 @@ function MapPane.Hide()
         if GameTooltip:IsOwned(pane.view) then GameTooltip:Hide() end
     end
 end
+
+-- controller zoom and pan, centered on the view
+function MapPane.Zoom(delta)
+    local view = shown and pane.view
+    if view and view:IsShown() then zoomAt(view, delta, view:GetWidth() / 2, view:GetHeight() / 2) end
+end
+
+function MapPane.Pan(dx, dy)
+    local view = shown and pane.view
+    if not (view and view:IsShown()) then return end
+    view.panX, view.panY = view.panX + dx, view.panY + dy
+    pan()
+end
+
+function MapPane.Frame() return shown and pane end
 
 function MapPane.Shown()
     if shown then return shown.source, shown.place end

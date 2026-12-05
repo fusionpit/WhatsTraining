@@ -27,7 +27,7 @@ local function sizePages(nativeBook)
     if not view or view:GetWidth() <= 0 then return false end
     local mainFrame = wt.MainFrame
     local width, columns = view:GetWidth(), paged.columnsPerRow or Forever.COLS
-    if InputUtil.IsGamepadUIEnabled() then
+    if wt.isGamepadUIEnabled() then
         -- Controller windows leave extra space around the native spell grid.
         local pages = nativeBook.isMinimized and 1 or 2
         width = nativeBook:GetWidth() / pages - PAGE_LEFT - PAGE_RIGHT - 16
@@ -193,7 +193,7 @@ end
 
 local function sync()
     local tabs = book.CategoryTabSystem
-    local gamepad = InputUtil.IsGamepadUIEnabled()
+    local gamepad = wt.isGamepadUIEnabled()
     if gamepad or tabs.selectedTabID ~= shownTab or book.SearchBox:HasFocus()
         or book.SearchPreviewContainer:IsShown() then
         active = false
@@ -438,9 +438,9 @@ local function createLedger(mainFrame)
 end
 
 local function attachForeverSpellBook()
-    if InputUtil.IsGamepadUIEnabled() then return end
+    if wt.isGamepadUIEnabled() then return end
     EventUtil.ContinueOnAddOnLoaded("Blizzard_PlayerSpells", function()
-        if InputUtil.IsGamepadUIEnabled() then return end
+        if wt.isGamepadUIEnabled() then return end
         book = PlayerSpellsFrame.SpellBookFrame
         root:SetParent(PlayerSpellsFrame)
         launcher:SetParent(PlayerSpellsFrame)
@@ -592,7 +592,7 @@ end
 
 function wt.CreateFrame()
     if wt.MainFrame then return end
-    local controller = InputUtil.IsGamepadUIEnabled()
+    local controller = wt.isGamepadUIEnabled()
     root = CreateFrame("Frame", "WhatsTrainingOverlay", UIParent)
     root:Hide()
     content = cover()

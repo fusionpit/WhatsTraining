@@ -88,6 +88,7 @@ local function buildRow(row)
         RS.Pins.Toggle(pin.spell, pin.source, pin.place)
     end)
     unpin:SetPoint("RIGHT", -ROW_EDGE, 0)
+    row.unpin = unpin
     row.zone = row:CreateFontString(nil, "OVERLAY", fonts.small)
     row.zone:SetPoint("LEFT", row.swatch, "RIGHT", COLUMN_GAP, 0)
     row.zone:SetPoint("RIGHT", unpin, "LEFT", -COLUMN_GAP, 0)
@@ -140,8 +141,9 @@ end
 local function refresh()
     if not button then return end
     local pins = RS.Pins.Enabled() and RS.Pins.All() or {}
-    button:SetShown(#pins > 0)
-    if #pins == 0 then
+    local gamepad = wt.isGamepadUIEnabled()
+    button:SetShown(#pins > 0 and not gamepad)
+    if #pins == 0 or gamepad then
         window:Hide()
         reopen = false
         return
@@ -248,3 +250,154 @@ RS.Pins.Subscribe(function()
     tryCreate()
     refresh()
 end)
+
+-- controller: R on the crafting overlay opens this list, which owns gamepad input while shown
+-- X unpins the selected row and B closes, so rows drop their Unpin buttons
+local STICK_DEADZONE, STICK_REPEAT, PAD_BOTTOM = 0.3, 0.12, 4
+local pad
+RS.PinsPad = {}
+
+local function padPins() return RS.Pins.Enabled() and RS.Pins.All() or {} end
+
+local function padInitRow(row, pin)
+    initRow(row, pin)
+    row.unpin:Hide()
+    row.zone:SetPoint("RIGHT", -ROW_EDGE, 0)
+    if not row.padHighlight then
+        row.padHighlight = row:CreateTexture(nil, "BACKGROUND")
+        row.padHighlight:SetAllPoints()
+        row.padHighlight:SetColorTexture(1, 1, 1, 0.08)
+    end
+    row.padHighlight:SetShown(pad.pin == pin)
+end
+
+local function padSelect(index)
+    local scroll = pad.scroll
+    if pad.row then pad.row.padHighlight:Hide() end
+    pad.row, pad.pin = nil, nil
+    pad.pointer:Hide()
+    local size = scroll:GetDataProviderSize()
+    if size == 0 then pad.index = nil; return end
+    pad.index = math.max(1, math.min(size, index or 1))
+    pad.pin = scroll:FindElementData(pad.index)
+    scroll:ScrollToElementData(pad.pin, ScrollBoxConstants.AlignNearest, 0, ScrollBoxConstants.NoScrollInterpolation)
+    pad.row = scroll:FindFrame(pad.pin)
+    if not pad.row then return end
+    pad.row.padHighlight:Show()
+    pad.pointer:ClearAllPoints()
+    pad.pointer:SetPoint("CENTER", pad.row, "LEFT", -4, 0)
+    pad.pointer:Show()
+end
+
+local function padRefresh()
+    local pins = padPins()
+    if #pins == 0 then pad.window:Hide(); return end
+    pad.window:SetSize(WIDTH, CHROME + PAD_BOTTOM + math.min(#pins, MAX_ROWS) * ROW_HEIGHT)
+    pad.scroll:SetDataProvider(CreateDataProvider(pins), ScrollBoxConstants.RetainScrollPosition)
+    padSelect(pad.index)
+end
+
+local function setCapture(on)
+    if pad.capture == on or InCombatLockdown() then return end
+    pad.window:EnableGamePadButton(on)
+    pad.window:EnableGamePadStick(on)
+    pad.capture = on
+end
+
+local function padButton(button)
+    if button == "PAD2" or button == "PADRSTICK" then pad.window:Hide()
+    elseif button == "PADDUP" then padSelect((pad.index or 1) - 1)
+    elseif button == "PADDDOWN" then padSelect((pad.index or 0) + 1)
+    elseif button == "PAD3" and pad.pin then
+        local pin = pad.pin
+        RS.Pins.Toggle(pin.spell, pin.source, pin.place)
+    end
+end
+
+local function padCreate()
+    pad = {}
+    local window = CreateFrame("Frame", nil, UIParent, "BackdropTemplate")
+    pad.window = window
+    window:SetPoint("CENTER", 0, 30)
+    window:SetClampedToScreen(true)
+    window:EnableMouse(true)
+    RS.Style.ApplyPanelBackdrop(window)
+    local title = window:CreateFontString(nil, "OVERLAY", RS.Style.fonts.title)
+    title:SetPoint("TOPLEFT", 10, -9)
+    title:SetText(wt.L.RECIPE_SOURCE_PINS_TITLE)
+
+    local scroll = CreateFrame("Frame", nil, window, "WowScrollBoxList")
+    scroll:SetPoint("TOPLEFT", 8, -30)
+    -- the selected row's highlight would cover the bottom border
+    scroll:SetPoint("BOTTOMRIGHT", -30, 4 + PAD_BOTTOM)
+    pad.scroll = scroll
+    local scrollbar = CreateFrame("EventFrame", nil, window, "MinimalScrollBar")
+    scrollbar:SetPoint("TOPLEFT", scroll, "TOPRIGHT", 6, 0)
+    scrollbar:SetPoint("BOTTOMLEFT", scroll, "BOTTOMRIGHT", 6, 0)
+    local view = CreateScrollBoxListLinearView()
+    view:SetElementExtent(ROW_HEIGHT)
+    view:SetElementInitializer("Frame", padInitRow)
+    ScrollUtil.InitScrollBoxListWithScrollBar(scroll, scrollbar, view)
+    -- always shown; MinimalScrollBar disables its steppers when nothing scrolls
+
+    pad.pointer = CreateFrame("Frame", nil, window, "SmartNavigationPointerTemplate")
+    pad.pointer.IntroAnim:Stop()
+    -- the template's arrow sits at HIGH strata, below this window
+    pad.pointer.Icon:SetFrameStrata("TOOLTIP")
+    pad.pointer.Icon.Cursor:SetSize(18, 30)
+    pad.pointer.Icon.Cursor:ClearAllPoints()
+    pad.pointer.Icon.Cursor:SetPoint("RIGHT", pad.pointer.Icon, "CENTER")
+    pad.pointer:Hide()
+    local footer = CreateFrame("Frame", nil, window)
+    footer:SetPoint("TOP", window, "BOTTOM", 0, -8)
+    local legend = wt.Forever.createInputLegend(footer, {
+        {"StandardOneIcon", {GAMEPAD_FACE_LEFT}, wt.L.RECIPE_SOURCE_UNPIN},
+        {"StandardOneIcon", {GAMEPAD_FACE_RIGHT}, FRAME_ACTION_CLOSE},
+    })
+    footer:SetSize(legend:GetWidth(), legend:GetHeight())
+    pad.glow = RS.Style.FocusGlow(window, "pins")
+    pad.glow:Show()
+
+    window:SetScript("OnGamePadButtonDown", function(_, button) padButton(button); return false end)
+    window:SetScript("OnGamePadStick", function(_, stick, x, y)
+        if stick ~= "Movement" and stick ~= "Left" then return false end
+        local direction = math.abs(y) >= STICK_DEADZONE and math.abs(y) > math.abs(x) and (y > 0 and -1 or 1) or nil
+        if direction ~= pad.stick then
+            pad.stick, pad.delay = direction, 0.3
+            if direction then padSelect((pad.index or 0) + direction) end
+        end
+        return false
+    end)
+    window:SetScript("OnUpdate", function(_, elapsed)
+        if pad.stick then
+            pad.delay = pad.delay - elapsed
+            if pad.delay <= 0 then padSelect((pad.index or 0) + pad.stick); pad.delay = STICK_REPEAT end
+        end
+        -- scrolling recycles rows
+        if pad.pin and scroll:FindFrame(pad.pin) ~= pad.row then padSelect(pad.index) end
+    end)
+    window:SetScript("OnHide", function()
+        if pad.row then pad.row.padHighlight:Hide() end
+        pad.row, pad.pin, pad.index, pad.stick = nil, nil, nil, nil
+        setCapture(false)
+    end)
+    window:Hide()
+end
+
+-- the crafting overlay asks every idle frame, so no table here
+function RS.PinsPad.Count() return RS.Pins.Enabled() and #RS.Pins.All() or 0 end
+function RS.PinsPad.Active() return pad ~= nil and pad.window:IsShown() end
+function RS.PinsPad.Hide() if pad then pad.window:Hide() end end
+function RS.PinsPad.Show()
+    if #padPins() == 0 then return end
+    if not pad then padCreate() end
+    -- controller views sit at TOOLTIP strata
+    pad.window:SetFrameStrata("TOOLTIP")
+    pad.window:Show()
+    pad.window:Raise()
+    pad.pointer:SetFrameLevel(pad.window:GetFrameLevel() + 50)
+    pad.pointer.Icon:SetFrameLevel(pad.window:GetFrameLevel() + 60)
+    setCapture(true)
+    padRefresh()
+end
+RS.Pins.Subscribe(function() if RS.PinsPad.Active() then padRefresh() end end)

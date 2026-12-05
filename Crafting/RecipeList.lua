@@ -211,7 +211,7 @@ local function rowClick(view, row, button)
     local data = row.data
     if not data then return end
     if button == "RightButton" then
-        if view.openControllerMenu and InputUtil.IsGamepadUIEnabled() then
+        if view.openControllerMenu and wt.isGamepadUIEnabled() then
             view.openControllerMenu(row:GetElementData()); return
         end
         wt.Forever.openContextMenu(row, function(_, menu) buildRowMenu(view, row:GetElementData(), menu) end)

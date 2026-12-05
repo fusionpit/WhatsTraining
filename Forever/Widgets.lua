@@ -382,7 +382,7 @@ local function createPage(page, headerX)
         header.Border:SetBlendMode("ADD")
     end
 
-    local rankX = page:GetWidth() - (InputUtil.IsGamepadUIEnabled() and 217 or 199)
+    local rankX = page:GetWidth() - (wt.isGamepadUIEnabled() and 217 or 199)
     local levelX = page:GetWidth() - 120
     page.rankX, page.levelX = rankX, levelX
     local footer = label(page, wt.L.LEDGER_HINT, "GameFontNormal", 0, 0)
@@ -429,7 +429,7 @@ local function resizePage(page, viewWidth, columns)
     page:SetWidth(viewWidth + 16)
     page.numColumns = columns
     page.header:SetWidth(viewWidth)
-    page.rankX = page:GetWidth() - (InputUtil.IsGamepadUIEnabled() and 217 or 199)
+    page.rankX = page:GetWidth() - (wt.isGamepadUIEnabled() and 217 or 199)
     page.levelX = page:GetWidth() - 120
     page.footer:SetWidth(page:GetWidth() - 28)
     page.content:SetWidth(page:GetWidth() - 20)

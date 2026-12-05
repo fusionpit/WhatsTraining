@@ -122,7 +122,7 @@ local function updateBanner(mainFrame)
     banner.clip:SetShown(not WT_HideWeaponSkillSwitcher or showingWeapons(mainFrame))
     local page = mainFrame.expanded and mainFrame.weaponPage or mainFrame
     local bannerTop, clipTop = BANNER_TOP, CLIP_TOP
-    if InputUtil.IsGamepadUIEnabled() then bannerTop, clipTop = CONTROLLER_BANNER_TOP, CONTROLLER_CLIP_TOP end
+    if wt.isGamepadUIEnabled() then bannerTop, clipTop = CONTROLLER_BANNER_TOP, CONTROLLER_CLIP_TOP end
     banner.clip:ClearAllPoints()
     banner.clip:SetPoint("TOPRIGHT", page, "TOPRIGHT", 16, clipTop)
     banner:ClearAllPoints()

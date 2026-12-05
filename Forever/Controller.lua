@@ -15,9 +15,8 @@ end
 local function activeBook()
     local root = PlayerSpellsFrame
     local book = root and root.SpellBookFrame
-    if book and book:IsVisible() and InputUtil.IsGamepadUIEnabled()
-        and SmartNavigation and SmartNavigation:CanBeAccessedInContext()
-        and SmartNavigation:IsShown() and SmartNavigation:GetActiveFrame() == root
+    if book and book:IsVisible() and wt.isGamepadUIEnabled()
+        and wt.isSmartNavigationActiveFor(root)
         and not book.SearchBox:HasFocus() and not book:IsInSearchResultsMode() and book:GetTab() ~= nil then
         return book
     end

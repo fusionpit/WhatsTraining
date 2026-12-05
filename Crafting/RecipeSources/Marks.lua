@@ -63,11 +63,24 @@ function Marks.CursorIn(frame)
     return x / scale - frame:GetLeft(), frame:GetTop() - y / scale
 end
 
-function Marks.Hovered(textures)
+-- x, y: a screen point (the map's controller cursor) instead of the mouse
+-- returns the hovered texture
+function Marks.Hovered(textures, x, y)
     for _, texture in ipairs(textures) do
-        if texture:IsShown() and texture:IsMouseOver() then return true end
+        if texture:IsShown() then
+            if not x then
+                if texture:IsMouseOver() then return texture end
+            else
+                local left, bottom, width, height = texture:GetRect()
+                local scale = texture:GetEffectiveScale()
+                local px, py = x / scale, y / scale
+                if left and px >= left and px <= left + width and py >= bottom and py <= bottom + height then
+                    return texture
+                end
+            end
+        end
     end
-    return false
+    return nil
 end
 
 -- returns the hoverable textures
@@ -156,10 +169,17 @@ local RANKS = {"RECIPE_SOURCE_RANK_ELITE", "RECIPE_SOURCE_RANK_RARE_ELITE", "REC
     "RECIPE_SOURCE_RANK_RARE"}
 local last
 
-function Marks.Tooltip(owner, source, recipeName, hint)
+-- anchor: a region to show beside instead of the mouse cursor
+function Marks.Tooltip(owner, source, recipeName, hint, anchor)
     local L, colors = wt.L, RS.Style.colors
-    last = {owner, source, recipeName, hint}
-    GameTooltip:SetOwner(owner, "ANCHOR_CURSOR_LEFT")
+    last = {owner, source, recipeName, hint, anchor}
+    if anchor then
+        GameTooltip:SetOwner(owner, "ANCHOR_NONE")
+        GameTooltip:ClearAllPoints()
+        GameTooltip:SetPoint("BOTTOMLEFT", anchor, "TOPRIGHT", 4, 4)
+    else
+        GameTooltip:SetOwner(owner, "ANCHOR_CURSOR_LEFT")
+    end
     GameTooltip:SetText(source.name or L.RECIPE_SOURCE_UNKNOWN)
     GameTooltip:AddLine(string.format(L.RECIPE_SOURCE_MARK_RECIPE, recipeName or ""), rgb(colors.text))
     local details = RS.Spawns.Details(source)
@@ -189,5 +209,5 @@ end
 local watcher = CreateFrame("Frame")
 watcher:RegisterEvent("MODIFIER_STATE_CHANGED")
 watcher:SetScript("OnEvent", function()
-    if last and GameTooltip:IsOwned(last[1]) then Marks.Tooltip(unpack(last, 1, 4)) end
+    if last and GameTooltip:IsOwned(last[1]) then Marks.Tooltip(unpack(last, 1, 5)) end
 end)

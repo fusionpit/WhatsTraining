@@ -7,7 +7,7 @@ local sectionTemplate = wt.SetCategoryHeader and "ProfessionsRecipeListCategoryT
 
 local WIDTH, HEADER, FOOTER, INDENT = 410, 94, 48, 12
 local heights = {section = 28, entry = 40, line = 22, position = 18}
-local frame
+local frame, pad
 
 local function text(parent, font)
     local label = parent:CreateFontString(nil, "OVERLAY", font)
@@ -30,7 +30,8 @@ local function visibleHeight()
 end
 
 local function resize()
-    frame:SetHeight(math.min(HEADER + visibleHeight() + FOOTER, math.min(700, UIParent:GetHeight() - 140)))
+    local footer = pad and pad.active and INDENT or FOOTER
+    frame:SetHeight(math.min(HEADER + visibleHeight() + footer, math.min(700, UIParent:GetHeight() - 140)))
 end
 
 local function setToggle(row, node)
@@ -180,7 +181,7 @@ local function setWaypoint(data, button)
         openMenu(button, function(_, menu)
             menu:CreateTitle(data.text)
             addWaypointChoices(menu, destinations, send, 1, #destinations)
-        end)
+        end, frame.menuInput)
     end
 end
 
@@ -276,6 +277,14 @@ local factories = {
     position = function(row, node) oneLine(row, node, fonts.small) end,
 }
 
+local function cogMenu(_, menu)
+    menu:CreateTitle(wt.L.RECIPE_SOURCE_PIN_SIZE)
+    RS.Pins.GenerateSizeMenu(menu)
+    menu:CreateDivider()
+    menu:CreateTitle(wt.L.RECIPE_SOURCE_MINIMAP_PIN_SIZE)
+    RS.Pins.GenerateMinimapSizeMenu(menu)
+end
+
 local function create()
     frame = wt.CreatePanelDialog("WhatsTrainingRecipeSources")
     frame:SetSize(WIDTH, 400)
@@ -311,13 +320,8 @@ local function create()
         cog = CreateFrame("DropdownButton", nil, frame, "UIPanelIconDropdownButtonTemplate")
     end
     cog:SetPoint("TOP", _G[frame:GetName() .. "Close"], "BOTTOM", -6, -6)
-    cog:SetupMenu(function(_, menu)
-        menu:CreateTitle(wt.L.RECIPE_SOURCE_PIN_SIZE)
-        RS.Pins.GenerateSizeMenu(menu)
-        menu:CreateDivider()
-        menu:CreateTitle(wt.L.RECIPE_SOURCE_MINIMAP_PIN_SIZE)
-        RS.Pins.GenerateMinimapSizeMenu(menu)
-    end)
+    frame.cog = cog
+    cog:SetupMenu(cogMenu)
 
     frame.icon = frame:CreateTexture(nil, "ARTWORK")
     frame.icon:SetSize(36, 36)
@@ -350,6 +354,7 @@ local function create()
     close:SetText(CLOSE)
     close:SetPoint("BOTTOM", 0, 10)
     close:SetScript("OnClick", function() frame:Hide() end)
+    frame.close = close
     RS.Pins.Subscribe(refreshAll)
     if not wt.isForever() and EventRegistry then
         EventRegistry:RegisterCallback("WhatsTraining.ProfessionsChanged", function()
@@ -367,6 +372,211 @@ local function insert(parent, nodes, depth)
             if data.collapsed then node:SetCollapsed(true, false, true) end
         end
     end
+end
+
+-- controller: the popup owns gamepad input while shown
+local PAN_SPEED, STICK_DEADZONE, STICK_REPEAT = 300, 0.3, 0.12
+
+function RS.ControllerActive() return frame ~= nil and frame:IsShown() and pad ~= nil and pad.active end
+-- hiding the popup also hides its map
+function RS.Hide() if frame then frame:Hide() end end
+
+local function updateLegend()
+    local data = pad.node and pad.node:GetData() or {}
+    local prompts, place = pad.prompts, data.place ~= nil
+    local pinned = place and RS.Pins.Find(frame.current.recipe.spell, data.place)
+    prompts.toggle:SetShown(data.children ~= nil)
+    prompts.pin:SetShown(place)
+    prompts.pin:SetPromptText(pinned and wt.L.RECIPE_SOURCE_UNPIN or wt.L.RECIPE_SOURCE_PIN)
+    prompts.map:SetShown(place)
+    prompts.map:SetPromptText(place and mapShown(data) and wt.L.RECIPE_SOURCE_HIDE_MAP or wt.L.RECIPE_SOURCE_SHOW_MAP)
+    prompts.waypoint:SetShown(waypointMarks(data) ~= nil)
+    pad.legend:InitializePrompts()
+    pad.footer:SetSize(pad.legend:GetWidth(), pad.legend:GetHeight())
+    -- the map preview has its own bar for its own controls
+    local map = RS.MapPane.Frame()
+    pad.mapFooter:SetShown(map ~= nil)
+    if map then
+        pad.mapFooter:ClearAllPoints()
+        pad.mapFooter:SetPoint("TOP", map, "BOTTOM", 0, -8)
+    end
+end
+
+local function selectNode(node)
+    if pad.row then pad.row:UnlockHighlight() end
+    pad.node, pad.row = node, nil
+    pad.pointer:Hide()
+    if node then
+        frame.scroll:ScrollToElementData(node, ScrollBoxConstants.AlignNearest, 0, ScrollBoxConstants.NoScrollInterpolation)
+        pad.row = frame.scroll:FindFrame(node)
+        if pad.row then
+            pad.row:LockHighlight()
+            pad.pointer:ClearAllPoints()
+            pad.pointer:SetPoint("CENTER", pad.row, "LEFT", -4, 0)
+            pad.pointer:Show()
+        end
+    end
+    updateLegend()
+end
+
+local function move(step)
+    local size = frame.scroll:GetDataProviderSize()
+    if size == 0 then return selectNode(nil) end
+    local index = pad.node and frame.scroll:FindElementDataIndex(pad.node) or 0
+    local node = frame.scroll:FindElementData(math.max(1, math.min(size, index + step)))
+    -- the preview belongs to the row it was opened from
+    if node ~= pad.node and RS.MapPane.Shown() then
+        RS.MapPane.Hide()
+        refreshAll()
+    end
+    selectNode(node)
+end
+
+local function menuOpen()
+    local menu = pad.menu and wt.Forever.contextMenu()
+    return menu and menu:IsShown() and menu
+end
+
+local function handleButton(button)
+    local menu = menuOpen()
+    if menu then menu:HandleButton(button); return end
+    local data, row = pad.node and pad.node:GetData(), pad.row
+    if button == "PAD2" then frame:Hide(); return
+    elseif button == "PADDUP" then move(-1)
+    elseif button == "PADDDOWN" then move(1)
+    elseif button == "PADLTRIGGER" then RS.MapPane.Zoom(-1)
+    elseif button == "PADRTRIGGER" then RS.MapPane.Zoom(1)
+    elseif button == "PADFORWARD" then
+        pad.menu = true
+        wt.Forever.openContextMenu(frame.cog, cogMenu, frame.menuInput)
+    elseif not (data and row) then return
+    elseif button == "PAD1" and data.children then onClick(row)
+    elseif button == "PAD3" and data.place then RS.Pins.Toggle(frame.current.recipe.spell, data.source, data.place)
+    elseif button == "PAD4" and data.place then toggleMap(data)
+    elseif button == "PADBACK" and waypointMarks(data) then
+        pad.menu = true
+        setWaypoint(data, row.pinButton)
+    else return end
+    -- actions can rebuild rows and change prompts
+    if frame:IsShown() then selectNode(pad.node) end
+end
+
+local function setCapture(on)
+    if pad.capture == on or InCombatLockdown() then return end
+    pad.input:EnableGamePadButton(on)
+    pad.input:EnableGamePadStick(on)
+    pad.capture = on
+end
+
+local function createController()
+    pad = {panX = 0, panY = 0}
+    pad.menuInput = {forwardedInput = true, onHide = function() pad.menu = false end}
+    local input = CreateFrame("Frame", nil, frame)
+    pad.input = input
+    input:SetScript("OnGamePadButtonDown", function(_, button) handleButton(button); return false end)
+    input:SetScript("OnGamePadStick", function(_, stick, x, y)
+        if stick == "Camera" or stick == "Right" then
+            pad.panX, pad.panY = x, y
+        elseif stick == "Movement" or stick == "Left" then
+            local direction = math.abs(y) >= STICK_DEADZONE and math.abs(y) > math.abs(x) and (y > 0 and -1 or 1) or nil
+            if direction ~= pad.stick then
+                pad.stick, pad.delay = direction, 0.3
+                if direction and not menuOpen() then move(direction) end
+            end
+        end
+        return false
+    end)
+    input:SetScript("OnUpdate", function(_, elapsed)
+        if not pad.active then return end
+        if pad.stick and not menuOpen() then
+            pad.delay = pad.delay - elapsed
+            if pad.delay <= 0 then move(pad.stick); pad.delay = STICK_REPEAT end
+        end
+        if math.abs(pad.panX) >= STICK_DEADZONE or math.abs(pad.panY) >= STICK_DEADZONE then
+            RS.MapPane.Pan(pad.panX * PAN_SPEED * elapsed, -pad.panY * PAN_SPEED * elapsed)
+        end
+        -- scrolling recycles rows
+        if pad.node and frame.scroll:FindFrame(pad.node) ~= pad.row then selectNode(pad.node) end
+    end)
+    input:SetScript("OnHide", function()
+        if pad.row then pad.row:UnlockHighlight() end
+        pad.node, pad.row, pad.stick, pad.panX, pad.panY = nil, nil, nil, 0, 0
+        local menu = menuOpen()
+        if menu then menu:Hide() end
+        setCapture(false)
+    end)
+
+    pad.pointer = CreateFrame("Frame", nil, frame, "SmartNavigationPointerTemplate")
+    pad.pointer.IntroAnim:Stop()
+    -- the template's arrow sits at HIGH strata, below the popup
+    pad.pointer.Icon:SetFrameStrata("TOOLTIP")
+    pad.pointer.Icon.Cursor:SetSize(18, 30)
+    pad.pointer.Icon.Cursor:ClearAllPoints()
+    pad.pointer.Icon.Cursor:SetPoint("RIGHT", pad.pointer.Icon, "CENTER")
+    pad.pointer:Hide()
+    pad.settingsIcon = CreateFrame("Frame", nil, frame, "InputIconTextureFrameTemplate")
+    pad.settingsIcon:SetSize(22, 22)
+    pad.settingsIcon:SetInputKey(GAMEPAD_MENU_RIGHT)
+    pad.settingsIcon:EnableMouse(false)
+    pad.settingsIcon:SetPoint("RIGHT", frame.cog, "LEFT", -4, 0)
+    pad.footer = CreateFrame("Frame", nil, frame)
+    pad.footer:SetPoint("TOP", frame, "BOTTOM", 0, -8)
+    pad.glow = RS.Style.FocusGlow(frame, "popup")
+    pad.mapFooter = CreateFrame("Frame", nil, frame)
+    local mapLegend = wt.Forever.createInputLegend(pad.mapFooter, {
+        {"StandardTwoIcon", {GAMEPAD_TRIGGER_LEFT, GAMEPAD_TRIGGER_RIGHT}, FRAME_ACTION_ZOOM},
+        {"StandardOneIcon", {GAMEPAD_STICK_RIGHT}, FRAME_ACTION_PAN},
+    })
+    pad.mapFooter:SetSize(mapLegend:GetWidth(), mapLegend:GetHeight())
+    pad.mapFooter:Hide()
+    pad.legend = wt.Forever.createInputLegend(pad.footer, {})
+    local function prompt(keys, text)
+        local result = pad.legend:GetOrCreatePromptFrameUsingTemplateAndInputs(
+            #keys > 1 and "StandardTwoIcon" or "StandardOneIcon", keys, GAMEPAD_PROMPT_DIVIDER_SLASH)
+        result:SetPromptText(text)
+        result:EnablePrompt()
+        return result
+    end
+    pad.prompts = {
+        toggle = prompt({GAMEPAD_FACE_BOTTOM}, PROMPT_TOGGLE_CATEGORY),
+        pin = prompt({GAMEPAD_FACE_LEFT}, wt.L.RECIPE_SOURCE_PIN),
+        map = prompt({GAMEPAD_FACE_TOP}, wt.L.RECIPE_SOURCE_SHOW_MAP),
+        waypoint = prompt({GAMEPAD_MENU_LEFT}, wt.L.RECIPE_SOURCE_WAYPOINT),
+        close = prompt({GAMEPAD_FACE_RIGHT}, FRAME_ACTION_CLOSE),
+    }
+    RS.Pins.Subscribe(function() if RS.ControllerActive() then updateLegend() end end)
+end
+
+local function startController()
+    if not pad then createController() end
+    pad.active = true
+    frame.menuInput = pad.menuInput
+    frame.close:Hide()
+    pad.footer:Show(); pad.settingsIcon:Show(); pad.glow:Show()
+    frame.scroll:SetPoint("BOTTOMRIGHT", -30, INDENT)
+    resize()
+    frame.recipeName:SetPoint("RIGHT", pad.settingsIcon, "LEFT", -4, 0)
+    pad.pointer:SetFrameLevel(frame:GetFrameLevel() + 50)
+    pad.pointer.Icon:SetFrameLevel(frame:GetFrameLevel() + 60)
+    setCapture(true)
+    local first
+    for _, node in frame.scroll:EnumerateDataProvider() do
+        first = first or node
+        if node:GetData().place then first = node; break end
+    end
+    selectNode(first)
+end
+
+local function stopController()
+    if not pad then return end
+    pad.active = false
+    frame.menuInput = nil
+    frame.close:Show()
+    pad.footer:Hide(); pad.mapFooter:Hide(); pad.settingsIcon:Hide(); pad.pointer:Hide(); pad.glow:Hide()
+    frame.scroll:SetPoint("BOTTOMRIGHT", -30, FOOTER)
+    resize()
+    frame.recipeName:SetPoint("RIGHT", frame.cog, "LEFT", -4, 0)
+    setCapture(false)
 end
 
 function RS.Show(row)
@@ -388,9 +598,12 @@ function RS.Show(row)
     insert(provider, model.nodes, 0)
     frame.provider = provider
     frame.scroll:SetDataProvider(provider)
-    frame:SetFrameStrata(wt.ControllerFrame and wt.ControllerFrame:IsShown() and "TOOLTIP" or "DIALOG")
+    local gamepad = wt.isGamepadUIEnabled()
+    -- controller views sit at TOOLTIP strata
+    frame:SetFrameStrata((gamepad or wt.ControllerFrame and wt.ControllerFrame:IsShown()) and "TOOLTIP" or "DIALOG")
     frame:Show()
     frame:Raise()
     resize()
+    if gamepad then startController() else stopController() end
     return frame
 end

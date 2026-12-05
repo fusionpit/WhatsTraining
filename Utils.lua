@@ -3,6 +3,15 @@ local _, wt = ...
 local tinsert = tinsert
 local ipairs = ipairs
 
+function wt.isGamepadUIEnabled()
+    return InputUtil and InputUtil.IsGamepadUIEnabled and InputUtil.IsGamepadUIEnabled() or false
+end
+
+function wt.isSmartNavigationActiveFor(frame)
+    return SmartNavigation and SmartNavigation:CanBeAccessedInContext()
+        and SmartNavigation:IsShown() and SmartNavigation:GetActiveFrame() == frame or false
+end
+
 function wt.CreatePanelDialog(name)
     local frame = CreateFrame("Frame", name, UIParent, "UIPanelDialogTemplate")
     if not wt.isForever() then
