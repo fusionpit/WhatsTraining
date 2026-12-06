@@ -152,6 +152,7 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
             WT_Crafting.settings = WT_Crafting.settings or {showReputationRecipes = false,
                 showMerchantsFavorRecipes = false, showOtherFactionRecipes = false}
             WT_Crafting.expandedProfessions = wt.RecipeExpansion(WT_Crafting.expandedProfessions)
+            WT_Crafting.collapsedSections = WT_Crafting.collapsedSections or {}
             if wt.AttachCrafting then wt.AttachCrafting() end
         end
         if WT_LearnedPetAbilities == nil then

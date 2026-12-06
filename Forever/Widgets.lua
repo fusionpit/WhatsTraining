@@ -21,6 +21,24 @@ local function label(parent, text, font, x, y)
     return value
 end
 
+local TOGGLE_INSET, TOGGLE_WIDTH, TOGGLE_GAP = 4, 17, 1
+local PLUS_SIZE = 16
+Forever.COLLAPSE_LABEL_INSET = TOGGLE_INSET + TOGGLE_WIDTH + TOGGLE_GAP
+
+function Forever.setCollapseIcon(frame, anchor, text, collapsed)
+    if not frame.toggle then
+        frame.toggle = frame:CreateTexture(nil, "OVERLAY")
+    end
+    frame.toggle:SetAtlas(collapsed and "ui-hud-minimap-zoom-in" or "ui-hud-minimap-zoom-out")
+    frame.toggle:SetSize(collapsed and PLUS_SIZE or TOGGLE_WIDTH, collapsed and PLUS_SIZE or 9)
+    frame.toggle:SetDesaturated(true)
+    frame.toggle:SetVertexColor(text:GetTextColor())
+    frame.toggle:ClearAllPoints()
+    -- The visible glyph sits slightly above the atlas center.
+    frame.toggle:SetPoint("CENTER", anchor, "LEFT", TOGGLE_INSET + TOGGLE_WIDTH / 2, -1)
+    frame.toggle:Show()
+end
+
 local function hideTooltip(self)
     if tooltip:IsOwned(self) then
         tooltip:Hide()

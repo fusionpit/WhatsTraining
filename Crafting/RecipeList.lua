@@ -171,30 +171,29 @@ end
 local function setCollapsed(view, node, isCollapsed, skipInvalidation)
     local data = node:GetData()
     if view.searchBox:GetText() ~= "" then
-        view.searchCollapsed[data.key] = isCollapsed
-    else
+        view.searchCollapsed[data.key or data.category] = isCollapsed
+    elseif data.professionID then
         view.expanded[data.category][data.professionID] = not isCollapsed
+    else
+        view.collapsedSections[data.category] = isCollapsed or nil
     end
     if node:IsCollapsed() == isCollapsed then return false end
+    local button = view.scrollBox:FindFrame(node)
+    if button then
+        if data.professionID then
+            button:UpdateCollapsedState(isCollapsed)
+        else
+            wt.Forever.setCollapseIcon(button, button.bandCap, button.heading, isCollapsed)
+        end
+    end
     node:SetCollapsed(isCollapsed, false, skipInvalidation)
     return true
 end
 
-local function toggleNode(view, button)
-    local node = button:GetElementData()
-    local isCollapsed = not node:IsCollapsed()
-    button:UpdateCollapsedState(isCollapsed)
-    setCollapsed(view, node, isCollapsed)
-end
-
 local function setAllCollapsed(view, categoryNode, isCollapsed)
-    local changed = false
+    local changed = not isCollapsed and setCollapsed(view, categoryNode, false, true)
     for _, node in ipairs(categoryNode:GetNodes()) do
-        if setCollapsed(view, node, isCollapsed, true) then
-            local button = view.scrollBox:FindFrame(node)
-            if button then button:UpdateCollapsedState(isCollapsed) end
-            changed = true
-        end
+        if setCollapsed(view, node, isCollapsed, true) then changed = true end
     end
     PlaySound(SOUNDKIT.U_CHAT_SCROLL_BUTTON)
     if changed then categoryNode:Invalidate() end
@@ -217,8 +216,10 @@ local function rowClick(view, row, button)
         wt.Forever.openContextMenu(row, function(_, menu) buildRowMenu(view, row:GetElementData(), menu) end)
     elseif button == "LeftButton" and data.recipe then
         wt.LinkRecipe(data.recipe)
-    elseif button == "LeftButton" and data.professionID and not data.recipe then
-        toggleNode(view, row)
+    elseif button == "LeftButton" then
+        if not data.professionID then PlaySound(SOUNDKIT.U_CHAT_SCROLL_BUTTON) end
+        local node = row:GetElementData()
+        setCollapsed(view, node, not node:IsCollapsed())
     end
 end
 
@@ -257,7 +258,8 @@ local function initializeSectionHeader(button, node)
             "CLAMPTOBLACKADDITIVE")
         button.bandCap:AddMaskTexture(button.mask)
         button:SetScript("OnSizeChanged", layoutSectionHeader)
-        button:RegisterForClicks("RightButtonUp")
+        button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+        button.heading:SetPoint("BOTTOMLEFT", button, "BOTTOMLEFT", wt.Forever.COLLAPSE_LABEL_INSET, 0)
     end
     layoutSectionHeader(button)
     button.data = data
@@ -266,6 +268,7 @@ local function initializeSectionHeader(button, node)
     button.band:SetGradient("HORIZONTAL", gradient[2], gradient[3])
     button.heading:SetTextColor(unpack(categories[data.category].heading))
     button.heading:SetText(string.format(wt.L.SECTION_COUNT, categories[data.category].label, data.count))
+    wt.Forever.setCollapseIcon(button, button.bandCap, button.heading, node:IsCollapsed())
 end
 
 local function initializeProfessionHeader(button, node)
@@ -412,6 +415,7 @@ local function filter(self, resetScroll)
     if selected then
         local query = strlower(self.searchBox:GetText())
         local searching = query ~= ""
+        local collapsedSections = searching and self.searchCollapsed or self.collapsedSections
         local nodes = self.categoryNodes
         -- category nodes are empty until the first rebuild
         for _, index in ipairs(#nodes > 0 and wt.RecipeCategoryOrder or nodes) do
@@ -456,7 +460,10 @@ local function filter(self, resetScroll)
                 end
             end
             category.count = #category.items
-            if #professionsShown > 0 then tinsert(roots, categoryNode) end
+            if #professionsShown > 0 then
+                categoryNode:SetCollapsed(collapsedSections[index] == true, false, true)
+                tinsert(roots, categoryNode)
+            end
         end
     end
     local scroll = self.scrollBox
@@ -527,6 +534,7 @@ function wt.CreateRecipeList(page)
     footer:SetTextColor(0.7, 0.7, 0.7)
     footer:SetText(wt.L.RECIPE_HINT)
 
+    view.collapsedSections = WT_Crafting.collapsedSections
     view.expanded, view.searchCollapsed, view.categoryNodes = WT_Crafting.expandedProfessions, {}, {}
     TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Spell, function(tooltip, tooltipData)
         addRecipeTooltip(view, tooltip, tooltipData)

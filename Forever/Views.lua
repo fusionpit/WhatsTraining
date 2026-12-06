@@ -39,23 +39,10 @@ local function levelText(category, spell)
     return string.format("|cff%02x%02x%02x%s|r", r * 255 + 0.5, g * 255 + 0.5, b * 255 + 0.5, spell.formattedLevel)
 end
 
--- Minimap zoom icons before a header's text
-local TOGGLE_INSET, TOGGLE_WIDTH, TOGGLE_GAP = 4, 17, 1
-local PLUS_SIZE = 16
 local function setToggle(frame, text, textY, collapsed, section, level)
-    if not frame.toggle then
-        frame.toggle = frame:CreateTexture(nil, "OVERLAY")
-    end
-    frame.toggle:SetAtlas(collapsed and "ui-hud-minimap-zoom-in" or "ui-hud-minimap-zoom-out")
-    frame.toggle:SetSize(collapsed and PLUS_SIZE or TOGGLE_WIDTH, collapsed and PLUS_SIZE or 9)
-    frame.toggle:SetDesaturated(true)
-    frame.toggle:SetVertexColor(text:GetTextColor())
-    frame.toggle:ClearAllPoints()
-    -- The visible glyph sits slightly above the atlas center.
-    frame.toggle:SetPoint("CENTER", frame, "LEFT", TOGGLE_INSET + TOGGLE_WIDTH / 2, -1)
-    frame.toggle:Show()
+    Forever.setCollapseIcon(frame, frame, text, collapsed)
     frame.collapsible, frame.collapseSection, frame.collapseLevel = true, section, level
-    text:SetPoint("TOPLEFT", frame, "TOPLEFT", TOGGLE_INSET + TOGGLE_WIDTH + TOGGLE_GAP, textY)
+    text:SetPoint("TOPLEFT", frame, "TOPLEFT", Forever.COLLAPSE_LABEL_INSET, textY)
 end
 
 -- a heading that folded in one view can be reused by a header that doesn't
