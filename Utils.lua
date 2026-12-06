@@ -385,7 +385,7 @@ function wt.isAbilityKnown(spellId)
     if wt:IsPetAbilityLearned(spellId) then return true end
     local info = wt:SpellInfo(spellId)
 
-    if info.subText == nil or wt.learnedPetAbilityMap[info.name] == nil then
+    if not info or info.subText == nil or wt.learnedPetAbilityMap[info.name] == nil then
         return false
     end
 
