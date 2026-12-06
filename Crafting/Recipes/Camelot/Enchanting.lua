@@ -20,7 +20,7 @@ ns.Recipes[333] = {
     { spell = 14807, skill = 70, creates = 11288, source = { "trainer" }, cost = 200 },
     { spell = 1248458, skill = 70, teach = 249474, source = { "drop" }, bound = true },
     { spell = 7428, skill = 80 },
-    { spell = 7776, skill = 80, teach = 6346, source = { "drop", "vendor" }, bound = false, vendorFaction = "Horde" },
+    { spell = 7776, skill = 80, teach = 6346, source = { "drop" }, bound = false },
     { spell = 7779, skill = 80, source = { "trainer" }, cost = 400 },
     { spell = 7782, skill = 80, teach = 6347, source = { "drop" }, bound = false },
     { spell = 7786, skill = 90, teach = 6348, source = { "drop" }, bound = false },
