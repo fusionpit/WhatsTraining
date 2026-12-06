@@ -174,6 +174,7 @@ function WeaponGrouping.assembleList(skeleton, wrapperByWeaponId, ignoredIds, ig
             isHeader = true,
             indent = 0,
             name = ignoredHeaderText,
+            key = wt.WEAPON_IGNORED_KEY,
         })
         for _, weaponId in ipairs(ignoredIdList) do
             local wrapper = wrapperByWeaponId[weaponId]
@@ -312,6 +313,7 @@ function WeaponGrouping.assembleSkillList(skillSkeleton, wrapperByWeaponId, igno
             isHeader = true,
             indent = 0,
             name = ignoredHeaderText,
+            key = wt.WEAPON_IGNORED_KEY,
         })
         for _, wrapper in ipairs(ignoredList) do
             wrapper.indent = 0
