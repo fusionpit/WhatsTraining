@@ -39,16 +39,18 @@ local function levelText(category, spell)
     return string.format("|cff%02x%02x%02x%s|r", r * 255 + 0.5, g * 255 + 0.5, b * 255 + 0.5, spell.formattedLevel)
 end
 
-local function setToggle(frame, text, textY, collapsed, section, level)
-    Forever.setCollapseIcon(frame, frame, text, collapsed)
-    frame.collapsible, frame.collapseSection, frame.collapseLevel = true, section, level
+local function setToggle(frame, text, textY, collapsed, section, level, anchor)
     text:SetPoint("TOPLEFT", frame, "TOPLEFT", Forever.COLLAPSE_LABEL_INSET, textY)
+    Forever.setCollapseIcon(frame, anchor or frame, text, collapsed)
+    frame.collapsible, frame.collapseSection, frame.collapseLevel = true, section, level
+    frame.collapsed = collapsed
 end
 
 -- a heading that folded in one view can be reused by a header that doesn't
 local function clearToggle(frame, text, textX, textY)
     if frame.toggle then frame.toggle:Hide() end
     frame.collapsible, frame.collapseSection, frame.collapseLevel = nil, nil, nil
+    frame.collapsed = nil
     text:SetPoint("TOPLEFT", frame, "TOPLEFT", textX, textY)
 end
 
@@ -72,7 +74,7 @@ local function renderLevels(page, blocks)
         local title, r, g, b = groupTitle(group)
         header.title:SetText(first > 1 and title .. " " .. wt.L.CONTINUED or title)
         header.title:SetTextColor(r, g, b)
-        setToggle(header, header.title, -12, group.collapsed, group.category, group.level)
+        setToggle(header, header.title, -12, group.collapsed, group.category, group.level, header.title)
         local count
         if group.collapsed or (first == 1 and last == total) then
             count = string.format(total == 1 and wt.L.LEVELS_SPELL_COUNT or wt.L.LEVELS_SPELLS_COUNT, total)

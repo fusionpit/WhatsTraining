@@ -25,6 +25,13 @@ function wt.SetShowKnownWeaponSkills(value)
     wt:ApplyFilter()
 end
 
+-- Utils.lua's setter is shared with the Era popup, which has no scrollFrame
+local setShowKnownAbilities = wt.SetShowKnownAbilities
+function wt.SetShowKnownAbilities(enabled)
+    resetScroll()
+    setShowKnownAbilities(enabled)
+end
+
 function wt.SetHideWeaponSkillSwitcher(value)
     WT_HideWeaponSkillSwitcher = value
     wt.RefreshUI()
@@ -169,8 +176,7 @@ local function displayPage(page)
         end
         return wt.L.PRICE_AUTO
     end, wt.discountMenuGenerator)
-    checkbox(page, wt.L.ENABLE_TRAIN_ALL, function() return WT_TrainAll == true end,
-        function(enabled) WT_TrainAll = enabled end)
+    checkbox(page, wt.L.SHOW_KNOWN_ABILITIES, wt.ShowKnownAbilities, wt.SetShowKnownAbilities)
     heading(page, wt.L.WEAPON_SKILLS_HEADER)
     choices(page, wt.L.SETTINGS_DISPLAY,
         {{wt.L.GROUP_BY_ZONE, "zone"}, {wt.L.GROUP_BY_WEAPON_SKILL, "weaponskill"}, {wt.L.GROUP_LIST, "list"}},
@@ -182,6 +188,8 @@ local function displayPage(page)
     heading(page, wt.L.SETTINGS_EXPANDED_SPELLBOOK)
     checkbox(page, wt.L.LEDGER_SIDE_BY_SIDE, function() return WT_SideBySide end, wt.SetSideBySide)
     checkbox(page, wt.L.SCROLL_TWO_PAGES, function() return WT_ScrollTwoPages ~= false end, wt.SetScrollTwoPages)
+    checkbox(page, wt.L.ENABLE_TRAIN_ALL, function() return WT_TrainAll == true end,
+        function(enabled) WT_TrainAll = enabled end)
 end
 
 local function iconPicker(page, setting)
@@ -240,7 +248,7 @@ local function createSettings()
     local frame = CreateFrame("Frame", "WhatsTrainingSettings", UIParent, "SettingsFrameTemplate")
     wt.SettingsFrame = frame
     frame:Hide()
-    frame:SetSize(880, 520)
+    frame:SetSize(880, 554)
     frame:SetPoint("CENTER")
     frame:SetFrameStrata("DIALOG")
     frame:SetToplevel(true)

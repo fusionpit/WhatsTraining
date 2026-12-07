@@ -220,6 +220,7 @@ globals = {
     "WT_LearnedPetAbilities",
     "WT_WeaponGrouping",
     "WT_ShowKnownWeaponSkills",
+    "WT_ShowKnownAbilities",
     "WT_SpellDisplay",
     "WT_TrainAll",
     "WT_SideBySide",

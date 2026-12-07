@@ -34,8 +34,9 @@ function Forever.setCollapseIcon(frame, anchor, text, collapsed)
     frame.toggle:SetDesaturated(true)
     frame.toggle:SetVertexColor(text:GetTextColor())
     frame.toggle:ClearAllPoints()
-    -- The visible glyph sits slightly above the atlas center.
-    frame.toggle:SetPoint("CENTER", anchor, "LEFT", TOGGLE_INSET + TOGGLE_WIDTH / 2, -1)
+    local centerX, centerY = TOGGLE_INSET + TOGGLE_WIDTH / 2, -1
+    if anchor == text then centerX, centerY = centerX - Forever.COLLAPSE_LABEL_INSET, 0 end
+    frame.toggle:SetPoint("CENTER", anchor, "LEFT", centerX, centerY)
     frame.toggle:Show()
 end
 
@@ -60,8 +61,8 @@ local function categoryScripts(header)
     header:SetScript("OnLeave", hideTooltip)
     header:SetScript("OnHide", hideTooltip)
     header:SetScript("OnClick", function(self, button)
-        -- left click folds the section
-        if button == "LeftButton" and self.collapsible then
+        -- left click folds the section, except in search results, which show everything
+        if button == "LeftButton" and self.collapsible and wt.filter == "" then
             PlaySound(SOUNDKIT.U_CHAT_SCROLL_BUTTON)
             Forever.toggleCollapsed(self.collapseSection, self.collapseLevel)
             wt.RefreshUI()

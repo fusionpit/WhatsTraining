@@ -98,7 +98,18 @@ local function invertTab(button, inverted)
     end
 end
 
-local function refresh(mainFrame)
+local function hasSection(half, key)
+    if not half then return false end
+    for _, item in ipairs(half) do
+        local group = item.group
+        if (group and Forever.collapseKey(group.category, group.level) == key)
+            or (item.isHeader and Forever.collapseKey(item) == key) then return true end
+    end
+    return false
+end
+
+local jumping -- a fold's page jump renders once, in the outer refresh
+local function refresh(mainFrame, foldKey)
     updateBanner(mainFrame)
     local expanded, weaponPage = mainFrame.expanded, mainFrame.weaponPage
     local dual = expanded and not mainFrame.sideBySide
@@ -131,6 +142,20 @@ local function refresh(mainFrame)
     controls:SetMaxPages(twoPages and math.ceil(#halves / 2) or math.max(1, #halves - 1))
     local page = controls:GetCurrentPage()
     local offset = twoPages and page * 2 - 1 or page
+    -- A folded continuation can move back to the page where its section starts.
+    if type(foldKey) == "string" and not hasSection(halves[offset], foldKey)
+        and not hasSection(halves[offset + 1], foldKey) then
+        for index, half in ipairs(halves) do
+            if hasSection(half, foldKey) then
+                jumping = true
+                controls:SetCurrentPage(twoPages and math.ceil(index / 2) or index)
+                jumping = false
+                page = controls:GetCurrentPage()
+                offset = twoPages and page * 2 - 1 or page
+                break
+            end
+        end
+    end
     local left, right = halves[offset] or {}, halves[offset + 1] or {}
     updatePage(mainFrame, spells, left, true)
     updatePage(weaponPage, spells, right, true)
@@ -349,7 +374,7 @@ local function createLedger(mainFrame)
     weaponPage.continues:SetPoint("RIGHT", controls, "LEFT", -12, 0)
     controls.prevPageSound, controls.nextPageSound = SOUNDKIT.IG_ABILITY_PAGE_TURN, SOUNDKIT.IG_ABILITY_PAGE_TURN
     function controls:GetPageDelta() return WT_ScrollTwoPages ~= false and 1 or 2 end
-    function weaponPage:OnPageChanged() mainFrame:Refresh() end
+    function weaponPage:OnPageChanged() if not jumping then mainFrame:Refresh() end end
 
     local function selectView(weapons)
         if mainFrame.expanded then
@@ -394,6 +419,9 @@ local function createLedger(mainFrame)
         rootDescription:CreateTitle(wt.L.LEDGER_OPT_CLASS_HEADER)
         rootDescription:CreateRadio(wt.L.DISPLAY_LEVELS, isStyle, wt.SetSpellDisplay, "levels")
         rootDescription:CreateRadio(wt.L.GROUP_LIST, isStyle, wt.SetSpellDisplay, "ledger")
+        rootDescription:CreateCheckbox(wt.L.SHOW_KNOWN_ABILITIES, wt.ShowKnownAbilities, function()
+            wt.SetShowKnownAbilities(not wt.ShowKnownAbilities())
+        end)
         rootDescription:CreateDivider()
         rootDescription:CreateTitle(wt.L.GROUPING_OPTIONS_TITLE)
         rootDescription:CreateRadio(wt.L.GROUP_BY_ZONE, isGrouping, wt.SetWeaponGrouping, "zone")

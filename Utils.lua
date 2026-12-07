@@ -27,6 +27,15 @@ function wt.SetProfessionsEnabled(enabled)
     EventRegistry:TriggerEvent("WhatsTraining.ProfessionsChanged")
 end
 
+function wt.ShowKnownAbilities()
+    return WT_ShowKnownAbilities ~= false
+end
+
+function wt.SetShowKnownAbilities(enabled)
+    WT_ShowKnownAbilities = enabled == true
+    wt:ApplyFilter()
+end
+
 function wt.createIconSetting(variable, choices)
     local byKey, callbacks = {}, {}
     for _, icon in ipairs(choices) do byKey[icon.key] = icon end

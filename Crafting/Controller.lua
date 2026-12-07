@@ -343,7 +343,7 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
             search:ClearFocus()
             clearSelection()
             pinsPad().Show()
-        elseif button == "PADRSTICK" then
+        elseif button == "PADLSTICK" then
             local disable = not GetCVarBool("GamepadDisableTooltips")
             SetCVar("GamepadDisableTooltips", disable)
             if disable then GameTooltip:Hide() else showTooltip() end
