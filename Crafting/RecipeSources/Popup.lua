@@ -6,7 +6,7 @@ local sectionTemplate = wt.SetCategoryHeader and "ProfessionsRecipeListCategoryT
     or "WhatsTrainingRecipeSourceSectionTemplate"
 
 local WIDTH, HEADER, FOOTER, INDENT = 410, 94, 48, 12
-local heights = {section = 28, entry = 40, line = 22, position = 18}
+local heights = {section = 28, entry = 40, line = 22}
 local frame, pad
 
 local function text(parent, font)
@@ -221,7 +221,7 @@ local function prepare(row, node, font)
     row.name:ClearAllPoints()
     row.detail:ClearAllPoints()
     row.detail:Hide()
-    -- keep a source's zones and coordinates together
+    -- separate source groups while keeping each group's details together
     local parent = node:GetParent()
     local parentData = parent:GetData() -- nil at the root, where a lone section's sources sit
     row.separator:SetShown((not parentData or parentData.kind == "section") and node ~= parent:GetNodes()[1])
@@ -229,8 +229,8 @@ local function prepare(row, node, font)
     return data
 end
 
-local function oneLine(row, node, font)
-    prepare(row, node, font)
+local function oneLine(row, node)
+    prepare(row, node, fonts.text)
     row.name:SetPoint("LEFT", 4, 0)
     row.name:SetPoint("RIGHT", row.edge, "LEFT", -4, 0)
     refresh(row)
@@ -273,8 +273,7 @@ local factories = {
         row.detail:Show()
         refresh(row)
     end,
-    line = function(row, node) oneLine(row, node, fonts.text) end,
-    position = function(row, node) oneLine(row, node, fonts.small) end,
+    line = oneLine,
 }
 
 local function cogMenu(_, menu)
@@ -528,7 +527,7 @@ local function createController()
         toggle = prompt({GAMEPAD_FACE_BOTTOM}, PROMPT_TOGGLE_CATEGORY),
         pin = prompt({GAMEPAD_FACE_LEFT}, wt.L.RECIPE_SOURCE_PIN),
         map = prompt({GAMEPAD_FACE_TOP}, wt.L.RECIPE_SOURCE_SHOW_MAP),
-        waypoint = prompt({GAMEPAD_MENU_LEFT}, wt.L.RECIPE_SOURCE_WAYPOINT),
+        waypoint = prompt({GAMEPAD_MENU_LEFT}, wt.L.WAYPOINT_SET),
         close = prompt({GAMEPAD_FACE_RIGHT}, FRAME_ACTION_CLOSE),
     }
     RS.Pins.Subscribe(function() if RS.ControllerActive() then updateLegend() end end)
@@ -576,11 +575,12 @@ function RS.Show(row)
     RS.MapPane.Hide()
     local model = RS.Model.Build(row)
     frame.current = row
-    frame.Title:SetText(model.title or wt.L.RECIPE_SOURCES)
+    frame.Title:SetText(model.title or wt.L.SOURCES)
     frame.icon:SetTexture(row.icon)
     frame.recipeName:SetText(row.name)
     frame.profession:SetText(row.requiredSkill
-        and string.format(wt.L.RECIPE_SOURCE_PROFESSION, row.profession, row.requiredSkill) or row.profession)
+        and string.format(wt.L.SECTION_COUNT, row.profession, string.format(wt.L.SKILL, row.requiredSkill))
+        or row.profession)
     local provider = CreateTreeDataProvider()
     insert(provider, model.nodes, 0)
     frame.provider = provider

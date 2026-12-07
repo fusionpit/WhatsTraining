@@ -153,7 +153,7 @@ local function specRequirement(recipe)
         requested[spec] = true
         C_Spell.RequestLoadSpellData(spec)
     end
-    return string.format(wt.L.RECIPE_SOURCE_REQUIRED_SPELL, info and info.name or string.format(wt.L.SPELL, spec)),
+    return string.format(wt.L.REQUIRES_REPUTATION, info and info.name or string.format(wt.L.SPELL, spec)),
         false, specBlock(spec)
 end
 

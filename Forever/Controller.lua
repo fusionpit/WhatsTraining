@@ -117,7 +117,7 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
         if selected then
             local spell = selected.spell
             if not subgrid and canFold(selected) then
-                foldText = selected.collapsed and wt.L.GAMEPAD_EXPAND_SECTION or wt.L.GAMEPAD_COLLAPSE_SECTION
+                foldText = PROMPT_TOGGLE_CATEGORY
             end
             if subgrid then groupText = wt.L.GAMEPAD_LEAVE_GROUP
             elseif canEnterGroup(selected) then groupText = wt.L.GAMEPAD_ENTER_GROUP end

@@ -165,8 +165,7 @@ function Marks.AcquireIcon(pool, index, size, isSearchArea, isDot, color)
     return icon
 end
 
-local RANKS = {"RECIPE_SOURCE_RANK_ELITE", "RECIPE_SOURCE_RANK_RARE_ELITE", "RECIPE_SOURCE_RANK_WORLD_BOSS",
-    "RECIPE_SOURCE_RANK_RARE"}
+local RANKS = {ELITE, wt.L.RECIPE_SOURCE_RANK_RARE_ELITE, RAID_INFO_WORLD_BOSS, wt.L.RECIPE_SOURCE_RANK_RARE}
 local last
 
 -- anchor: a region to show beside instead of the mouse cursor
@@ -180,14 +179,14 @@ function Marks.Tooltip(owner, source, recipeName, hint, anchor)
     else
         GameTooltip:SetOwner(owner, "ANCHOR_CURSOR_LEFT")
     end
-    GameTooltip:SetText(source.name or L.RECIPE_SOURCE_UNKNOWN)
+    GameTooltip:SetText(source.name)
     GameTooltip:AddLine(string.format(L.RECIPE_SOURCE_MARK_RECIPE, recipeName or ""), rgb(colors.text))
     local details = RS.Spawns.Details(source)
     if details and IsShiftKeyDown() then
         local low, high = details.minLevel, details.maxLevel
         local level = low and (high and high > low and string.format(L.RECIPE_SOURCE_LEVEL_RANGE, low, high)
             or string.format(L.LEVEL_FORMAT, low))
-        local rank = RANKS[details.rank or 0] and L[RANKS[details.rank]]
+        local rank = RANKS[details.rank or 0]
         if level or rank then
             GameTooltip:AddLine(level and rank and (level .. L.RECIPE_SOURCE_DETAIL_SEPARATOR .. rank) or level or rank,
                 rgb(colors.text))
@@ -197,7 +196,7 @@ function Marks.Tooltip(owner, source, recipeName, hint, anchor)
             GameTooltip:AddLine(string.format(L.RECIPE_SOURCE_AREA_COUNT, name, entry.count), rgb(colors.text))
         end
         if details.moreAreas > 0 then
-            GameTooltip:AddLine(string.format(L.RECIPE_SOURCE_MORE_AREAS, details.moreAreas), rgb(colors.muted))
+            GameTooltip:AddLine(string.format(L.TRAINER_IGNORED_MORE_FORMAT, details.moreAreas), rgb(colors.muted))
         end
     elseif details then
         GameTooltip:AddLine(L.RECIPE_SOURCE_HOLD_SHIFT, rgb(colors.muted))

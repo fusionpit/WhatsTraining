@@ -124,7 +124,7 @@ local function initRow(row, pin)
     if not row.swatch then buildRow(row) end
     row.pin = pin
     row.swatch:SetColorTexture(pin.color[1], pin.color[2], pin.color[3])
-    row.source:SetText(pin.source.name or wt.L.RECIPE_SOURCE_UNKNOWN)
+    row.source:SetText(pin.source.name)
     row.zone:SetText(zoneName(pin.place) or "")
     row.recipe:SetText(RS.Pins.Label(pin))
 end

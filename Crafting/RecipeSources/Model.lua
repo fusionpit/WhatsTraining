@@ -64,7 +64,7 @@ local function itemName(id)
 end
 
 local function teachingItem(id)
-    return string.format(L.RECIPE_SOURCE_TEACHING_ITEM, itemName(id) or L.RECIPE_SOURCE_UNKNOWN_ITEM)
+    return string.format(L.RECIPE_SOURCE_TEACHING_ITEM, itemName(id))
 end
 
 local function spellName(id)
@@ -118,23 +118,15 @@ function RS.QuestRequirement(id, missingOnly)
     end
     local spec = rule.spec
     if spec and (not missingOnly or not C_SpellBook.IsSpellKnown(spec, Enum.SpellBookSpellBank.Player)) then
-        lines[#lines + 1] = string.format(L.RECIPE_SOURCE_REQUIRED_SPELL, spellName(spec))
+        lines[#lines + 1] = string.format(L.REQUIRES_REPUTATION, spellName(spec))
         return lines, spec
     end
     if #lines > 0 then return lines end
 end
 
-local function skillName(id, row)
-    if not id or id == row.professionID then return row.profession end
-    local info = C_SkillInfo and C_SkillInfo.GetSkillLineInfoByID and C_SkillInfo.GetSkillLineInfoByID(id)
-    return info and info.name
-end
-
-local function skillText(rank, id, row)
+local function skillText(rank, row)
     if not rank then return end
-    local name = skillName(id, row)
-    return name and string.format(L.RECIPE_SOURCE_REQUIRED_SKILL, name, rank)
-        or string.format(L.RECIPE_SOURCE_REQUIRED_RANK, rank)
+    return string.format(L.RECIPE_SOURCE_REQUIRED_SKILL, row.profession, rank)
 end
 
 local function reputationText(id, standing)
@@ -168,27 +160,14 @@ local function appendDetails(node, children)
 end
 
 local function sourceRow(source, sourcePlaces, mapped, hiddenLocations)
-    local places, children, zone = {}, {}, nil
+    local places, zone = {}, nil
     for _, place in ipairs(sourcePlaces) do
-        local points = place.points or {}
         local text = areaName(place.area) or mapName(place.map)
         zone = zone or text
         if hiddenLocations and hiddenLocations[text] then text = nil end
-        if #points == 2 then
-            text = join(" ", text, string.format(L.RECIPE_SOURCE_POSITION, points[1], points[2]))
-        elseif #points > 2 then
-            local positions = {}
-            for i = 1, #points - 1, 2 do
-                positions[#positions + 1] = {kind = "position", color = "muted",
-                    text = string.format(L.RECIPE_SOURCE_POSITION, points[i], points[i + 1])}
-            end
-            children[#children + 1] = {kind = "line", color = "muted", collapsed = true, children = positions,
-                text = detailJoin(text, string.format(L.RECIPE_SOURCE_RECORDED_POSITIONS, #positions))}
-        end
         if text then places[#places + 1] = text end
     end
-    local node = entry(source.name or string.format(L.RECIPE_SOURCE_UNNAMED, source.id),
-        detailJoin(table.concat(places, ", ")), "name", children)
+    local node = entry(source.name, detailJoin(table.concat(places, ", ")), "name")
     node.source, node.place, node.zone = source, mapped, zone
     return node
 end
@@ -238,8 +217,7 @@ local function sourceNodes(indexes, offerDetails, hiddenLocations)
             for i = start, #nodes do
                 local node, lines = nodes[i], {}
                 addTooltipLines(lines, offerDetails[index])
-                addTooltipLines(lines, node.children)
-                node.tooltip, node.children = list(lines), nil
+                node.tooltip = list(lines)
             end
         end
     end
@@ -287,7 +265,7 @@ end
 local function roles(alternative)
     local nodes = {}
     for i, index in ipairs(oursAll(alternative.starts)) do
-        if i > 1 then nodes[#nodes + 1] = {kind = "line", text = L.RECIPE_SOURCE_QUEST_OR, color = "muted"} end
+        if i > 1 then nodes[#nodes + 1] = {kind = "line", text = strtrim(L.OR), color = "muted"} end
         addSource(nodes, index)
     end
     for _, index in ipairs(oursAll(alternative.startItems)) do addSource(nodes, index) end
@@ -345,9 +323,9 @@ local function vendors(indexes, facts, row)
     local offers = {}
     for _, offer in ipairs(facts.vendorOffers or {}) do
         local children = details(reputationText(offer.reputation, offer.standing), requiredQuest(offer.requiredQuest),
-            skillText(offer.skill, offer.skillLine, row))
+            skillText(offer.skill, row))
         local offerNode = entry(offer.item and teachingItem(offer.item) or L.VENDOR,
-            detailJoin(costText(offer.price, L.RECIPE_SOURCE_BASE_PRICE),
+            detailJoin(costText(offer.price, L.BASE_COST_FORMAT),
                 offer.stock and offer.stock > 0 and string.format(L.RECIPE_SOURCE_LIMITED_STOCK, offer.stock)),
             "text", children)
         local source = offer.source
@@ -360,11 +338,11 @@ end
 local function trainers(indexes, facts, row)
     local offers = {}
     for _, offer in ipairs(facts.trainerOffers or {}) do
-        local children = details(skillText(offer.skill, offer.skillLine, row), levelText(offer.level),
+        local children = details(skillText(offer.skill, row), levelText(offer.level),
             costText(offer.cost, L.BASE_COST_FORMAT), reputationText(offer.reputation, offer.standing),
             requiredQuest(offer.requiredQuest))
         for _, spell in ipairs(offer.prerequisites or {}) do
-            children[#children + 1] = entry(string.format(L.RECIPE_SOURCE_REQUIRED_SPELL, spellName(spell)), nil, "muted")
+            children[#children + 1] = entry(string.format(L.REQUIRES_REPUTATION, spellName(spell)), nil, "muted")
         end
         local mechanism = offer.mechanism and L["RECIPE_SOURCE_TRAINER_" .. offer.mechanism:upper()]
         local offerNode = entry(mechanism or L.TRAINER, nil, "text", children)
@@ -389,14 +367,13 @@ local function other(tags, facts, row)
             local spell = raw.craftSpell and spellName(raw.craftSpell)
             desc = name and string.format(L.RECIPE_SOURCE_CRAFT_ITEM, name)
                 or spell and string.format(L.RECIPE_SOURCE_CRAFT_SPELL, spell)
-            children = details(skillText(raw.skill, raw.skillLine, row), raw.specializationSpell
-                and string.format(L.RECIPE_SOURCE_REQUIRED_SPELL, spellName(raw.specializationSpell)),
+            children = details(skillText(raw.skill, row), raw.specializationSpell
+                and string.format(L.REQUIRES_REPUTATION, spellName(raw.specializationSpell)),
                 name and spell and spell ~= name and spell ~= L.RECIPE_SOURCE_UNKNOWN_SPELL
                 and string.format(L.RECIPE_SOURCE_CRAFT_SPELL, spell))
         elseif raw and tag == "discovery" then
-            local name = raw.skillLine and skillName(raw.skillLine, row)
             desc = raw.requiredSpell and string.format(L.RECIPE_SOURCE_DISCOVER_SPELL, spellName(raw.requiredSpell))
-                or name and string.format(L.RECIPE_SOURCE_DISCOVER_SKILL, name) or L.RECIPE_SOURCE_DISCOVER_UNKNOWN_SKILL
+                or string.format(L.RECIPE_SOURCE_DISCOVER_SKILL, row.profession)
         elseif raw and tag == "world_object" then
             children = {}
             for _, object in ipairs(raw) do
@@ -409,9 +386,9 @@ local function other(tags, facts, row)
                         node.detail = detailJoin(node.detail, instance)
                         if node.detail then node.kind = "entry" end
                     end
-                    appendDetails(node, details(skillText(object.skill, object.skillLine, row), object.requiredItem
+                    appendDetails(node, details(skillText(object.skill, row), object.requiredItem
                         and string.format(L.RECIPE_SOURCE_REQUIRED_ITEM, object.requiredItemCount or 1,
-                            itemName(object.requiredItem) or L.RECIPE_SOURCE_UNKNOWN_ITEM)))
+                            itemName(object.requiredItem))))
                 end
             end
         end
@@ -421,6 +398,13 @@ local function other(tags, facts, row)
 end
 
 local builders = {drops = drops, vendors = vendors, trainers = trainers, quests = quests, other = other}
+local sectionTitles = {
+    drops = L.RECIPE_SOURCE_SECTION_DROPS,
+    vendors = L.RECIPE_SOURCE_SECTION_VENDORS,
+    trainers = TUTORIAL_TITLE14,
+    quests = QUESTS_LABEL,
+    other = L.RECIPE_SOURCE_SECTION_OTHER,
+}
 local factKeys = {drop = "drops", vendor = "vendors", trainer = "trainers", quest = "quests",
     crafted = "other", world_object = "other", discovery = "other"}
 local order = {"drops", "vendors", "trainers", "quests", "other"}
@@ -446,7 +430,7 @@ function Model.Build(row)
             children = {{kind = "line", text = L.RECIPE_SOURCE_DETAILS_UNKNOWN, color = "muted"}}
         end
         if children then
-            nodes[#nodes + 1] = {kind = "section", text = L["RECIPE_SOURCE_SECTION_" .. key:upper()],
+            nodes[#nodes + 1] = {kind = "section", text = sectionTitles[key],
                 children = children, collapsed = alternatives and key == "trainers"}
         end
     end
