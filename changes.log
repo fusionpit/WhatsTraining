@@ -1,5 +1,7 @@
 * 12.0.0
     - Add sources for recipes
+    - Forever: collapsing spell and weapon skill sections (Thanks to Krumm123 on GitHub!)
+    - Optimizations (Thanks to Merryfett on GitHub!)
 
 * 11.4.11
     - Fix some Skyborne Druid quests not showing up
