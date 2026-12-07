@@ -342,7 +342,9 @@ local function create()
     close:SetScript("OnClick", function() frame:Hide() end)
     frame.close = close
     RS.Pins.Subscribe(refreshAll)
-    if not wt.isForever() and EventRegistry then
+    if wt.isForever() then
+        EventRegistry:RegisterCallback("ProfessionsFrame.Hide", frame.Hide, frame)
+    elseif EventRegistry then
         EventRegistry:RegisterCallback("WhatsTraining.ProfessionsChanged", function()
             if not RS.Pins.Enabled() then frame:Hide() end
         end, frame)
