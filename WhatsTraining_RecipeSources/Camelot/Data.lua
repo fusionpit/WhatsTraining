@@ -851,8 +851,8 @@ s[832]={kind="npc",id=10264,name="Solakar Flamewreath",places={{area=1583}}}
 s[833]={kind="npc",id=3366,name="Tamar",side="Horde",places={{area=1637,map=1454,pins={62.4,45.4,62.4,45.6,62.8,45.6,63,45.2}}}}
 s[834]={kind="npc",id=5128,name="Bombus Finespindle",side="Alliance",places={{area=1537,map=1455,pins={39.2,33.2,39.4,34,39.6,34,40,33.4,40.2,35.2}}}}
 s[835]={kind="npc",id=14637,name="Zorbin Fandazzle",places={{area=357,map=1444,pins={44.8,43.4}}}}
-s[836]={kind="npc",id=15174,name="Calandrath",places={{area=1377,map=1451,pins={51.89,39.16}}}}
-s[837]={kind="object",id=180503,name="Sandy Cookbook",places={{area=1377,map=1451,pins={37.94,45.31}}}}
+s[836]={kind="object",id=180503,name="Sandy Cookbook",places={{area=1377,map=1451,pins={37.94,45.31}}}}
+s[837]={kind="npc",id=15174,name="Calandrath",places={{area=1377,map=1451,pins={51.89,39.16}}}}
 s[838]={kind="npc",id=11881,name="Twilight Geolord",places={{area=1377,map=1451,cells={84,85,104,107,108,127,128,203,223,224},areaWaypoints={0.225,0.3375,0.375,0.4125,0.175,0.8625}}}}
 s[839]={kind="container",id=20469,name="Decoded True Believer Clippings"}
 s[840]={kind="npc",id=441,name="Black Dragon Whelp",places={{area=44,map=1433,pins={18.71,35.21,60.85,76.3,61.82,76.61},cells={67,87,88,107,163,164,165,166,184,185,186,189,190,191,204,205,207,208,209,210,211},areaWaypoints={0.375,0.3375,0.275,0.7125,0.475,0.7875}}}}
@@ -881,7 +881,7 @@ s[862]={kind="npc",id=15909,name="Fariel Starsong",places={{area=493,map=1450,pi
 s[863]={kind="npc",id=11487,name="Magister Kalendris",places={{area=10024}}}
 s[864]={kind="npc",id=15179,name="Mishta",places={{area=1377,map=1451,pins={49.8,36.4,49.8,36.6}}}}
 s[865]={kind="npc",id=10409,name="Rockwing Screecher",places={{area=2017}}}
-s[866]={kind="npc",id=14828,name="Gelvas Grimegate",places={{area=12,map=1429,pins={41.5,68.87}},{area=215,map=1412,pins={38.15,44.66}}}}
+s[866]={kind="npc",id=14828,name="Gelvas Grimegate",places={{area=12,map=1429,pins={41.4,69,41.6,68.8}},{area=215,map=1412,pins={37.2,37.8}}}}
 s[867]={kind="npc",id=248199,name="Beneris",side="Horde",places={{area=17,map=1413,pins={49.6,29.8}}}}
 s[868]={kind="npc",id=256732,name="Alynsia",side="Alliance",places={{area=44,map=1433,pins={11.2,71.4,11.2,71.6}}}}
 s[869]={kind="npc",id=265813,name="Eric Brighthammer",side="Alliance",places={{area=1,map=1426,pins={46.65,53.88}}}}

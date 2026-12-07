@@ -144,8 +144,8 @@ r[23507]={vendors={835}}
 r[26011]={quests={{name="A Yeti of Your Own",level=55,alternatives={{areas={618},starts={857},ends={857},id=8798}}}}}
 r[26442]={quests={{name="Firework Launcher",level=45,alternatives={{areas={493},starts={862},ends={862},id=8877}}}}}
 r[26443]={quests={{name="Cluster Launcher",level=55,alternatives={{areas={493},starts={862},ends={862},id=8882}}}}}
-r[28327]={vendors={866},quests={{name="40 Tickets - Schematic: Steam Tonk Controller",level=45,alternatives={{ends={866},id=9249}}}}}
-r[1230656]={trainers={269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288},quests={{name="Camping 101: Engineering",level=4,alternatives={{areas={1},sides={"Alliance"},starts={869},ends={270},id=96058},{areas={14},sides={"Horde"},starts={870},ends={281},id=97902},{areas={12},sides={"Alliance"},starts={871},ends={282},id=97918},{areas={215},sides={"Horde"},starts={872},ends={279},id=97930},{areas={141},sides={"Alliance"},starts={873},ends={286},id=97941},{areas={85},sides={"Horde"},starts={874},ends={275},id=97954},{areas={16593},starts={288},ends={288},id=98285}}}}}
+r[28327]={vendors={866}}
+r[1230656]={trainers={269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288},quests={{name="Camping 101: Engineering",level=4,alternatives={{areas={1},sides={"Alliance"},starts={869},ends={270},id=96058},{areas={14},sides={"Horde"},starts={870},ends={281},id=97902},{areas={12},sides={"Alliance"},starts={871},ends={282},id=97918},{areas={215},sides={"Horde"},starts={872},ends={279},id=97930},{areas={141},sides={"Alliance"},starts={873},ends={286},id=97941},{areas={85},sides={"Horde"},starts={874},ends={275},id=97954},{areas={16593},sides={"Horde"},starts={288},ends={288},id=98285}}}}}
 r[1249634]={trainers={276,278,280,287}}
 r[1263034]={drops={{category="boss",area=1581,instance=36,sources={967}}}}
 r[1263083]={drops={{category="specific",area=2017,instance=329,sources={1224}}}}

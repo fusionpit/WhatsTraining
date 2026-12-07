@@ -175,7 +175,7 @@ r[16745]={quests={{name="Enchanted Thorium Platemail: Volume I",alternatives={{a
 r[16969]={vendors={529}}
 r[16970]={quests={{name="Snakestone of the Shadow Huntress",level=50,alternatives={{areas={618},starts={690},ends={690},id=5306}}}}}
 r[16971]={vendors={529}}
-r[16973]={quests={{name="Sweet Serenity",level=50,alternatives={{areas={618},starts={691},ends={691},id=5305},{areas={618},id=8869}}}}}
+r[16973]={quests={{name="Sweet Serenity",level=50,alternatives={{areas={618},starts={691},ends={691},id=5305}}}}}
 r[16978]={quests={{name="Corruption",level=50,alternatives={{areas={618},starts={692},ends={692},id=5307}}}}}
 r[16983]={drops={{category="specific",area=2017,instance=329,sources={693,673,694,695,696,697}},{category="object",sources={698}}}}
 r[16984]={drops={{category="specific",sources={699}}}}

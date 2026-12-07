@@ -75,7 +75,53 @@ end
 local function questName(id)
     local name = id and C_QuestLog and C_QuestLog.GetTitleForQuestID and C_QuestLog.GetTitleForQuestID(id)
     if name and name ~= "" then return name end
-    return RS.questNames and RS.questNames[id]
+    return (RS.questNames and RS.questNames[id]) or (RS.prerequisiteNames and RS.prerequisiteNames[id])
+end
+
+local function questCompleted(id)
+    local check = C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted or IsQuestFlaggedCompleted
+    return check and check(id)
+end
+
+-- The list needs only unmet conditions. The popup also explains routes the player has unlocked.
+function RS.QuestRequirement(id, missingOnly)
+    local rule = RS.questRequirements and RS.questRequirements[id]
+    if not rule then return end
+    if missingOnly and (questCompleted(id) or (C_QuestLog and C_QuestLog.IsOnQuest and C_QuestLog.IsOnQuest(id))) then
+        return
+    end
+    local lines = {}
+    for _, required in ipairs(rule.all or {}) do
+        if not missingOnly or not questCompleted(required) then
+            lines[#lines + 1] = string.format(L.RECIPE_SOURCE_REQUIRED_QUEST, questName(required))
+        end
+    end
+    local any = rule.any
+    local discovery = Enum and Enum.SeasonID and Enum.SeasonID.SeasonOfDiscovery
+    if rule.sodAny and discovery and C_Seasons and C_Seasons.GetActiveSeason() == discovery then any = rule.sodAny end
+    if any then
+        local names, seen, met = {}, {}, false
+        for _, required in ipairs(any) do
+            if missingOnly and questCompleted(required) then
+                met = true
+                break
+            end
+            local name = questName(required)
+            if not seen[name] then
+                names[#names + 1] = name
+                seen[name] = true
+            end
+        end
+        if not met then
+            lines[#lines + 1] = string.format(L.RECIPE_SOURCE_REQUIRED_QUEST, table.concat(names, L.REPUTATION_OR))
+        end
+    end
+    local spec = rule.spec
+    if spec and (not missingOnly or not C_SpellBook.IsSpellKnown(spec, Enum.SpellBookSpellBank.Player)) then
+        lines[#lines + 1] = string.format(L.RECIPE_SOURCE_REQUIRED_SPELL, spellName(spec))
+        return lines, spec
+    end
+    if #lines > 0 then return lines end
 end
 
 local function skillName(id, row)
@@ -258,6 +304,9 @@ local function levelText(level) return level and string.format(L.REQUIRES_LEVEL,
 
 local function questRoles(alternative)
     local children = roles(alternative)
+    for _, text in ipairs(RS.QuestRequirement(alternative.id) or {}) do
+        children[#children + 1] = entry(text, nil, "muted")
+    end
     if alternative.item then
         children[#children + 1] = entry(teachingItem(alternative.item), nil, "muted")
     end

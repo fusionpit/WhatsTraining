@@ -34,6 +34,7 @@ local function addRecipeTooltip(view, tooltip, tooltipData)
     end
     if data.category == Category.MISSING and data.requirement then tooltip:AddLine(data.requirement, 1, 0, 0) end
     if data.specRequirement then tooltip:AddLine(data.specRequirement, 1, 0, 0, true) end
+    if data.questRequirement then tooltip:AddLine(data.questRequirement, 1, 0, 0, true) end
     if data.reputationRequirement then
         if data.reputationMet then
             tooltip:AddLine(data.reputationRequirement, 0, 1, 0, true)

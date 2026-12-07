@@ -352,6 +352,10 @@ local function attach()
             if wt.RecipeSpellDataLoaded(spellID, success) then dataChanged() end
         end,
         UPDATE_FACTION = dataChanged,
+        QUEST_TURNED_IN = dataChanged,
+        QUEST_ACCEPTED = dataChanged,
+        QUEST_REMOVED = dataChanged,
+        BAG_UPDATE_DELAYED = dataChanged,
         NEW_RECIPE_LEARNED = dataChanged,
         SPELLS_CHANGED = dataChanged,
         PLAYER_LEVEL_UP = dataChanged,

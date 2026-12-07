@@ -102,6 +102,7 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
             tooltip:AddLine(data.requirement, 1, 0, 0, true)
         end
         if data.specRequirement then tooltip:AddLine(data.specRequirement, 1, 0, 0, true) end
+        if data.questRequirement then tooltip:AddLine(data.questRequirement, 1, 0, 0, true) end
         if data.reputationRequirement then
             tooltip:AddLine(data.reputationRequirement, data.reputationMet and 0 or 1,
                 data.reputationMet and 1 or 0, 0, true)
@@ -393,7 +394,10 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
         if dirty then request() else view:Filter() end
     end)
     for _, event in ipairs({"SKILL_LINES_CHANGED", "SPELLS_CHANGED", "NEW_RECIPE_LEARNED", "PLAYER_LEVEL_UP",
-        "UPDATE_FACTION", "SPELL_DATA_LOAD_RESULT"}) do view:RegisterEvent(event) end
+        "UPDATE_FACTION", "QUEST_TURNED_IN", "QUEST_ACCEPTED", "QUEST_REMOVED", "BAG_UPDATE_DELAYED",
+        "SPELL_DATA_LOAD_RESULT"}) do
+        view:RegisterEvent(event)
+    end
     view:SetScript("OnEvent", function(_, event, spellID, success)
         if event == "SPELL_DATA_LOAD_RESULT" and not wt.RecipeSpellDataLoaded(spellID, success) then return end
         request()

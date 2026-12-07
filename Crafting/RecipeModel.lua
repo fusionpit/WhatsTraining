@@ -210,6 +210,29 @@ local function usableSources(recipe, sources, playerFaction)
     return (#usable == #sources or #usable == 0) and sources or usable
 end
 
+local function questRequirement(recipe, sources, faction)
+    if #sources ~= 1 or sources[1] ~= "quest" then return end
+    local rs = wt.RecipeSources
+    local routes = rs and rs.questRoutes and rs.questRoutes[recipe.spell]
+    local unverified = rs and rs.omitted and rs.omitted[recipe.spell]
+    if not routes and not unverified then return end
+    if recipe.teach and C_Item.GetItemCount and C_Item.GetItemCount(recipe.teach, true) > 0 then return end
+    if unverified then return wt.L.RECIPE_SOURCE_DETAILS_UNKNOWN end
+    local alternatives, bestCategory = {}, nil
+    for _, route in ipairs(routes) do
+        if not route.side or route.side == faction then
+            local lines, spec = rs.QuestRequirement(route.id, true)
+            if not lines then return end -- one usable quest unlocks this recipe
+            local category = (spec and specBlock(spec)) or Category.MISSING
+            bestCategory = math.min(bestCategory or category, category)
+            alternatives[#alternatives + 1] = table.concat(lines, "\n")
+        end
+    end
+    if #alternatives > 0 then
+        return table.concat(alternatives, wt.L.REPUTATION_OR), bestCategory ~= Category.MISSING and bestCategory or nil
+    end
+end
+
 function wt.RecipeName(recipe)
     local info = C_Spell.GetSpellInfo(recipe.spell)
     if not info and requested[recipe.spell] == nil then
@@ -243,7 +266,9 @@ local function rowFor(recipe, skill, id)
     local level = recipe.level
     local repRequirement, reputationMet = reputationRequirement(recipe)
     local specText, specMet, specCategory = specRequirement(recipe)
-    local category = specCategory or categoryFor(recipe, required, skill, level, reputationMet and specMet)
+    local questText, questCategory = questRequirement(recipe, sources, playerFaction)
+    local category = specCategory or questCategory or categoryFor(recipe, required, skill, level,
+        reputationMet and specMet and not questText)
     local skillLabel = string.format(wt.L.SKILL, required or wt.L.UNKNOWN_SKILL_VALUE)
     if required and required > skill.rank then
         local color = categories[category].text
@@ -255,6 +280,7 @@ local function rowFor(recipe, skill, id)
     row.requiredSkill, row.skillLabel = required, skillLabel
     row.reputationRequirement, row.reputationMet = repRequirement, reputationMet
     row.specRequirement = specText
+    row.questRequirement = questText
     row.icon = (recipe.creates and C_Item.GetItemIconByID(recipe.creates))
         or (info and info.iconID) or "Interface\\Icons\\INV_Misc_QuestionMark"
     row.source = table.concat(labels, wt.L.SOURCE_SEPARATOR)

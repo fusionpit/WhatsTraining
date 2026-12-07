@@ -203,7 +203,7 @@ ns.Recipes[202] = {
     { spell = 26427, skill = 275, creates = 21716, count = 5, teach = 21734, bound = true },
     { spell = 26428, skill = 275, creates = 21718, count = 5, teach = 21735, bound = true },
     { spell = 26443, skill = 275, creates = 21570, teach = 21737, source = { "quest" }, bound = true },
-    { spell = 28327, skill = 275, creates = 22728, teach = 22729, source = { "quest", "vendor" }, bound = true },
+    { spell = 28327, skill = 275, creates = 22728, teach = 22729, source = { "vendor" }, bound = true },
     { spell = 1266925, skill = 275, creates = 260812, teach = 264222, source = { "vendor" }, reputation = { 2586, 6, ns.L.FACTION_2586, 2587, 6, ns.L.FACTION_2587 }, merchantFavor = 270, bound = true },
     { spell = 1266926, skill = 275, creates = 260813, teach = 264223, source = { "drop" }, bound = false },
     { spell = 1266927, skill = 275, creates = 260814, teach = 264224, source = { "drop" }, bound = false },
