@@ -319,8 +319,8 @@ function wt.priceRowLabel(row, best)
     local text = row.noRep and format(wt.L.NO_REP_ROW_FORMAT, row.name) or
         format(wt.L.REP_ROW_FORMAT, row.name, row.standingLabel, row.pct)
     local selected, isBest = row.key == wt.selectedKey(), row.price == best
-    if selected then text = text .. " · " .. wt.L.PRICE_SELECTED end
-    if isBest then text = text .. " · " .. wt.L.PRICE_BEST end
+    if selected then text = text .. wt.L.PRICE_SEPARATOR .. wt.L.PRICE_SELECTED end
+    if isBest then text = text .. wt.L.PRICE_SEPARATOR .. wt.L.PRICE_BEST end
     local color = selected and NORMAL_FONT_COLOR_CODE or isBest and GREEN_FONT_COLOR_CODE
     if color then text = color .. text .. FONT_COLOR_CODE_CLOSE end
     return text, color
