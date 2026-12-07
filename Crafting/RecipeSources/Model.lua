@@ -281,7 +281,7 @@ local function quests(facts)
         else
             local alternative = alternatives[1] or {}
             node = entry(questName(alternative.id) or quest.name or L.QUEST,
-                detailJoin(levelText(quest.level or alternative.level), where(alternative)), "name", questRoles(alternative))
+                levelText(quest.level or alternative.level) or where(alternative), "name", questRoles(alternative))
         end
         nodes[#nodes + 1] = node
     end
