@@ -517,15 +517,7 @@ local function copyControllerBorder(left, bottom)
             if native and native:IsShown() then x, y, width, height = native:GetRect() end
             texture:SetShown(x ~= nil and y ~= nil and width ~= nil and height ~= nil)
             if x and y and width and height then
-                local atlas = native:GetAtlas()
-                if atlas then texture:SetAtlas(atlas) else texture:SetTexture(native:GetTexture()) end
-                texture:SetTexCoord(native:GetTexCoord())
-                texture:SetHorizTile(native:GetHorizTile())
-                texture:SetVertTile(native:GetVertTile())
-                texture:SetVertexColor(native:GetVertexColor())
-                texture:SetAlpha(native:GetAlpha())
-                texture:SetTexelSnappingBias(0)
-                texture:SetSnapToPixelGrid(false)
+                wt.CopyHeaderTexture(texture, native)
                 texture:ClearAllPoints()
                 texture:SetPoint("BOTTOMLEFT", root, "BOTTOMLEFT", x - left, y - bottom)
                 texture:SetSize(width, height)

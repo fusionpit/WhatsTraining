@@ -131,7 +131,7 @@ function wt.PaintBackground(frame, window)
     paintWindow(frame, window, wt.Theme == dark and style or "off")
 end
 
-local function copyHeaderTexture(texture, native)
+function wt.CopyHeaderTexture(texture, native)
     local atlas = native:GetAtlas()
     if atlas then texture:SetAtlas(atlas) else texture:SetTexture(native:GetTexture()) end
     texture:SetTexCoord(native:GetTexCoord())
@@ -145,9 +145,9 @@ end
 
 function wt.PaintCraftingHeader(title, portrait, window)
     -- TopEdge is only the middle tile
-    copyHeaderTexture(title.backing, window.NineSlice.TopEdge)
-    copyHeaderTexture(portrait.Border, window.NineSlice.TopLeftCorner)
-    copyHeaderTexture(portrait.RightBorder, window.NineSlice.TopRightCorner)
+    wt.CopyHeaderTexture(title.backing, window.NineSlice.TopEdge)
+    wt.CopyHeaderTexture(portrait.Border, window.NineSlice.TopLeftCorner)
+    wt.CopyHeaderTexture(portrait.RightBorder, window.NineSlice.TopRightCorner)
     local gamepad = wt.isGamepadUIEnabled()
     portrait.Border:SetShown(gamepad and window.NineSlice.TopLeftCorner:IsVisible())
     portrait.RightBorder:SetShown(gamepad and window.NineSlice.TopRightCorner:IsVisible())

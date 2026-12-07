@@ -253,11 +253,7 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
 
     function view:Refresh()
         dirty = false
-        WT_Crafting = WT_Crafting or {}
-        WT_Crafting.expandedProfessions = wt.RecipeExpansion(WT_Crafting.expandedProfessions)
-        WT_Crafting.selectedProfessions = WT_Crafting.selectedProfessions or {}
-        WT_Crafting.selectedSources = WT_Crafting.selectedSources or {trainer = true, vendor = true, quest = true,
-            drop = false, crafted = false, world_object = false}
+        wt.InitCraftingSettings()
         WT_Crafting.settings = WT_Crafting.settings or {}
         for _, key in ipairs({"showReputationRecipes", "showMerchantsFavorRecipes", "showOtherFactionRecipes"}) do
             if WT_Crafting.settings[key] == nil then WT_Crafting.settings[key] = false end

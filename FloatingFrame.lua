@@ -7,23 +7,8 @@ local function floatingFrame()
         frame:Hide()
         wt.FloatingFrame = frame
         frame:SetSize(384, 512)
-        local saved = WT_FloatingFramePoint
-        if type(saved) == "table" and type(saved[1]) == "string" then
-            frame:SetPoint(saved[1], UIParent, saved[2], tonumber(saved[3]) or 0, tonumber(saved[4]) or 0)
-        else
-            frame:SetPoint("CENTER")
-        end
         frame:SetFrameStrata("HIGH")
-        frame:SetMovable(true)
-        frame:SetClampedToScreen(true)
-        frame:EnableMouse(true)
-        frame:RegisterForDrag("LeftButton")
-        frame:SetScript("OnDragStart", frame.StartMoving)
-        frame:SetScript("OnDragStop", function(self)
-            self:StopMovingOrSizing()
-            local point, _, relativePoint, x, y = self:GetPoint()
-            WT_FloatingFramePoint = { point, relativePoint, x, y }
-        end)
+        wt.MakeMovable(frame, WT_FloatingFramePoint, function(point) WT_FloatingFramePoint = point end)
         frame.Title:SetText(wt.L.TAB_TEXT)
         local spells = CreateFrame("Frame", "$parentSpells", frame)
         frame.spellsPage = spells
@@ -73,11 +58,7 @@ local function floatingFrame()
             GameTooltip:SetText(professions:IsShown() and wt.L.SHOW_SPELLS or wt.L.PROFESSIONS)
             GameTooltip:Show()
         end)
-        local function hideTooltip(self)
-            if GameTooltip:IsOwned(self) then GameTooltip:Hide() end
-        end
-        toggle:SetScript("OnLeave", hideTooltip)
-        toggle:SetScript("OnHide", hideTooltip)
+        wt.HideTooltipOnLeave(toggle)
         if not wt.isForever() then
             local function syncProfessions()
                 toggle:SetShown(WT_EnableProfessions ~= false)

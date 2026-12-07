@@ -117,11 +117,7 @@ local function buildRow(row)
             GameTooltip:Show()
         end
     end)
-    local function hideTooltip()
-        if GameTooltip:IsOwned(row) then GameTooltip:Hide() end
-    end
-    row:SetScript("OnLeave", hideTooltip)
-    row:SetScript("OnHide", hideTooltip)
+    wt.HideTooltipOnLeave(row)
 end
 
 local function initRow(row, pin)

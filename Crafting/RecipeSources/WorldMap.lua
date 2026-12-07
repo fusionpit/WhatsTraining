@@ -21,7 +21,7 @@ local function showTooltip(icon)
     local hint = wt.L.RECIPE_SOURCE_CTRL_CLICK_REMOVE
     RS.Marks.Tooltip(icon, icon.pin.source, RS.Pins.Label(icon.pin), canRemovePin() and hint)
 end
-local function hideTooltip(icon) if GameTooltip:IsOwned(icon) then GameTooltip:Hide() end end
+local hideTooltip = wt.HideOwnedTooltip
 
 local function updateClicks(enteringCombat)
     local capture = not enteringCombat and canRemovePin() and IsControlKeyDown() or false
@@ -62,8 +62,7 @@ local function placeIcons()
                 icon:SetAlpha(1)
                 icon.pin = pin
                 icon:SetScript("OnEnter", showTooltip)
-                icon:SetScript("OnLeave", hideTooltip)
-                icon:SetScript("OnHide", hideTooltip)
+                wt.HideTooltipOnLeave(icon)
                 icon:SetScript("OnMouseUp", onMouseUp)
                 icon:SetPassThroughButtons("RightButton")
                 local ok, added = pcall(HBD.AddWorldMapIconMap, HBD, owner, icon, pin.place.map,

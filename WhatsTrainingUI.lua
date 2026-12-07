@@ -201,11 +201,7 @@ local function createWeaponSkillsButton()
         GameTooltip:AddLine(wt.L.SHOW_WEAPONS, 1, 1, 1)
         GameTooltip:Show()
     end)
-    local function hideTooltip(self)
-        if GameTooltip:IsOwned(self) then GameTooltip:Hide() end
-    end
-    button:SetScript("OnLeave", hideTooltip)
-    button:SetScript("OnHide", hideTooltip)
+    wt.HideTooltipOnLeave(button)
 
     local function updateButton()
         for i = 1, SKILLS_TO_DISPLAY do

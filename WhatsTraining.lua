@@ -145,13 +145,9 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         ignoreStore:MigrateOrUse(WT_IgnoredSpells)
         if wt.isForever() then
             -- filled per key: wt.RecipeSources.Pins.Settings may create WT_Crafting first
-            WT_Crafting = WT_Crafting or {}
-            WT_Crafting.selectedProfessions = WT_Crafting.selectedProfessions or {}
-            WT_Crafting.selectedSources = WT_Crafting.selectedSources or {trainer = true, vendor = true, quest = true,
-                drop = false, crafted = false, world_object = false}
+            wt.InitCraftingSettings()
             WT_Crafting.settings = WT_Crafting.settings or {showReputationRecipes = false,
                 showMerchantsFavorRecipes = false, showOtherFactionRecipes = false}
-            WT_Crafting.expandedProfessions = wt.RecipeExpansion(WT_Crafting.expandedProfessions)
             WT_Crafting.collapsedSections = WT_Crafting.collapsedSections or {}
             if wt.AttachCrafting then wt.AttachCrafting() end
         end

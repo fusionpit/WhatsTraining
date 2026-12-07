@@ -288,24 +288,11 @@ end
 local function create()
     frame = wt.CreatePanelDialog("WhatsTrainingRecipeSources")
     frame:SetSize(WIDTH, 400)
-    local saved = WT_Crafting and WT_Crafting.recipeSourcePopup
-    if type(saved) == "table" and type(saved[1]) == "string" then
-        frame:SetPoint(saved[1], UIParent, saved[2], tonumber(saved[3]) or 0, tonumber(saved[4]) or 0)
-    else
-        frame:SetPoint("CENTER", 0, 30)
-    end
-    frame:SetClampedToScreen(true)
-    frame:SetMovable(true)
-    frame:EnableMouse(true)
-    frame:RegisterForDrag("LeftButton")
-    frame:SetScript("OnDragStart", frame.StartMoving)
     -- save the position before MapPane shifts the popup
-    frame:SetScript("OnDragStop", function(self)
-        self:StopMovingOrSizing()
-        local point, _, relativePoint, x, y = self:GetPoint()
+    wt.MakeMovable(frame, WT_Crafting and WT_Crafting.recipeSourcePopup, function(point)
         WT_Crafting = WT_Crafting or {}
-        WT_Crafting.recipeSourcePopup = {point, relativePoint, x, y}
-    end)
+        WT_Crafting.recipeSourcePopup = point
+    end, 30)
     RS.Style.SkinDialog(frame)
     tinsert(UISpecialFrames, frame:GetName())
 

@@ -121,12 +121,13 @@ local function appendDetails(node, children)
     node.collapsed = true
 end
 
-local function sourceRow(source, sourcePlaces, mapped)
+local function sourceRow(source, sourcePlaces, mapped, hiddenLocations)
     local places, children, zone = {}, {}, nil
     for _, place in ipairs(sourcePlaces) do
         local points = place.points or {}
         local text = areaName(place.area) or mapName(place.map)
         zone = zone or text
+        if hiddenLocations and hiddenLocations[text] then text = nil end
         if #points == 2 then
             text = join(" ", text, string.format(L.RECIPE_SOURCE_POSITION, points[1], points[2]))
         elseif #points > 2 then
@@ -147,15 +148,17 @@ local function sourceRow(source, sourcePlaces, mapped)
 end
 
 -- split the source into separate rows when multiple places have maps
-local function addSource(nodes, index)
+local function addSource(nodes, index, hiddenLocations)
     local source = RS.data.sources[index]
     local places, mapped = source.places or {}, {}
     for _, place in ipairs(places) do mapped[#mapped + 1] = place.map and place or nil end
     if #mapped < 2 then
-        nodes[#nodes + 1] = sourceRow(source, places, mapped[1])
+        nodes[#nodes + 1] = sourceRow(source, places, mapped[1], hiddenLocations)
         return
     end
-    for _, place in ipairs(places) do nodes[#nodes + 1] = sourceRow(source, {place}, place.map and place) end
+    for _, place in ipairs(places) do
+        nodes[#nodes + 1] = sourceRow(source, {place}, place.map and place, hiddenLocations)
+    end
 end
 
 -- compare localized zone names case-insensitively
@@ -180,11 +183,11 @@ local function addTooltipLines(lines, nodes)
     end
 end
 
-local function sourceNodes(indexes, offerDetails)
+local function sourceNodes(indexes, offerDetails, hiddenLocations)
     local nodes = {}
     for _, index in ipairs(indexes) do
         local start = #nodes + 1
-        addSource(nodes, index)
+        addSource(nodes, index, hiddenLocations)
         if offerDetails then
             for i = start, #nodes do
                 local node, lines = nodes[i], {}
@@ -216,7 +219,9 @@ local function drops(facts)
         local levels = category == "world" and drop.levels
             and string.format(L.RECIPE_SOURCE_CREATURE_LEVELS, drop.levels[1], drop.levels[2])
         local summary = detailJoin(levels, area, instance)
-        local sources = sourceNodes(drop.sources or {})
+        local inDungeon = category == "dungeon" or (category == "boss" and drop.instance ~= nil)
+        local hiddenLocations = inDungeon and {[area or ""] = true, [instance or ""] = true}
+        local sources = sourceNodes(drop.sources or {}, nil, hiddenLocations)
         if category == "boss" or category == "dungeon" or #sources == 0 then
             nodes[#nodes + 1] = entry(label, summary, "text", sources)
         else

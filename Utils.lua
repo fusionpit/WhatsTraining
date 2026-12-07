@@ -22,6 +22,43 @@ function wt.CreatePanelDialog(name)
     return frame
 end
 
+-- restores a saved {point, relativePoint, x, y} and makes the frame draggable, passing the new point to save
+function wt.MakeMovable(frame, saved, save, defaultY)
+    if type(saved) == "table" and type(saved[1]) == "string" then
+        frame:SetPoint(saved[1], UIParent, saved[2], tonumber(saved[3]) or 0, tonumber(saved[4]) or 0)
+    else
+        frame:SetPoint("CENTER", 0, defaultY or 0)
+    end
+    frame:SetMovable(true)
+    frame:SetClampedToScreen(true)
+    frame:EnableMouse(true)
+    frame:RegisterForDrag("LeftButton")
+    frame:SetScript("OnDragStart", frame.StartMoving)
+    frame:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        local point, _, relativePoint, x, y = self:GetPoint()
+        save({point, relativePoint, x, y})
+    end)
+end
+
+function wt.HideOwnedTooltip(owner)
+    if GameTooltip:IsOwned(owner) then GameTooltip:Hide() end
+end
+
+function wt.HideTooltipOnLeave(frame)
+    frame:SetScript("OnLeave", wt.HideOwnedTooltip)
+    frame:SetScript("OnHide", wt.HideOwnedTooltip)
+end
+
+-- settings defaults differ per client (nil vs false matters to the filter menu), so callers fill those
+function wt.InitCraftingSettings()
+    WT_Crafting = WT_Crafting or {}
+    WT_Crafting.expandedProfessions = wt.RecipeExpansion(WT_Crafting.expandedProfessions)
+    WT_Crafting.selectedProfessions = WT_Crafting.selectedProfessions or {}
+    WT_Crafting.selectedSources = WT_Crafting.selectedSources or {trainer = true, vendor = true, quest = true,
+        drop = false, crafted = false, world_object = false}
+end
+
 function wt.SetProfessionsEnabled(enabled)
     WT_EnableProfessions = enabled == true
     EventRegistry:TriggerEvent("WhatsTraining.ProfessionsChanged")
