@@ -75,8 +75,11 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
         { "StandardOneIcon", { GAMEPAD_FACE_BOTTOM }, ACTION_LABEL_SELECT },
         { "StandardOneIcon", { GAMEPAD_FACE_LEFT }, wt.L.GAMEPAD_OPTIONS },
         { "StandardTwoIcon", { GAMEPAD_STICK_LEFT, GAMEPAD_DPAD }, FRAME_ACTION_NAVIGATE },
+        { "StandardOneIcon", { GAMEPAD_STICK_RIGHT_PRESS }, "" },
         { "StandardOneIcon", { GAMEPAD_FACE_RIGHT }, FRAME_ACTION_CLOSE },
     })
+    local pinsPrompt = legend:GetOrCreatePromptFrameUsingTemplateAndInputs(
+        "StandardOneIcon", { GAMEPAD_STICK_RIGHT_PRESS }, GAMEPAD_PROMPT_DIVIDER_SLASH)
     footer:SetPoint("TOPLEFT", book, "BOTTOMLEFT", 0, -9)
 
     local function clearSelection()
@@ -175,9 +178,8 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
     settings:HookScript("OnHide", returnFromMenu)
 
     local function activeBook()
-        return not WT_HideProfessionTab and book:IsVisible() and InputUtil.IsGamepadUIEnabled()
-            and SmartNavigation and SmartNavigation:CanBeAccessedInContext()
-            and SmartNavigation:IsShown() and SmartNavigation:GetActiveFrame() == book
+        return not WT_HideProfessionTab and book:IsVisible() and wt.isGamepadUIEnabled()
+            and wt.isSmartNavigationActiveFor(book)
             and not book.CraftingPage.RecipeList.SearchBox:HasFocus()
     end
     local function atEdge()
@@ -196,7 +198,28 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
             capture = false
         end
     end
+    local function takeCapture()
+        if capture or InCombatLockdown() then return end
+        root:EnableGamePadButton(true)
+        root:EnableGamePadStick(true)
+        capture = true
+    end
+    -- the recipe source popup and the pins list take over input while open
+    local function pinsPad() return wt.RecipeSources and wt.RecipeSources.PinsPad end
+    local function popupActive()
+        local sources, pins = wt.RecipeSources, pinsPad()
+        return sources and sources.ControllerActive and sources.ControllerActive() or pins and pins.Active() or false
+    end
+    local function pinCount()
+        local pins = pinsPad()
+        return pins and pins.Count() or 0
+    end
     root:SetScript("OnHide", function()
+        -- the popup, its map and the pins list belong to this overlay
+        if popupActive() then
+            if wt.RecipeSources.Hide then wt.RecipeSources.Hide() end
+            if pinsPad() then pinsPad().Hide() end
+        end
         stickDirection, selectedNode, selectedData, selectedIndex = nil, nil, nil, nil
         clearSelection()
         search:ClearFocus()
@@ -206,7 +229,7 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
         releaseCapture()
     end)
     local syncedAvailable, syncedActive, syncedEdge, syncedPosition, syncedContext
-    local syncedScale, syncedLegend, syncedLegendWidth, syncedLegendHeight
+    local syncedScale, syncedLegend, syncedLegendWidth, syncedLegendHeight, syncedPins
     function root:Sync(onlyIfChanged)
         local available = connected and activeBook() and not InCombatLockdown() or false
         local active, edge = self:IsShown(), atEdge()
@@ -215,15 +238,17 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
         local nativeFooter = book.BookPage:IsShown() and book.bookPageFooter or book.craftingPageFooter
         local nativeLegend = nativeFooter and nativeFooter.inputLegend
         local legendWidth, legendHeight = nativeLegend and nativeLegend:GetWidth() or 0, nativeLegend and nativeLegend:GetHeight() or 0
+        local pins = pinCount()
         -- native setters allocate even when nothing changed
         -- events call Sync() outright, idle frames only on a state change
         if onlyIfChanged and available == syncedAvailable and active == syncedActive
             and edge == syncedEdge and position == syncedPosition and contextKind == syncedContext
             and scale == syncedScale and nativeLegend == syncedLegend
-            and legendWidth == syncedLegendWidth and legendHeight == syncedLegendHeight then return end
+            and legendWidth == syncedLegendWidth and legendHeight == syncedLegendHeight and pins == syncedPins then return end
         syncedAvailable, syncedActive, syncedEdge, syncedPosition, syncedContext =
             available, active, edge, position, contextKind
         syncedScale, syncedLegend, syncedLegendWidth, syncedLegendHeight = scale, nativeLegend, legendWidth, legendHeight
+        syncedPins = pins
         if not available then
             self:Hide()
             launcher:Hide(); page:Hide(); returnTab:Hide()
@@ -263,6 +288,9 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
                 returnTab.tooltipText = nativeTab.tooltipText
             end
             if nativeLegend then footer:SetPoint("TOPLEFT", nativeLegend, "TOPLEFT") end
+            pinsPrompt:SetShown(pins > 0)
+            pinsPrompt:SetPromptText(string.format(wt.L.RECIPE_SOURCE_PINS_BUTTON, pins))
+            legend:InitializePrompts()
             footer:SetSize(math.max(legend:GetWidth(), legendWidth), math.max(legend:GetHeight(), legendHeight))
             refreshPage()
         end
@@ -272,9 +300,7 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
         if not connected or not activeBook() or InCombatLockdown() then return end
         nativeTab, nativeButton = selectedNativeTab(), SmartNavigation:GetCurrentButton()
         held, closing = {}, false
-        self:EnableGamePadButton(true)
-        self:EnableGamePadStick(true)
-        capture = true
+        takeCapture()
         self:Show()
         self:Sync()
         restoreSelection()
@@ -300,9 +326,10 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
     end
     local function canNavigate()
         return root:IsShown() and not InCombatLockdown() and not closing and not menuShown() and not search:HasFocus()
+            and not popupActive()
     end
     root:SetScript("OnGamePadButtonDown", function(_, button)
-        if InCombatLockdown() or closing or held[button] then return false end
+        if InCombatLockdown() or closing or held[button] or popupActive() then return false end
         held[button] = true
         if (button == "PAD2" or button == returnButton()) and (menuShown() or search:HasFocus()) then
             held[button] = "panel"
@@ -311,7 +338,12 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
             else hideMenus(); search:ClearFocus() end
         elseif button == "PAD4" then root:OpenPositionMenu()
         elseif contextKind == "positions" then contextMenu():HandleButton(button)
-        elseif button == "PADRSTICK" then
+        elseif button == "PADRSTICK" and pinCount() > 0 then
+            hideMenus()
+            search:ClearFocus()
+            clearSelection()
+            pinsPad().Show()
+        elseif button == "PADLSTICK" then
             local disable = not GetCVarBool("GamepadDisableTooltips")
             SetCVar("GamepadDisableTooltips", disable)
             if disable then GameTooltip:Hide() else showTooltip() end
@@ -370,7 +402,7 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
     observer:SetScript("OnEvent", updateDevice)
     updateDevice()
     observer:SetScript("OnUpdate", function(_, elapsed)
-        if not InputUtil.IsGamepadUIEnabled() then releaseCapture(); return end
+        if not wt.isGamepadUIEnabled() then releaseCapture(); return end
         local button = entryButton()
         local down, edge = connected and IsKeyDown(button) == true, atEdge()
         if button ~= previousButton then
@@ -379,6 +411,14 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
         if root:IsShown() then
             if not activeBook() or not connected or InCombatLockdown() or selectedNativeTab() ~= nativeTab
                 or SmartNavigation:GetCurrentButton() ~= nativeButton then root:Hide()
+            elseif popupActive() then
+                releaseCapture()
+                clearSelection()
+            elseif not capture then
+                -- back from the popup; the next frame restores the selection
+                -- presses made while it had input never reached OnGamePadButtonUp here
+                held = {}
+                takeCapture()
             elseif closing then
                 local anyDown = false
                 for _, key in ipairs(buttonKeys) do if IsKeyDown(key) then anyDown = true; break end end

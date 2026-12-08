@@ -1,0 +1,24 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <Script file="Data.lua"/>
+    <Script file="FirstAid.lua"/>
+    <Script file="Mining.lua"/>
+    <Script file="Cooking.lua"/>
+    <Script file="Skinning.lua"/>
+    <Script file="Herbalism.lua"/>
+    <Script file="Blacksmithing.lua"/>
+    <Script file="Fishing.lua"/>
+    <Script file="Alchemy.lua"/>
+    <Script file="Leatherworking.lua"/>
+    <Script file="Tailoring.lua"/>
+    <Script file="Enchanting.lua"/>
+    <Script file="Engineering.lua"/>
+    <Script file="Names\deDE.lua"/>
+    <Script file="Names\esES.lua"/>
+    <Script file="Names\esMX.lua"/>
+    <Script file="Names\frFR.lua"/>
+    <Script file="Names\koKR.lua"/>
+    <Script file="Names\ptBR.lua"/>
+    <Script file="Names\ruRU.lua"/>
+    <Script file="Names\zhCN.lua"/>
+    <Script file="Names\zhTW.lua"/>
+</Ui>

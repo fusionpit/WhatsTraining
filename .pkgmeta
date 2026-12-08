@@ -1,6 +1,9 @@
 enable-nolib-creation: no
 package-as: WhatsTraining
 
+move-folders:
+  WhatsTraining/WhatsTraining_RecipeSources: WhatsTraining_RecipeSources
+
 ignore:
   - README.MD
 

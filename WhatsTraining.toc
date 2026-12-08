@@ -6,17 +6,19 @@
 ## Notes: Shows you what spells are available at your class trainer
 ## Notes-ruRU: Показывает, какие заклинания доступны у вашего классового наставника.
 ## Notes-zhCN: 显示你的职业训练师处有哪些法术可以学习。
-## SavedVariables: WT_SpellbookIcon, WT_Minimap, WT_WeaponGrouping, WT_ShowKnownWeaponSkills, WT_FloatingFramePoint, WT_WaypointProvider, WT_EnableProfessions [AllowLoadGameType classic][ExcludeLoadGameType camelot]
-## SavedVariables: WT_SpellbookIcon, WT_Minimap, WT_WeaponGrouping, WT_ShowKnownWeaponSkills, WT_SpellDisplay, WT_SideBySide, WT_ScrollTwoPages, WT_FloatingFramePoint, WT_WaypointProvider, WT_ProfessionTabPosition, WT_ProfessionIcon, WT_HideProfessionTab, WT_TrainAll [AllowLoadGameType camelot][ExcludeLoadGameType classic]
-## SavedVariablesPerCharacter: WT_LearnedPetAbilities, WT_NeedsToOpenBeastTraining, WT_IgnoredSpells, WT_PriceFaction, WT_HideWeaponSkillSwitcher, WT_Crafting
-## OptionalDeps: ClassTrainerPlus, TomTom [AllowLoadGameType classic][ExcludeLoadGameType camelot]
-## OptionalDeps: ClassTrainerPlusForever, EllesmereUI, EllesmereUIBlizzardSkin, ForeverCore, TomTom [AllowLoadGameType camelot][ExcludeLoadGameType classic]
+## SavedVariables: WT_SpellbookIcon, WT_Minimap, WT_WeaponGrouping, WT_ShowKnownWeaponSkills, WT_ShowKnownAbilities, WT_FloatingFramePoint, WT_WaypointProvider, WT_EnableProfessions [AllowLoadGameType classic][ExcludeLoadGameType camelot]
+## SavedVariables: WT_SpellbookIcon, WT_Minimap, WT_WeaponGrouping, WT_ShowKnownWeaponSkills, WT_ShowKnownAbilities, WT_SpellDisplay, WT_SideBySide, WT_ScrollTwoPages, WT_FloatingFramePoint, WT_WaypointProvider, WT_ProfessionTabPosition, WT_ProfessionIcon, WT_HideProfessionTab, WT_TrainAll [AllowLoadGameType camelot][ExcludeLoadGameType classic]
+## SavedVariablesPerCharacter: WT_LearnedPetAbilities, WT_NeedsToOpenBeastTraining, WT_IgnoredSpells, WT_PriceFaction, WT_HideWeaponSkillSwitcher, WT_Crafting, WT_Collapsed
+## OptionalDeps: ClassTrainerPlus, Blizzard_WorldMap, QuestieDB, TomTom [AllowLoadGameType classic][ExcludeLoadGameType camelot]
+## OptionalDeps: ClassTrainerPlusForever, EllesmereUI, EllesmereUIBlizzardSkin, ForeverCore, QuestieDB, TomTom [AllowLoadGameType camelot][ExcludeLoadGameType classic]
 ## X-Curse-Project-ID: 324944
 ## X-WoWI-ID: 25031
 ## X-Thanks: capitano666 on curse for Shaman SoD info
 
 libs\LibStub.lua
 libs\CallbackHandler-1.0.lua
+libs\HereBeDragons\HereBeDragons-2.0.lua
+libs\HereBeDragons\HereBeDragons-Pins-2.0.lua
 libs\LibDataBroker-1.1.lua
 libs\LibDBIcon-1.0.lua
 libs\LibBabble-CreatureType-3.0\lib.xml
@@ -57,6 +59,10 @@ WhatsTrainingUI.lua
 FloatingFrame.lua
 Forever\Forever.xml [AllowLoadGameType camelot][ExcludeLoadGameType classic]
 Crafting\Recipes\[Game]\Recipes.xml
+Crafting\RecipeSources\Style.lua
+Crafting\RecipeSources\Index.lua [AllowLoadGameType camelot][ExcludeLoadGameType classic]
+Crafting\RecipeSources\[Game]\Index.lua [AllowLoadGameType classic][ExcludeLoadGameType camelot]
+Crafting\RecipeSources\RecipeSources.xml
 Crafting\SkillLines.lua [AllowLoadGameType classic][ExcludeLoadGameType camelot]
 Crafting\RecipeModel.lua [AllowLoadGameType classic][ExcludeLoadGameType camelot]
 Crafting\RecipeFilters.lua [AllowLoadGameType classic][ExcludeLoadGameType camelot]

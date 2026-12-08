@@ -12,9 +12,21 @@ function wt.RefreshUI()
     end
 end
 
-local function rebuildIfNotCached(fromCache)
-    if fromCache or wt.MainFrame == nil then return end
+-- One rebuild for a burst of loads, not one per spell. Every spell's cache callback lands here, and
+-- at login they all arrive on the same frame (the first one after the loading screen): rebuilding
+-- everything once per spell made that frame a few hundred full rebuilds long. The rebuild now runs
+-- once, as the cache goes idle (Cache.lua) or on the next frame, whichever comes first.
+local rebuildQueued = false
+function wt.flushRebuild()
+    if not rebuildQueued then return end
+    rebuildQueued = false
     wt:RebuildData()
+end
+
+local function rebuildIfNotCached(fromCache)
+    if fromCache or wt.MainFrame == nil or rebuildQueued then return end
+    rebuildQueued = true
+    RunNextFrame(wt.flushRebuild)
 end
 
 function wt:RebuildData()
@@ -143,17 +155,12 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
             WT_IgnoredSpells = {}
         end
         ignoreStore:MigrateOrUse(WT_IgnoredSpells)
-        if wt.gameVersion == "forever" then
-            if WT_Crafting == nil then
-                WT_Crafting = {
-                    selectedProfessions = {},
-                    selectedSources = {trainer = true, vendor = true, quest = true, drop = false, crafted = false,
-                        world_object = false},
-                    settings = {showReputationRecipes = false, showMerchantsFavorRecipes = false,
-                        showOtherFactionRecipes = false},
-                    expandedProfessions = {{}, {}, {}, {}, {}},
-                }
-            end
+        if wt.isForever() then
+            -- filled per key: wt.RecipeSources.Pins.Settings may create WT_Crafting first
+            wt.InitCraftingSettings()
+            WT_Crafting.settings = WT_Crafting.settings or {showReputationRecipes = false,
+                showMerchantsFavorRecipes = false, showOtherFactionRecipes = false}
+            WT_Crafting.collapsedSections = WT_Crafting.collapsedSections or {}
             if wt.AttachCrafting then wt.AttachCrafting() end
         end
         if WT_LearnedPetAbilities == nil then
@@ -205,4 +212,4 @@ eventFrame:RegisterEvent("PLAYER_LEVEL_UP")
 eventFrame:RegisterEvent("SKILL_LINES_CHANGED")
 eventFrame:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
 -- handle warrior/rogue/druid override spells correctly
-if wt.gameVersion == "forever" then eventFrame:RegisterEvent("SPELLS_CHANGED") end
+if wt.isForever() then eventFrame:RegisterEvent("SPELLS_CHANGED") end

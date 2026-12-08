@@ -221,7 +221,7 @@ local function attach()
     end
 
     local function refreshPage()
-        if InputUtil.IsGamepadUIEnabled() then
+        if wt.isGamepadUIEnabled() then
             title:SetFrameLevel(recipeList:GetFrameLevel() + 1)
             portrait:SetFrameLevel(title.art:GetFrameLevel() + 1)
         end
@@ -240,7 +240,7 @@ local function attach()
             returnTab:Hide()
             return
         end
-        if InputUtil.IsGamepadUIEnabled() then
+        if wt.isGamepadUIEnabled() then
             active = false
             if not controller then
                 controller = wt.EnableCraftingController(book, page, recipeList, launcher, returnTab,
@@ -303,7 +303,7 @@ local function attach()
     launcher:SetCustomOnMouseUpHandler(function(_, button, upInside)
         if not upInside then return end
         if button == "RightButton" then
-            if InputUtil.IsGamepadUIEnabled() then
+            if wt.isGamepadUIEnabled() then
                 if controller then controller:OpenPositionMenu() end
             else
                 wt.Forever.openContextMenu(launcher, wt.GenerateProfessionTabMenu)
@@ -313,7 +313,7 @@ local function attach()
         if button ~= "LeftButton" then return end
         -- skillup forever's tabs share this window
         if ForeverCore and ForeverCore.ProfessionTabs and ForeverCore.ProfessionTabs.Selected() then ForeverCore.ProfessionTabs.ShowNative() end
-        if InputUtil.IsGamepadUIEnabled() then
+        if wt.isGamepadUIEnabled() then
             if controller then controller:Toggle() end
             return
         end
@@ -352,6 +352,10 @@ local function attach()
             if wt.RecipeSpellDataLoaded(spellID, success) then dataChanged() end
         end,
         UPDATE_FACTION = dataChanged,
+        QUEST_TURNED_IN = dataChanged,
+        QUEST_ACCEPTED = dataChanged,
+        QUEST_REMOVED = dataChanged,
+        BAG_UPDATE_DELAYED = dataChanged,
         NEW_RECIPE_LEARNED = dataChanged,
         SPELLS_CHANGED = dataChanged,
         PLAYER_LEVEL_UP = dataChanged,

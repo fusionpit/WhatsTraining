@@ -21,27 +21,6 @@ local function label(parent, font)
     return text
 end
 
-local function addSourceZones(tooltip, locations, format)
-    local zones, seen = {}, {}
-    local faction = UnitFactionGroup("player")
-    local function addArea(area)
-        local zone = area and area > 0 and C_Map.GetAreaInfo(area)
-        if zone and zone ~= "" and not seen[zone] then
-            seen[zone] = true
-            tinsert(zones, zone)
-        end
-    end
-    for _, location in ipairs(locations or {}) do
-        if not location.faction or location.faction == faction then
-            addArea(location.area)
-            for _, area in ipairs(location.areas or {}) do addArea(area) end
-        end
-    end
-    if #zones > 0 then
-        tooltip:AddLine(string.format(format, table.concat(zones, ", ")), 0.8, 0.8, 0.8, true)
-    end
-end
-
 local function addRecipeTooltip(view, tooltip, tooltipData)
     local row = view.tooltipRow
     if tooltip ~= GameTooltip or not row or not tooltip:IsOwned(row) then return end
@@ -53,9 +32,9 @@ local function addRecipeTooltip(view, tooltip, tooltipData)
     if data.otherFactionSource then
         tooltip:AddLine(string.format(wt.L.OBTAINED_FROM, wt.L[data.otherFactionSource]), 0.8, 0.8, 0.8, true)
     end
-    addSourceZones(tooltip, data.recipe.quests, wt.L.QUEST_STARTS_IN)
-    addSourceZones(tooltip, data.recipe.vendors, wt.L.SOLD_IN)
     if data.category == Category.MISSING and data.requirement then tooltip:AddLine(data.requirement, 1, 0, 0) end
+    if data.specRequirement then tooltip:AddLine(data.specRequirement, 1, 0, 0, true) end
+    if data.questRequirement then tooltip:AddLine(data.questRequirement, 1, 0, 0, true) end
     if data.reputationRequirement then
         if data.reputationMet then
             tooltip:AddLine(data.reputationRequirement, 0, 1, 0, true)
@@ -93,6 +72,44 @@ local function layoutRow(row)
         cell:SetPoint("LEFT", row, "LEFT", width * columns[j] + inset, 0)
         cell:SetWidth(math.max(1, width * (columns[j + 1] - columns[j]) - inset - 4))
     end
+    local sources, source = wt.RecipeSources, row.cells[3]
+    local hasSource = sources and sources.CanShow(data.recipe.spell)
+    row.sourceLink:SetShown(hasSource)
+    if hasSource then
+        local heading = sources.Style.colors.heading
+        source:SetTextColor(unpack(heading))
+        row.sourceLink:SetPoint("LEFT", source, "LEFT")
+        row.sourceLink:SetSize(math.max(1, math.min(source:GetStringWidth(), width * (columns[4] - columns[3]) - 8)),
+            row:GetHeight())
+        row.sourceLink.underline:SetColorTexture(unpack(heading))
+    else
+        source:SetTextColor(1, 1, 1)
+    end
+end
+
+local function createSourceLink(row)
+    local link = CreateFrame("Button", nil, row)
+    link:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    link.underline = wt.PixelLine(link, "OVERLAY")
+    link.underline:SetPoint("TOPLEFT", row.cells[3], "BOTTOMLEFT", 0, -1)
+    link.underline:SetPoint("RIGHT", link, "RIGHT")
+    link:SetScript("OnClick", function(_, button)
+        if button == "LeftButton" and not IsControlKeyDown() and not IsShiftKeyDown() then
+            wt.RecipeSources.Show(row.data)
+        else
+            row:GetScript("OnClick")(row, button)
+        end
+    end)
+    link:SetScript("OnEnter", function()
+        row:LockHighlight()
+        row:GetScript("OnEnter")(row)
+    end)
+    link:SetScript("OnLeave", function()
+        row:UnlockHighlight()
+        row:GetScript("OnLeave")(row)
+    end)
+    link:Hide()
+    row.sourceLink = link
 end
 
 local function updateSeparator(row, node)
@@ -119,12 +136,12 @@ local function createRow(view, row)
     local highlight = row:CreateTexture(nil, "HIGHLIGHT")
     highlight:SetAllPoints()
     highlight:SetColorTexture(1, 1, 1, 0.06)
-    local separator = row:CreateTexture(nil, "BACKGROUND")
+    local separator = wt.PixelLine(row, "BACKGROUND")
     separator:SetPoint("BOTTOMLEFT", 38, 0)
     separator:SetPoint("BOTTOMRIGHT", -4, 0)
-    separator:SetHeight(1)
     separator:SetColorTexture(1, 1, 1, 0.08)
     row.separator = separator
+    createSourceLink(row)
     row:SetScript("OnSizeChanged", layoutRow)
     row:SetScript("OnEnter", function(self)
         local data = self.data
@@ -155,30 +172,29 @@ end
 local function setCollapsed(view, node, isCollapsed, skipInvalidation)
     local data = node:GetData()
     if view.searchBox:GetText() ~= "" then
-        view.searchCollapsed[data.key] = isCollapsed
-    else
+        view.searchCollapsed[data.key or data.category] = isCollapsed
+    elseif data.professionID then
         view.expanded[data.category][data.professionID] = not isCollapsed
+    else
+        view.collapsedSections[data.category] = isCollapsed or nil
     end
     if node:IsCollapsed() == isCollapsed then return false end
+    local button = view.scrollBox:FindFrame(node)
+    if button then
+        if data.professionID then
+            button:UpdateCollapsedState(isCollapsed)
+        else
+            wt.Forever.setCollapseIcon(button, button.bandCap, button.heading, isCollapsed)
+        end
+    end
     node:SetCollapsed(isCollapsed, false, skipInvalidation)
     return true
 end
 
-local function toggleNode(view, button)
-    local node = button:GetElementData()
-    local isCollapsed = not node:IsCollapsed()
-    button:UpdateCollapsedState(isCollapsed)
-    setCollapsed(view, node, isCollapsed)
-end
-
 local function setAllCollapsed(view, categoryNode, isCollapsed)
-    local changed = false
+    local changed = not isCollapsed and setCollapsed(view, categoryNode, false, true)
     for _, node in ipairs(categoryNode:GetNodes()) do
-        if setCollapsed(view, node, isCollapsed, true) then
-            local button = view.scrollBox:FindFrame(node)
-            if button then button:UpdateCollapsedState(isCollapsed) end
-            changed = true
-        end
+        if setCollapsed(view, node, isCollapsed, true) then changed = true end
     end
     PlaySound(SOUNDKIT.U_CHAT_SCROLL_BUTTON)
     if changed then categoryNode:Invalidate() end
@@ -195,14 +211,16 @@ local function rowClick(view, row, button)
     local data = row.data
     if not data then return end
     if button == "RightButton" then
-        if view.openControllerMenu and InputUtil.IsGamepadUIEnabled() then
+        if view.openControllerMenu and wt.isGamepadUIEnabled() then
             view.openControllerMenu(row:GetElementData()); return
         end
         wt.Forever.openContextMenu(row, function(_, menu) buildRowMenu(view, row:GetElementData(), menu) end)
     elseif button == "LeftButton" and data.recipe then
         wt.LinkRecipe(data.recipe)
-    elseif button == "LeftButton" and data.professionID and not data.recipe then
-        toggleNode(view, row)
+    elseif button == "LeftButton" then
+        if not data.professionID then PlaySound(SOUNDKIT.U_CHAT_SCROLL_BUTTON) end
+        local node = row:GetElementData()
+        setCollapsed(view, node, not node:IsCollapsed())
     end
 end
 
@@ -241,7 +259,8 @@ local function initializeSectionHeader(button, node)
             "CLAMPTOBLACKADDITIVE")
         button.bandCap:AddMaskTexture(button.mask)
         button:SetScript("OnSizeChanged", layoutSectionHeader)
-        button:RegisterForClicks("RightButtonUp")
+        button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+        button.heading:SetPoint("BOTTOMLEFT", button, "BOTTOMLEFT", wt.Forever.COLLAPSE_LABEL_INSET, 0)
     end
     layoutSectionHeader(button)
     button.data = data
@@ -250,6 +269,7 @@ local function initializeSectionHeader(button, node)
     button.band:SetGradient("HORIZONTAL", gradient[2], gradient[3])
     button.heading:SetTextColor(unpack(categories[data.category].heading))
     button.heading:SetText(string.format(wt.L.SECTION_COUNT, categories[data.category].label, data.count))
+    wt.Forever.setCollapseIcon(button, button.bandCap, button.heading, node:IsCollapsed())
 end
 
 local function initializeProfessionHeader(button, node)
@@ -267,7 +287,6 @@ local function initializeProfessionHeader(button, node)
         button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     end
     button.data = data
-    button.RankBar:Hide()
     local count = data.recipeCount > 0
         and string.format(data.recipeCount == 1 and wt.L.RECIPE_COUNT or wt.L.RECIPES_COUNT, data.recipeCount) or ""
     local notice = data.notice or ""
@@ -275,12 +294,11 @@ local function initializeProfessionHeader(button, node)
         notice = "|cffaaaaaa"
             .. string.format(data.rankCount == 1 and wt.L.RANK_COUNT or wt.L.RANKS_COUNT, data.rankCount) .. "|r"
     end
-    button:SetHeaderText(data.profession)
+    wt.SetCategoryHeader(button, data.profession, node:IsCollapsed())
     button.details:SetText("|cffaaaaaa" .. count .. "|r")
     button.rankNotice:SetText(notice)
     button.rankNotice:SetTextColor(unpack(categories[data.category].text))
     layoutProfessionHeader(button)
-    button:UpdateCollapsedState(node:IsCollapsed())
 end
 
 local function updateRetainedRow(row, node)
@@ -398,7 +416,11 @@ local function filter(self, resetScroll)
     if selected then
         local query = strlower(self.searchBox:GetText())
         local searching = query ~= ""
-        for _, categoryNode in ipairs(self.categoryNodes) do
+        local collapsedSections = searching and self.searchCollapsed or self.collapsedSections
+        local nodes = self.categoryNodes
+        -- category nodes are empty until the first rebuild
+        for _, index in ipairs(#nodes > 0 and wt.RecipeCategoryOrder or nodes) do
+            local categoryNode = nodes[index]
             local category = categoryNode:GetData()
             local professionsShown = categoryNode:GetNodes()
             clear(professionsShown)
@@ -439,7 +461,10 @@ local function filter(self, resetScroll)
                 end
             end
             category.count = #category.items
-            if #professionsShown > 0 then tinsert(roots, categoryNode) end
+            if #professionsShown > 0 then
+                categoryNode:SetCollapsed(collapsedSections[index] == true, false, true)
+                tinsert(roots, categoryNode)
+            end
         end
     end
     local scroll = self.scrollBox
@@ -510,6 +535,7 @@ function wt.CreateRecipeList(page)
     footer:SetTextColor(0.7, 0.7, 0.7)
     footer:SetText(wt.L.RECIPE_HINT)
 
+    view.collapsedSections = WT_Crafting.collapsedSections
     view.expanded, view.searchCollapsed, view.categoryNodes = WT_Crafting.expandedProfessions, {}, {}
     TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Spell, function(tooltip, tooltipData)
         addRecipeTooltip(view, tooltip, tooltipData)

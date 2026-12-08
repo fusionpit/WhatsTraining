@@ -21,6 +21,25 @@ local function label(parent, text, font, x, y)
     return value
 end
 
+local TOGGLE_INSET, TOGGLE_WIDTH, TOGGLE_GAP = 4, 17, 1
+local PLUS_SIZE = 16
+Forever.COLLAPSE_LABEL_INSET = TOGGLE_INSET + TOGGLE_WIDTH + TOGGLE_GAP
+
+function Forever.setCollapseIcon(frame, anchor, text, collapsed)
+    if not frame.toggle then
+        frame.toggle = frame:CreateTexture(nil, "OVERLAY")
+    end
+    frame.toggle:SetAtlas(collapsed and "ui-hud-minimap-zoom-in" or "ui-hud-minimap-zoom-out")
+    frame.toggle:SetSize(collapsed and PLUS_SIZE or TOGGLE_WIDTH, collapsed and PLUS_SIZE or 9)
+    frame.toggle:SetDesaturated(true)
+    frame.toggle:SetVertexColor(text:GetTextColor())
+    frame.toggle:ClearAllPoints()
+    local centerX, centerY = TOGGLE_INSET + TOGGLE_WIDTH / 2, -1
+    if anchor == text then centerX, centerY = centerX - Forever.COLLAPSE_LABEL_INSET, 0 end
+    frame.toggle:SetPoint("CENTER", anchor, "LEFT", centerX, centerY)
+    frame.toggle:Show()
+end
+
 local function hideTooltip(self)
     if tooltip:IsOwned(self) then
         tooltip:Hide()
@@ -37,11 +56,20 @@ end
 
 local function categoryScripts(header)
     header:EnableMouse(true)
-    header:RegisterForClicks("RightButtonUp")
+    header:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     header:SetScript("OnEnter", showTooltip)
     header:SetScript("OnLeave", hideTooltip)
     header:SetScript("OnHide", hideTooltip)
-    header:SetScript("OnClick", function(self, button) wt.RowClick(self, self.spell, button) end)
+    header:SetScript("OnClick", function(self, button)
+        -- left click folds the section, except in search results, which show everything
+        if button == "LeftButton" and self.collapsible and wt.filter == "" then
+            PlaySound(SOUNDKIT.U_CHAT_SCROLL_BUTTON)
+            Forever.toggleCollapsed(self.collapseSection, self.collapseLevel)
+            wt.RefreshUI()
+            return
+        end
+        wt.RowClick(self, self.spell, button)
+    end)
 end
 
 local function createRow(page, parent)
@@ -382,7 +410,7 @@ local function createPage(page, headerX)
         header.Border:SetBlendMode("ADD")
     end
 
-    local rankX = page:GetWidth() - (InputUtil.IsGamepadUIEnabled() and 217 or 199)
+    local rankX = page:GetWidth() - (wt.isGamepadUIEnabled() and 217 or 199)
     local levelX = page:GetWidth() - 120
     page.rankX, page.levelX = rankX, levelX
     local footer = label(page, wt.L.LEDGER_HINT, "GameFontNormal", 0, 0)
@@ -429,7 +457,7 @@ local function resizePage(page, viewWidth, columns)
     page:SetWidth(viewWidth + 16)
     page.numColumns = columns
     page.header:SetWidth(viewWidth)
-    page.rankX = page:GetWidth() - (InputUtil.IsGamepadUIEnabled() and 217 or 199)
+    page.rankX = page:GetWidth() - (wt.isGamepadUIEnabled() and 217 or 199)
     page.levelX = page:GetWidth() - 120
     page.footer:SetWidth(page:GetWidth() - 28)
     page.content:SetWidth(page:GetWidth() - 20)

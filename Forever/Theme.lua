@@ -131,7 +131,7 @@ function wt.PaintBackground(frame, window)
     paintWindow(frame, window, wt.Theme == dark and style or "off")
 end
 
-local function copyHeaderTexture(texture, native)
+function wt.CopyHeaderTexture(texture, native)
     local atlas = native:GetAtlas()
     if atlas then texture:SetAtlas(atlas) else texture:SetTexture(native:GetTexture()) end
     texture:SetTexCoord(native:GetTexCoord())
@@ -145,10 +145,10 @@ end
 
 function wt.PaintCraftingHeader(title, portrait, window)
     -- TopEdge is only the middle tile
-    copyHeaderTexture(title.backing, window.NineSlice.TopEdge)
-    copyHeaderTexture(portrait.Border, window.NineSlice.TopLeftCorner)
-    copyHeaderTexture(portrait.RightBorder, window.NineSlice.TopRightCorner)
-    local gamepad = InputUtil.IsGamepadUIEnabled()
+    wt.CopyHeaderTexture(title.backing, window.NineSlice.TopEdge)
+    wt.CopyHeaderTexture(portrait.Border, window.NineSlice.TopLeftCorner)
+    wt.CopyHeaderTexture(portrait.RightBorder, window.NineSlice.TopRightCorner)
+    local gamepad = wt.isGamepadUIEnabled()
     portrait.Border:SetShown(gamepad and window.NineSlice.TopLeftCorner:IsVisible())
     portrait.RightBorder:SetShown(gamepad and window.NineSlice.TopRightCorner:IsVisible())
     local style = windowStyle("professions")
@@ -165,3 +165,20 @@ function wt.PaintCraftingHeader(title, portrait, window)
 end
 
 wt.Theme = parchment
+
+-- a 1px line that stays one physical pixel at any UI scale
+function wt.PixelLine(parent, layer)
+    local line = parent:CreateTexture(nil, layer)
+    line:SetRoundLayoutToNearestPixel(true)
+    line:SetHeight(1)
+    line:SetSnapToPixelGrid(false)
+    line:SetTexelSnappingBias(0)
+    return line
+end
+
+-- ProfessionsRecipeListCategoryTemplate as a plain collapsible header
+function wt.SetCategoryHeader(button, text, isCollapsed)
+    button.RankBar:Hide()
+    button:SetHeaderText(text)
+    button:UpdateCollapsedState(isCollapsed)
+end

@@ -1,0 +1,11 @@
+## Interface: 20506, 16001, 11509
+## Title: What's Training? - Recipe Sources
+## Notes: Recipe source data for What's Training?, loaded on demand.
+## Version: @project-version@
+## Author: Sveng
+## Dependencies: WhatsTraining
+## LoadOnDemand: 1
+## Group: WhatsTraining
+
+Names\Names.xml
+[Game]\Sources.xml

@@ -391,11 +391,11 @@ local function filterCategoryData(categoryData, resultsList)
             if hasMatchingSpells then
                 filteredSpells = filteredFamilies
             end
-        else
+        elseif (category.key ~= wt.KNOWN_KEY and category.key ~= wt.KNOWN_PET_KEY or wt.ShowKnownAbilities())
+            and (category.key ~= wt.WEAPON_KNOWN_KEY or WT_ShowKnownWeaponSkills) then
             -- Normal spells
             for _, s in ipairs(categoryEntry.spells) do
-                if matchesFilter(s.searchText) and not
-                    (category.key == wt.WEAPON_KNOWN_KEY and not WT_ShowKnownWeaponSkills) then
+                if matchesFilter(s.searchText) then
                     tinsert(filteredSpells, s)
                     filteredCost = filteredCost + s.cost
                     hasMatchingSpells = true
@@ -415,6 +415,7 @@ local function filterCategoryData(categoryData, resultsList)
                     if family and #family.spells > 0 then
                         tinsert(resultsList, {
                             formattedName = family.localFamily,
+                            family = englishFamily,
                             isHeader = true,
                             cost = family.cost
                         })

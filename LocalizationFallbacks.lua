@@ -1,5 +1,5 @@
 local _, wt = ...
-local isTBC = wt.gameVersion == "tbc"
+local isTBC = wt.isTBC()
 
 local fallbacks = {
     enUS = {

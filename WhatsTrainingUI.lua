@@ -172,7 +172,7 @@ local function updateToggleIcon(frame)
 end
 
 local function updateGroupingButton(frame)
-    if wt.gameVersion ~= "forever" or wt.showingWeaponSkills then
+    if not wt.isForever() or wt.showingWeaponSkills then
         frame.groupingButton:Show()
     else
         frame.groupingButton:Hide()
@@ -201,11 +201,7 @@ local function createWeaponSkillsButton()
         GameTooltip:AddLine(wt.L.SHOW_WEAPONS, 1, 1, 1)
         GameTooltip:Show()
     end)
-    local function hideTooltip(self)
-        if GameTooltip:IsOwned(self) then GameTooltip:Hide() end
-    end
-    button:SetScript("OnLeave", hideTooltip)
-    button:SetScript("OnHide", hideTooltip)
+    wt.HideTooltipOnLeave(button)
 
     local function updateButton()
         for i = 1, SKILLS_TO_DISPLAY do
@@ -325,7 +321,7 @@ function wt.CreateCompactFrame(mainFrame)
     noticeButton:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(wt.L.OPEN_BEAST_TRAINING, 1, 1, 1, 1, true)
-        if wt.gameVersion ~= "forever" then
+        if not wt.isForever() then
             GameTooltip:AddLine(wt.L.CLICK_TO_OPEN,
                                 GREEN_FONT_COLOR.r, GREEN_FONT_COLOR.g, GREEN_FONT_COLOR.b, true)
         end
@@ -336,7 +332,7 @@ function wt.CreateCompactFrame(mainFrame)
     end
     noticeButton:SetScript("OnLeave", hideNoticeTooltip)
     noticeButton:SetScript("OnHide", hideNoticeTooltip)
-    if wt.gameVersion == "forever" then
+    if wt.isForever() then
         noticeButton:RegisterForClicks()
         noticeButton:SetScript("OnMouseDown", nil)
         noticeButton:SetScript("OnMouseUp", nil)
@@ -525,7 +521,7 @@ end
 
 -- Shared by the compact list and the standalone Era/TBC minimap menu.
 function wt.CreateOptionsPopup(parent)
-    local basePopupHeight = 156
+    local basePopupHeight = 182
     local sectionTitleHeight, sectionSpacing, providerRowHeight = 24, 8, 22
     local popup = CreateFrame("Frame", "$parentGroupingPopup", parent, "BackdropTemplate")
     popup:SetSize(200, basePopupHeight)
@@ -582,29 +578,37 @@ function wt.CreateOptionsPopup(parent)
         radio.value = def.mode
         labelRadio(radio, def.label)
     end
-    local prev = popup.radios[#popup.radios]
 
-    local showKnown = CreateFrame("CheckButton", "$parentShowKnown", popup, "UICheckButtonTemplate")
-    showKnown:SetSize(22, 22)
-    showKnown:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", -3, -4)
-    local showKnownText = showKnown.text or showKnown.Text
-    showKnownText:SetFontObject("GameFontNormalSmall")
-    showKnownText:SetText(wt.L.LEDGER_SHOW_KNOWN)
-    showKnownText:ClearAllPoints()
-    showKnownText:SetPoint("LEFT", showKnown, "RIGHT", 0, 0)
-    showKnown:SetHitRectInsets(0, -(showKnownText:GetStringWidth() + 2), 0, 0)
-    showKnown:SetScript("OnClick", function(self)
-        WT_ShowKnownWeaponSkills = self:GetChecked()
-        PlaySound(SOUNDKIT.U_CHAT_SCROLL_BUTTON)
-        wt:ApplyFilter()
-    end)
+    local function addKnownCheckbox(name, caption, anchor, x, set)
+        local check = CreateFrame("CheckButton", name, popup, "UICheckButtonTemplate")
+        check:SetSize(22, 22)
+        check:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", x, -4)
+        local text = check.text or check.Text
+        text:SetFontObject("GameFontNormalSmall")
+        text:SetText(caption)
+        text:ClearAllPoints()
+        text:SetPoint("LEFT", check, "RIGHT", 0, 0)
+        check:SetHitRectInsets(0, -(text:GetStringWidth() + 2), 0, 0)
+        check:SetScript("OnClick", function(self)
+            PlaySound(SOUNDKIT.U_CHAT_SCROLL_BUTTON)
+            set(self:GetChecked())
+        end)
+        return check
+    end
+    local showKnown = addKnownCheckbox("$parentShowKnown", wt.L.LEDGER_SHOW_KNOWN, popup.radios[#popup.radios], -3,
+        function(value)
+            WT_ShowKnownWeaponSkills = value
+            wt:ApplyFilter()
+        end)
+    local showKnownAbilities = addKnownCheckbox("$parentShowKnownAbilities", wt.L.SHOW_KNOWN_ABILITIES, showKnown, 0,
+        wt.SetShowKnownAbilities)
 
     -- forever has this in its settings window
     local hideMinimap, enableProfessions
-    if wt.gameVersion ~= "forever" then
+    if not wt.isForever() then
         hideMinimap = CreateFrame("CheckButton", "$parentHideMinimap", popup, "UICheckButtonTemplate")
         hideMinimap:SetSize(22, 22)
-        hideMinimap:SetPoint("TOPLEFT", showKnown, "BOTTOMLEFT", 0, -4)
+        hideMinimap:SetPoint("TOPLEFT", showKnownAbilities, "BOTTOMLEFT", 0, -4)
         local hideMinimapText = hideMinimap.text or hideMinimap.Text
         hideMinimapText:SetFontObject("GameFontNormalSmall")
         hideMinimapText:SetText(wt.L.HIDE_MINIMAP_ICON)
@@ -638,7 +642,7 @@ function wt.CreateOptionsPopup(parent)
     popup.enableProfessions = enableProfessions
 
     local iconTitle = popup:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    iconTitle:SetPoint("TOPLEFT", enableProfessions or hideMinimap or showKnown, "BOTTOMLEFT", 3, -8)
+    iconTitle:SetPoint("TOPLEFT", enableProfessions or hideMinimap or showKnownAbilities, "BOTTOMLEFT", 3, -8)
     iconTitle:SetText(wt.L.ADDON_ICON_TITLE)
     local iconPicker = wt.createIconPicker(popup)
     iconPicker:SetPoint("TOPLEFT", iconTitle, "BOTTOMLEFT", 0, -6)
@@ -662,6 +666,7 @@ function wt.CreateOptionsPopup(parent)
             r:SetChecked(r.value == mode)
         end
         showKnown:SetChecked(WT_ShowKnownWeaponSkills)
+        showKnownAbilities:SetChecked(wt.ShowKnownAbilities())
         if hideMinimap then hideMinimap:SetChecked(WT_Minimap and WT_Minimap.hide == true) end
         if enableProfessions then enableProfessions:SetChecked(WT_EnableProfessions ~= false) end
 

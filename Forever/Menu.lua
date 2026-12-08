@@ -102,7 +102,7 @@ local function optionEnter(item)
     root.hoverItem, root.mouseNavigation = item, true
 end
 local function optionLeave(item)
-    if not InputUtil.IsGamepadUIEnabled() and not item.menu:HasOpenSubmenu(item.index) then item.focus:Hide() end
+    if not wt.isGamepadUIEnabled() and not item.menu:HasOpenSubmenu(item.index) then item.focus:Hide() end
 end
 local function optionClick(item)
     local menu = item.menu
@@ -258,8 +258,8 @@ function Menu:Select(index)
         item.focus:ClearAllPoints()
         item.focus:SetAllPoints(item.icons[item.focusedIconIndex])
     end
-    item.focus:SetShown(InputUtil.IsGamepadUIEnabled() or item:IsMouseOver() or self:HasOpenSubmenu(self.index))
-    local focused = InputUtil.IsGamepadUIEnabled() and not (self.submenu and self.submenu:IsShown())
+    item.focus:SetShown(wt.isGamepadUIEnabled() or item:IsMouseOver() or self:HasOpenSubmenu(self.index))
+    local focused = wt.isGamepadUIEnabled() and not (self.submenu and self.submenu:IsShown())
     self.footer:SetShown(focused)
     self.borderFrame:SetShown(focused)
     if not pointer then return end
@@ -267,7 +267,7 @@ function Menu:Select(index)
     -- zero offset from SmartNavigation's 32px frame
     pointer:SetPoint("LEFT", item, "LEFT", -32, 0)
     pointer:SetShown(focused)
-    arrow:SetShown(InputUtil.IsGamepadUIEnabled())
+    arrow:SetShown(wt.isGamepadUIEnabled())
 end
 function Menu:Refresh()
     for _, item in ipairs(self.items) do
@@ -399,7 +399,7 @@ local function updateCapture(menu)
     end
 end
 local function onShow(menu)
-    menu.gamepad = InputUtil.IsGamepadUIEnabled()
+    menu.gamepad = wt.isGamepadUIEnabled()
     if menu.gamepad then controllerArt(menu) end
     menu.borderFrame:SetShown(menu.gamepad)
     menu.footer:SetShown(menu.gamepad)
@@ -439,7 +439,7 @@ end
 local function onUpdate(menu, elapsed)
     local owner = menu.owner
     if not menu:GetParent():IsVisible() or (owner and not owner:IsVisible())
-        or menu.gamepad ~= InputUtil.IsGamepadUIEnabled() then menu:Hide(); return end
+        or menu.gamepad ~= wt.isGamepadUIEnabled() then menu:Hide(); return end
     if menu.hoverMenu then
         menu.hoverDelay = menu.hoverDelay - elapsed
         if menu.hoverDelay <= 0 then
@@ -489,7 +489,7 @@ function Forever.createMenu(parent, generator, owner, rootMenu)
     menu:SetScript("OnMouseWheel", function() end)
     menu.footer = CreateFrame("Frame", nil, menu)
     menu.footer:SetPoint("TOPLEFT", menu, "BOTTOMLEFT")
-    if InputUtil.IsGamepadUIEnabled() then controllerArt(menu) end
+    if wt.isGamepadUIEnabled() then controllerArt(menu) end
     menu:Rebuild()
     menu:SetScript("OnShow", onShow)
     menu:SetScript("OnHide", onHide)
@@ -523,7 +523,7 @@ function Forever.openContextMenu(owner, generator, input)
     menu:SetFrameLevel(owner:GetFrameLevel() + 80)
     menu:SetScale(owner:GetEffectiveScale() / UIParent:GetEffectiveScale())
     menu:ClearAllPoints()
-    if InputUtil.IsGamepadUIEnabled() then
+    if wt.isGamepadUIEnabled() then
         menu:SetPoint("TOPLEFT", owner, "BOTTOMLEFT", 0, -2)
     else
         local x, y = GetCursorPosition()

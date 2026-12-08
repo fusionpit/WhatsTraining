@@ -39,6 +39,21 @@ local function levelText(category, spell)
     return string.format("|cff%02x%02x%02x%s|r", r * 255 + 0.5, g * 255 + 0.5, b * 255 + 0.5, spell.formattedLevel)
 end
 
+local function setToggle(frame, text, textY, collapsed, section, level, anchor)
+    text:SetPoint("TOPLEFT", frame, "TOPLEFT", Forever.COLLAPSE_LABEL_INSET, textY)
+    Forever.setCollapseIcon(frame, anchor or frame, text, collapsed)
+    frame.collapsible, frame.collapseSection, frame.collapseLevel = true, section, level
+    frame.collapsed = collapsed
+end
+
+-- a heading that folded in one view can be reused by a header that doesn't
+local function clearToggle(frame, text, textX, textY)
+    if frame.toggle then frame.toggle:Hide() end
+    frame.collapsible, frame.collapseSection, frame.collapseLevel = nil, nil, nil
+    frame.collapsed = nil
+    text:SetPoint("TOPLEFT", frame, "TOPLEFT", textX, textY)
+end
+
 -- lays out blocks ({group, first, last} slices of a group's spells) and returns the content height
 local function renderLevels(page, blocks)
     local levels, y = page.levels, 0
@@ -51,7 +66,7 @@ local function renderLevels(page, blocks)
         header.spell = setmetatable({cost = group.cost, level = group.level, spells = group.spells},
             {__index = group.category})
         header.navigationHeader, header.navigationChildren = header, {}
-        local total = #group.spells
+        local total = group.total or #group.spells
         local rows = math.ceil((last - first + 1) / columns)
         header:SetPoint("TOPLEFT", levels, "TOPLEFT", 0, -y)
         header:SetPoint("TOPRIGHT", levels, "TOPRIGHT", 0, -y)
@@ -59,8 +74,9 @@ local function renderLevels(page, blocks)
         local title, r, g, b = groupTitle(group)
         header.title:SetText(first > 1 and title .. " " .. wt.L.CONTINUED or title)
         header.title:SetTextColor(r, g, b)
+        setToggle(header, header.title, -12, group.collapsed, group.category, group.level, header.title)
         local count
-        if first == 1 and last == total then
+        if group.collapsed or (first == 1 and last == total) then
             count = string.format(total == 1 and wt.L.LEVELS_SPELL_COUNT or wt.L.LEVELS_SPELLS_COUNT, total)
         elseif first == last then
             count = string.format(wt.L.LEVELS_SPLIT_ONE, first, total)
@@ -93,6 +109,7 @@ local function renderLevels(page, blocks)
     return y
 end
 
+-- headers without a collapse key ("no results") don't fold
 local function showHeading(page, item, y, color, fromAlpha, toAlpha)
     local heading = page.headings:Acquire()
     heading.spell = item
@@ -104,6 +121,12 @@ local function showHeading(page, item, y, color, fromAlpha, toAlpha)
         CreateColor(color[1], color[2], color[3], toAlpha))
     heading.heading:SetTextColor(color[4], color[5], color[6])
     heading.heading:SetText(item.label or item.name or item.formattedName)
+    -- after the text color, which the icon takes
+    if Forever.collapseKey(item) then
+        setToggle(heading, heading.heading, 0, item.collapsed, item)
+    else
+        clearToggle(heading, heading.heading, 8, 0)
+    end
     return heading
 end
 
@@ -135,6 +158,9 @@ local function renderLedger(page, items)
         if item.isHeader then
             heading, count = showHeading(page, item, y,
                 wt.Theme.sectionColors[item.key] or wt.Theme.otherSection, 0.75, 0), 0
+            if item.collapsed and not item.label then
+                heading.heading:SetText(string.format("%s • %d", item.name or item.formattedName, item.hiddenCount))
+            end
         else
             local category = heading.spell
             count = count + 1
@@ -290,18 +316,18 @@ end
 -- free for the "Continues on ..." note. Items: what the view shows when it isn't paged.
 local views = {
     ledger = {top = -84, footer = wt.L.LEDGER_HINT, empty = wt.L.LEDGER_EMPTY, Render = renderLedger,
-        Items = function() return wt.spellListData end,
-        Paginate = function(height) return paginateLedger(wt.spellListData, height) end},
+        Items = function() return Forever.collapseLedger(wt.spellListData) end,
+        Paginate = function(height) return paginateLedger(Forever.collapseLedger(wt.spellListData), height) end},
     levels = {top = -72, reserve = 12, footer = wt.L.LEDGER_HINT, empty = wt.L.LEDGER_EMPTY,
         Render = renderLevels,
         Items = function() return wholeBlocks(buildGroups(wt.spellListData)) end,
         Paginate = function(height, columns) return paginateLevels(buildGroups(wt.spellListData), height, columns) end},
     zone = {top = -84, footer = wt.L.LEDGER_WEAPON_HINT, empty = wt.L.LEDGER_WEAPON_EMPTY,
-        Render = renderByCity, Items = function() return wt.weaponGroupedData end},
+        Render = renderByCity, Items = function() return Forever.collapseLedger(wt.weaponGroupedData) end},
     weaponskill = {top = -84, footer = wt.L.LEDGER_WEAPON_HINT, empty = wt.L.LEDGER_WEAPON_EMPTY,
-        Render = renderByWeapon, Items = function() return wt.weaponSkillGroupedData end},
+        Render = renderByWeapon, Items = function() return Forever.collapseLedger(wt.weaponSkillGroupedData) end},
     list = {top = -84, footer = wt.L.LEDGER_WEAPON_LIST_HINT, empty = wt.L.LEDGER_WEAPON_EMPTY,
-        Render = renderList, Items = function() return wt.weaponListData end},
+        Render = renderList, Items = function() return Forever.collapseLedger(wt.weaponListData) end},
 }
 
 -- items: the view's whole list, or one paged half

@@ -12,12 +12,19 @@ local function navigationCenter(row)
     return x, top and top - navigationHeight(row) / 2
 end
 
+local function canFold(row)
+    return row and row.collapsible and wt.filter == ""
+end
+
+local function canEnterGroup(row)
+    return row and row.navigationHeader == row and #row.navigationChildren > 0
+end
+
 local function activeBook()
     local root = PlayerSpellsFrame
     local book = root and root.SpellBookFrame
-    if book and book:IsVisible() and InputUtil.IsGamepadUIEnabled()
-        and SmartNavigation and SmartNavigation:CanBeAccessedInContext()
-        and SmartNavigation:IsShown() and SmartNavigation:GetActiveFrame() == root
+    if book and book:IsVisible() and wt.isGamepadUIEnabled()
+        and wt.isSmartNavigationActiveFor(root)
         and not book.SearchBox:HasFocus() and not book:IsInSearchResultsMode() and book:GetTab() ~= nil then
         return book
     end
@@ -90,24 +97,44 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
     panePrompt:SetPromptText(wt.L.GAMEPAD_SWITCH_PANE)
     panePrompt:EnablePrompt()
     panePrompt:Hide()
-    local groupPrompt = legend:GetOrCreatePromptFrameUsingTemplateAndInputs("StandardOneIcon",
+    local foldPrompt = legend:GetOrCreatePromptFrameUsingTemplateAndInputs("StandardOneIcon",
         { GAMEPAD_FACE_BOTTOM }, GAMEPAD_PROMPT_DIVIDER_SLASH)
+    foldPrompt:EnablePrompt()
+    foldPrompt:Hide()
+    local groupPrompt = legend:GetOrCreatePromptFrameUsingTemplateAndInputs("StandardOneIcon",
+        { GAMEPAD_STICK_RIGHT_PRESS }, GAMEPAD_PROMPT_DIVIDER_SLASH)
     groupPrompt:EnablePrompt()
     groupPrompt:Hide()
-    local selected, selectedPage, subgrid
-    local groupPromptText
+    local optionsPrompt = legend:GetOrCreatePromptFrameUsingTemplateAndInputs("StandardOneIcon",
+        { GAMEPAD_FACE_LEFT }, GAMEPAD_PROMPT_DIVIDER_SLASH)
+    local selected, selectedPage, subgrid, selectedHasWaypoint
+    local foldPromptText, groupPromptText, optionsPromptText
     local promptWidth, promptHeight = legend:GetWidth(), legend:GetHeight()
     local function placeCover(book)
         if not place(book) then return false end
         local sideBySide = mainFrame.expanded and mainFrame.sideBySide or false
-        local header = selected and selected.navigationHeader
-        local grouped = header and #header.navigationChildren > 0 or false
-        local groupText = subgrid and wt.L.GAMEPAD_LEAVE_GROUP or wt.L.GAMEPAD_ENTER_GROUP
-        if panePrompt:IsShown() ~= sideBySide or groupPrompt:IsShown() ~= grouped or groupPromptText ~= groupText then
+        local foldText, groupText, optionsText
+        if selected then
+            local spell = selected.spell
+            if not subgrid and canFold(selected) then
+                foldText = PROMPT_TOGGLE_CATEGORY
+            end
+            if subgrid then groupText = wt.L.GAMEPAD_LEAVE_GROUP
+            elseif canEnterGroup(selected) then groupText = wt.L.GAMEPAD_ENTER_GROUP end
+            if selected == total then optionsText = wt.L.PRICE_MENU_TITLE
+            elseif selectedHasWaypoint then optionsText = wt.L.WAYPOINT_SET
+            elseif spell and not spell.isHeader and not spell.npc then optionsText = wt.L.GAMEPAD_OPTIONS end
+        end
+        if panePrompt:IsShown() ~= sideBySide or foldPromptText ~= foldText or groupPromptText ~= groupText
+            or optionsPromptText ~= optionsText or optionsPrompt:IsShown() ~= (optionsText ~= nil) then
             panePrompt:SetShown(sideBySide)
-            groupPrompt:SetShown(grouped)
-            groupPrompt:SetPromptText(groupText)
-            groupPromptText = groupText
+            foldPrompt:SetShown(foldText ~= nil)
+            groupPrompt:SetShown(groupText ~= nil)
+            optionsPrompt:SetShown(optionsText ~= nil)
+            if foldText then foldPrompt:SetPromptText(foldText) end
+            if groupText then groupPrompt:SetPromptText(groupText) end
+            if optionsText then optionsPrompt:SetPromptText(optionsText) end
+            foldPromptText, groupPromptText, optionsPromptText = foldText, groupText, optionsText
             legend:InitializePrompts()
             promptWidth, promptHeight = legend:GetWidth(), legend:GetHeight()
         end
@@ -175,7 +202,8 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
                         if subgrid and page == subgrid.page then
                             eligible = header == subgrid.header and row ~= header
                         elseif header then eligible = row == header
-                        else eligible = spell and (not spell.isHeader or spell.npc or spell.category or (spell.cost or 0) > 0) end
+                        else eligible = spell and (canFold(row) or not spell.isHeader or spell.npc
+                            or spell.category or (spell.cost or 0) > 0) end
                         if row:IsShown() and spell and eligible then
                             count = count + 1
                             addButton(count, row, page)
@@ -201,6 +229,8 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
             subgrid = nil
         end
         selected, selectedPage = row, page
+        local spell = row.spell
+        selectedHasWaypoint = spell and spell.npc and wt.canSetWaypoint(spell)
         if row ~= total then
             local scroll = page.scrollFrame
             local top = page.content:GetTop() - row:GetTop()
@@ -228,8 +258,8 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
             subgrid = nil
             return selectButton(group.header, group.page)
         end
-        local header = selected and selected.navigationHeader
-        if header ~= selected or not header or #header.navigationChildren == 0 then return end
+        if not canEnterGroup(selected) then return end
+        local header = selected
         subgrid = { header = header, spell = header.spell, page = selectedPage }
         local first
         for _, row in ipairs(header.navigationChildren) do
@@ -238,9 +268,10 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
         end
         if first then selectButton(first, selectedPage) else subgrid = nil end
     end
-    local function restoreSelection(spell, position, preferredPage)
+    local function restoreSelection(spell, position, preferredPage, foldKey)
         if spell == total and total:IsVisible() then return selectButton(total, mainFrame) end
         local category = spell and spell.isHeader and spell.category
+        local sectionKey = foldKey or (spell and spell.isHeader and Forever.collapseKey(spell, spell.level))
         local first, match
         for _, entry in ipairs(buttons()) do
             local x, y = navigationCenter(entry.row)
@@ -261,8 +292,12 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
                     entry.x, entry.y = x, y
                     first = entry
                 end
-                if entry.row.spell == spell or (category and entry.page == selectedPage
-                    and entry.row.spell and entry.row.spell.category == category) then match = entry end
+                local row = entry.row
+                if row.spell == spell or (category and entry.page == selectedPage and row.spell.category == category)
+                    or (sectionKey and row.collapsible
+                        and Forever.collapseKey(row.collapseSection, row.collapseLevel) == sectionKey) then
+                    if not match or entry.page == selectedPage then match = entry end
+                end
             end
         end
         local entry = match or first
@@ -270,7 +305,10 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
     end
     local refresh = mainFrame.Refresh
     local pageIndex = mainFrame.pagingControls:GetCurrentPage()
+    local pendingFoldKey
     function mainFrame:Refresh()
+        local foldKey = pendingFoldKey
+        pendingFoldKey = nil
         local spell = selected == total and total or selected and selected.spell
         local groupPage = subgrid and subgrid.page
         local positionX, positionTop
@@ -284,10 +322,10 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
         for _, page in ipairs({ self, self.weaponPage }) do
             page.scrollFrame:SetPoint("BOTTOMRIGHT", page, "BOTTOMRIGHT", -20, bottom)
         end
-        refresh(self)
+        refresh(self, foldKey)
         local currentPage = self.pagingControls:GetCurrentPage()
         local position
-        if currentPage ~= pageIndex and self.expanded and not self.sideBySide then
+        if not foldKey and currentPage ~= pageIndex and self.expanded and not self.sideBySide then
             groupPage = currentPage > pageIndex and self or self.weaponPage
             subgrid, spell = nil, nil
             if positionX and positionTop then
@@ -297,7 +335,9 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
         pageIndex = currentPage
         self.footer:Hide()
         self.weaponPage.footer:Hide()
-        if root:IsShown() and not menuShown() and not search:HasFocus() then restoreSelection(spell, position, groupPage) end
+        if root:IsShown() and not menuShown() and not search:HasFocus() then
+            restoreSelection(spell, position, groupPage, foldKey)
+        end
         if prices:IsShown() then
             if total:IsVisible() then prices:Rebuild() else prices:Hide() end
         end
@@ -556,7 +596,7 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
                 hideMenus()
                 search:ClearFocus()
             end
-        elseif button == "PADRSTICK" then
+        elseif button == "PADLSTICK" then
             local disable = not GetCVarBool("GamepadDisableTooltips")
             SetCVar("GamepadDisableTooltips", disable)
             if disable then
@@ -583,12 +623,22 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
             switchPane(button == "PADLTRIGGER" and mainFrame or mainFrame.weaponPage)
         elseif button == "PAD1" then
             stickDirection = nil
+            if not subgrid and canFold(selected) then
+                pendingFoldKey = Forever.collapseKey(selected.collapseSection, selected.collapseLevel)
+                selected:GetScript("OnClick")(selected, "LeftButton")
+                pendingFoldKey = nil
+            end
+        elseif button == "PADRSTICK" then
+            stickDirection = nil
             toggleGroup()
         elseif button == "PADDUP" or button == "PADDDOWN" or button == "PADDLEFT" or button == "PADDRIGHT" then
             move(button)
         elseif button == "PAD3" and selected then
-            if selected.spell and not selected.spell.isHeader and not selected.spell.npc then openSpellMenu(selected)
-            else selected:GetScript("OnClick")(selected, "LeftButton") end
+            if selected == total or selectedHasWaypoint then
+                selected:GetScript("OnClick")(selected, "LeftButton")
+            elseif selected.spell and not selected.spell.isHeader and not selected.spell.npc then
+                openSpellMenu(selected)
+            end
         elseif button == "PAD4" then
             mainFrame.categoryBanner:GetScript("OnClick")(mainFrame.categoryBanner)
         end

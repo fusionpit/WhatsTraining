@@ -3,33 +3,13 @@ local _, wt = ...
 local function floatingFrame()
     local frame = wt.FloatingFrame
     if not frame then
-        frame = CreateFrame("Frame", "WhatsTrainingFloatingFrame", UIParent, "UIPanelDialogTemplate")
+        frame = wt.CreatePanelDialog("WhatsTrainingFloatingFrame")
         frame:Hide()
         wt.FloatingFrame = frame
         frame:SetSize(384, 512)
-        local saved = WT_FloatingFramePoint
-        if type(saved) == "table" and type(saved[1]) == "string" then
-            frame:SetPoint(saved[1], UIParent, saved[2], tonumber(saved[3]) or 0, tonumber(saved[4]) or 0)
-        else
-            frame:SetPoint("CENTER")
-        end
         frame:SetFrameStrata("HIGH")
-        frame:SetMovable(true)
-        frame:SetClampedToScreen(true)
-        frame:EnableMouse(true)
-        frame:RegisterForDrag("LeftButton")
-        frame:SetScript("OnDragStart", frame.StartMoving)
-        frame:SetScript("OnDragStop", function(self)
-            self:StopMovingOrSizing()
-            local point, _, relativePoint, x, y = self:GetPoint()
-            WT_FloatingFramePoint = { point, relativePoint, x, y }
-        end)
+        wt.MakeMovable(frame, WT_FloatingFramePoint, function(point) WT_FloatingFramePoint = point end)
         frame.Title:SetText(wt.L.TAB_TEXT)
-        if wt.gameVersion ~= "forever" then
-            -- era/anni and forever have differently sized close buttons
-            -- blizzard nudges it the same way for GearManagerDialog
-            _G[frame:GetName() .. "Close"]:SetPoint("TOPRIGHT", 2.2, 0)
-        end
         local spells = CreateFrame("Frame", "$parentSpells", frame)
         frame.spellsPage = spells
         spells:SetAllPoints()
@@ -62,7 +42,7 @@ local function floatingFrame()
         toggle:SetSize(32, 32)
         toggle:SetPoint("TOPRIGHT", -12, -29)
         function frame:SetProfessionView(shown)
-            shown = shown and (wt.gameVersion == "forever" or WT_EnableProfessions ~= false)
+            shown = shown and (wt.isForever() or WT_EnableProfessions ~= false)
             spells:SetShown(not shown)
             professions:SetShown(shown)
             toggle:SetIcon(shown and "Interface\\Icons\\INV_Misc_Book_09"
@@ -78,12 +58,8 @@ local function floatingFrame()
             GameTooltip:SetText(professions:IsShown() and wt.L.SHOW_SPELLS or wt.L.PROFESSIONS)
             GameTooltip:Show()
         end)
-        local function hideTooltip(self)
-            if GameTooltip:IsOwned(self) then GameTooltip:Hide() end
-        end
-        toggle:SetScript("OnLeave", hideTooltip)
-        toggle:SetScript("OnHide", hideTooltip)
-        if wt.gameVersion ~= "forever" then
+        wt.HideTooltipOnLeave(toggle)
+        if not wt.isForever() then
             local function syncProfessions()
                 toggle:SetShown(WT_EnableProfessions ~= false)
                 if WT_EnableProfessions == false then frame:SetProfessionView(false) end
@@ -124,7 +100,7 @@ end
 
 -- Forever's broker opens this window, not the spellbook as that taints a whoooole lotta things
 -- Era/Anni opens the spellbook tab
-if wt.gameVersion == "forever" then
+if wt.isForever() then
     function wt.Open(toWeapons)
         wt.showingWeaponSkills = toWeapons == true
         local frame = floatingFrame()
