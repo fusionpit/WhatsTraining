@@ -14,7 +14,7 @@ r[10841]={trainers={178,179,180,181,182,183,184,185,186,187,188,189,190,516,517,
 r[10846]={quests={{name="Triage",level=35,alternatives={{areas={45},sides={"Horde"},starts={516},ends={516},id=6622},{areas={15},sides={"Alliance"},starts={517},ends={517},id=6624}}}}}
 r[18629]={trainers={178,179,180,181,182,183,184,185,186,187,188,189,190,516,517,191,192,193,194,195,196,197,198,199,200},trainerOffers={{sources={516,517},mechanism="gossip",skillLine=129,skill=260},{sources={178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200},skill=260,cost=30000}}}
 r[18630]={trainers={178,179,180,181,182,183,184,185,186,187,188,189,190,516,517,191,192,193,194,195,196,197,198,199,200},trainerOffers={{sources={516,517},mechanism="gossip",skillLine=129,skill=290},{sources={178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200},skill=290,cost=50000}}}
-r[23787]={vendors={678,679,680},vendorOffers={{source=678,item=19442,price=100000,reputation=529,standing=6},{source=679,item=19442,price=100000,reputation=529,standing=6},{source=680,item=19442,price=100000,reputation=529,standing=6}}}
+r[23787]={vendors={638,639,640},vendorOffers={{source=638,item=19442,price=100000,reputation=529,standing=6},{source=639,item=19442,price=100000,reputation=529,standing=6},{source=640,item=19442,price=100000,reputation=529,standing=6}}}
 r[27028]={vendors={196,197},vendorOffers={{source=196,item=22012,price=50000},{source=197,item=22012,price=50000}}}
 r[27032]={vendors={196,197},vendorOffers={{source=196,item=21992,price=20000},{source=197,item=21992,price=20000}}}
 r[27033]={vendors={196,197},vendorOffers={{source=196,item=21993,price=40000},{source=197,item=21993,price=40000}}}

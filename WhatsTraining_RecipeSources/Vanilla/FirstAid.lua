@@ -14,5 +14,5 @@ r[10841]={trainers={451,452},trainerOffers={{sources={452},mechanism="gossip",sk
 r[10846]={quests={{name="Triage",level=35,alternatives={{areas={45},sides={"Horde"},starts={451},ends={451},id=6622},{areas={15},sides={"Alliance"},starts={452},ends={452},id=6624}}}}}
 r[18629]={trainers={451,452},trainerOffers={{sources={452},mechanism="gossip",skillLine=129,skill=260},{sources={451,452},skill=260,level=35,cost=125000}}}
 r[18630]={trainers={451,452},trainerOffers={{sources={452},mechanism="gossip",skillLine=129,skill=290},{sources={451,452},skill=290,level=35,cost=150000}}}
-r[23787]={vendors={548,549,550},vendorOffers={{source=548,item=19442,price=100000,reputation=529,standing=6},{source=549,item=19442,price=100000,reputation=529,standing=6},{source=550,item=19442,price=100000,reputation=529,standing=6}}}
+r[23787]={vendors={536,537,538},vendorOffers={{source=536,item=19442,price=100000,reputation=529,standing=6},{source=537,item=19442,price=100000,reputation=529,standing=6},{source=538,item=19442,price=100000,reputation=529,standing=6}}}
 end fill() end

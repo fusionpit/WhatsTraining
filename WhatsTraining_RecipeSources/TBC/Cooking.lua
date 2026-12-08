@@ -48,75 +48,75 @@ r[8607]={vendors={452,314},vendorOffers={{source=452,item=6892,price=250},{sourc
 r[9513]={vendors={487},vendorOffers={{source=487,item=18160,price=200}},quests={{name="Klaven's Tower",level=20,alternatives={{areas={40},sides={"Alliance"},starts={488},ends={489},id=2359}}},{name="Mission: Possible But Not Probable",level=20,alternatives={{areas={17},sides={"Horde"},starts={490},ends={491},id=2478}}}}}
 r[13028]={trainers={535},trainerOffers={{sources={535},mechanism="gossip",skillLine=185,skill=175}}}
 r[15853]={vendors={211},vendorOffers={{source=211,item=12227,price=1600}}}
-r[15855]={vendors={599,207,345,208,600,344,214},vendorOffers={{source=599,item=12228,price=5000},{source=207,item=12228,price=5000},{source=345,item=12228,price=5000},{source=208,item=12228,price=5000},{source=600,item=12228,price=5000},{source=344,item=12228,price=5000},{source=214,item=12228,price=5000}}}
-r[15856]={vendors={601,602,211},vendorOffers={{source=601,item=12229,price=5000},{source=602,item=12229,price=5000},{source=211,item=12229,price=5000}}}
-r[15861]={vendors={599,207,214},vendorOffers={{source=599,item=12231,price=3000},{source=207,item=12231,price=3000},{source=214,item=12231,price=3000}}}
-r[15863]={vendors={566,600,241,214},vendorOffers={{source=566,item=12232,price=5000},{source=600,item=12232,price=5000},{source=241,item=12232,price=5000},{source=214,item=12232,price=5000}}}
-r[15865]={vendors={344,603,211},vendorOffers={{source=344,item=12233,price=3000},{source=603,item=12233,price=3000},{source=211,item=12233,price=3000}}}
-r[15906]={vendors={600,344,211},vendorOffers={{source=600,item=12239,price=7000},{source=344,item=12239,price=7000},{source=211,item=12239,price=7000}}}
-r[15910]={vendors={603,241,214},vendorOffers={{source=603,item=12240,price=7000},{source=241,item=12240,price=7000},{source=214,item=12240,price=7000}}}
-r[15915]={vendors={566,604,300},vendorOffers={{source=566,item=16111,price=12000},{source=604,item=16111,price=12000},{source=300,item=16111,price=12000}}}
-r[15933]={vendors={605,606,607},vendorOffers={{source=605,item=16110,price=12000},{source=606,item=16110,price=12000},{source=607,item=16110,price=12000}}}
-r[15935]={vendors={608},vendorOffers={{source=608,item=12226,price=25}}}
-r[18238]={vendors={700},vendorOffers={{source=700,item=13939,price=16000}}}
+r[15855]={vendors={587,207,345,208,588,344,214},vendorOffers={{source=587,item=12228,price=5000},{source=207,item=12228,price=5000},{source=345,item=12228,price=5000},{source=208,item=12228,price=5000},{source=588,item=12228,price=5000},{source=344,item=12228,price=5000},{source=214,item=12228,price=5000}}}
+r[15856]={vendors={589,590,211},vendorOffers={{source=589,item=12229,price=5000},{source=590,item=12229,price=5000},{source=211,item=12229,price=5000}}}
+r[15861]={vendors={587,207,214},vendorOffers={{source=587,item=12231,price=3000},{source=207,item=12231,price=3000},{source=214,item=12231,price=3000}}}
+r[15863]={vendors={566,588,241,214},vendorOffers={{source=566,item=12232,price=5000},{source=588,item=12232,price=5000},{source=241,item=12232,price=5000},{source=214,item=12232,price=5000}}}
+r[15865]={vendors={344,591,211},vendorOffers={{source=344,item=12233,price=3000},{source=591,item=12233,price=3000},{source=211,item=12233,price=3000}}}
+r[15906]={vendors={588,344,211},vendorOffers={{source=588,item=12239,price=7000},{source=344,item=12239,price=7000},{source=211,item=12239,price=7000}}}
+r[15910]={vendors={591,241,214},vendorOffers={{source=591,item=12240,price=7000},{source=241,item=12240,price=7000},{source=214,item=12240,price=7000}}}
+r[15915]={vendors={566,592,300},vendorOffers={{source=566,item=16111,price=12000},{source=592,item=16111,price=12000},{source=300,item=16111,price=12000}}}
+r[15933]={vendors={593,594,595},vendorOffers={{source=593,item=16110,price=12000},{source=594,item=16110,price=12000},{source=595,item=16110,price=12000}}}
+r[15935]={vendors={596},vendorOffers={{source=596,item=12226,price=25}}}
+r[18238]={vendors={661},vendorOffers={{source=661,item=13939,price=16000}}}
 r[18239]={vendors={348},vendorOffers={{source=348,item=13940,price=16000}}}
-r[18240]={vendors={700},vendorOffers={{source=700,item=13942,price=16000}}}
+r[18240]={vendors={661},vendorOffers={{source=661,item=13942,price=16000}}}
 r[18241]={vendors={348},vendorOffers={{source=348,item=13941,price=16000}}}
 r[18242]={vendors={348},vendorOffers={{source=348,item=13943,price=16000}}}
-r[18243]={vendors={700},vendorOffers={{source=700,item=13945,price=20000}}}
-r[18244]={vendors={700},vendorOffers={{source=700,item=13946,price=20000}}}
-r[18245]={vendors={601,602},vendorOffers={{source=601,item=13947,price=20000},{source=602,item=13947,price=20000}}}
-r[18246]={vendors={601,602},vendorOffers={{source=601,item=13948,price=20000},{source=602,item=13948,price=20000}}}
-r[18247]={vendors={601,602},vendorOffers={{source=601,item=13949,price=20000},{source=602,item=13949,price=20000}}}
-r[18260]={quests={{name="Clamlette Surprise",level=35,alternatives={{areas={440},starts={702},ends={702},id=6610}}}}}
-r[20626]={vendors={768},vendorOffers={{source=768,item=16767,price=3000,stock=1}}}
+r[18243]={vendors={661},vendorOffers={{source=661,item=13945,price=20000}}}
+r[18244]={vendors={661},vendorOffers={{source=661,item=13946,price=20000}}}
+r[18245]={vendors={589,590},vendorOffers={{source=589,item=13947,price=20000},{source=590,item=13947,price=20000}}}
+r[18246]={vendors={589,590},vendorOffers={{source=589,item=13948,price=20000},{source=590,item=13948,price=20000}}}
+r[18247]={vendors={589,590},vendorOffers={{source=589,item=13949,price=20000},{source=590,item=13949,price=20000}}}
+r[18260]={quests={{name="Clamlette Surprise",level=35,alternatives={{areas={440},starts={663},ends={663},id=6610}}}}}
+r[20626]={vendors={731},vendorOffers={{source=731,item=16767,price=3000,stock=1}}}
 r[20916]={vendors={438,348,442,443,301,429,433,220,444},vendorOffers={{source=438,item=17062,price=2200},{source=348,item=17062,price=2200},{source=442,item=17062,price=2200},{source=443,item=17062,price=2200},{source=301,item=17062,price=2200},{source=429,item=17062,price=2200},{source=433,item=17062,price=2200},{source=220,item=17062,price=2200},{source=444,item=17062,price=2200}}}
-r[21143]={vendors={770,771,772,773,774,775,776,777},vendorOffers={{source=770,item=17200,price=25},{source=771,item=17200,price=25},{source=772,item=17200,price=25},{source=773,item=17200,price=25},{source=774,item=17200,price=25},{source=775,item=17200,price=25},{source=776,item=17200,price=25},{source=777,item=17200,price=25}}}
-r[21144]={vendors={770,771,772,773,774,775,776,777},vendorOffers={{source=770,item=17201,price=240},{source=771,item=17201,price=240},{source=772,item=17201,price=240},{source=773,item=17201,price=240},{source=774,item=17201,price=240},{source=775,item=17201,price=240},{source=776,item=17201,price=240},{source=777,item=17201,price=240}}}
+r[21143]={vendors={733,734,735,736,737,738,739,740},vendorOffers={{source=733,item=17200,price=25},{source=734,item=17200,price=25},{source=735,item=17200,price=25},{source=736,item=17200,price=25},{source=737,item=17200,price=25},{source=738,item=17200,price=25},{source=739,item=17200,price=25},{source=740,item=17200,price=25}}}
+r[21144]={vendors={733,734,735,736,737,738,739,740},vendorOffers={{source=733,item=17201,price=240},{source=734,item=17201,price=240},{source=735,item=17201,price=240},{source=736,item=17201,price=240},{source=737,item=17201,price=240},{source=738,item=17201,price=240},{source=739,item=17201,price=240},{source=740,item=17201,price=240}}}
 r[21175]={trainers={105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128},trainerOffers={{sources={105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128},skill=200,cost=4000}}}
-r[22480]={vendors={784,785,702},vendorOffers={{source=784,item=18046,price=12000},{source=785,item=18046,price=12000},{source=702,item=18046,price=12000}}}
-r[22761]={drops={{category="specific",area=2557,instance=429,sources={794},levels={57,57}}}}
-r[24418]={vendors={600},vendorOffers={{source=600,item=20075,price=2000}}}
-r[24801]={quests={{name="Sharing the Knowledge",level=54,alternatives={{areas={1377},starts={815},ends={816},id=8313}}}}}
-r[25659]={quests={{name="Dirge's Kickin' Chimaerok Chops",level=60,alternatives={{areas={440},starts={702},ends={702},id=8586,item=21025}}}}}
-r[25704]={vendors={243,439,348,436,852,853,854,428,441,855,856,857,220,858,119,859,860,123,861},vendorOffers={{source=243,item=21099,price=500},{source=439,item=21099,price=500},{source=348,item=21099,price=500},{source=436,item=21099,price=500},{source=852,item=21099,price=500},{source=853,item=21099,price=500},{source=854,item=21099,price=500},{source=428,item=21099,price=500},{source=441,item=21099,price=500},{source=855,item=21099,price=500},{source=856,item=21099,price=500},{source=857,item=21099,price=500},{source=220,item=21099,price=500},{source=858,item=21099,price=500},{source=119,item=21099,price=500},{source=859,item=21099,price=500},{source=860,item=21099,price=500},{source=123,item=21099,price=500},{source=861,item=21099,price=500}}}
-r[25954]={vendors={243,439,348,436,852,853,854,428,441,855,856,857,220,858,119,859,860,123,861},vendorOffers={{source=243,item=21219,price=5000},{source=439,item=21219,price=5000},{source=348,item=21219,price=5000},{source=436,item=21219,price=5000},{source=852,item=21219,price=5000},{source=853,item=21219,price=5000},{source=854,item=21219,price=5000},{source=428,item=21219,price=5000},{source=441,item=21219,price=5000},{source=855,item=21219,price=5000},{source=856,item=21219,price=5000},{source=857,item=21219,price=5000},{source=220,item=21219,price=5000},{source=858,item=21219,price=5000},{source=119,item=21219,price=5000},{source=859,item=21219,price=5000},{source=860,item=21219,price=5000},{source=123,item=21219,price=5000},{source=861,item=21219,price=5000}}}
-r[28267]={vendors={119,920},vendorOffers={{source=119,item=22647,price=400},{source=920,item=22647,price=400}},quests={{name="Culinary Crunch",level=12,alternatives={{areas={3433},sides={"Horde"},starts={119},ends={119},id=9171,item=22647}}}}}
-r[33276]={vendors={1026},vendorOffers={{source=1026,item=27685,price=40}}}
-r[33277]={quests={{name="The Great Moongraze Hunt",level=4,alternatives={{areas={3524},sides={"Alliance"},starts={1027},ends={1027},id=9454,item=27686}}}}}
+r[22480]={vendors={747,748,663},vendorOffers={{source=747,item=18046,price=12000},{source=748,item=18046,price=12000},{source=663,item=18046,price=12000}}}
+r[22761]={drops={{category="specific",area=2557,instance=429,sources={757},levels={57,57}}}}
+r[24418]={vendors={588},vendorOffers={{source=588,item=20075,price=2000}}}
+r[24801]={quests={{name="Sharing the Knowledge",level=54,alternatives={{areas={1377},starts={778},ends={779},id=8313}}}}}
+r[25659]={quests={{name="Dirge's Kickin' Chimaerok Chops",level=60,alternatives={{areas={440},starts={663},ends={663},id=8586,item=21025}}}}}
+r[25704]={vendors={243,439,348,436,816,817,818,428,441,819,820,821,220,822,119,823,824,123,825},vendorOffers={{source=243,item=21099,price=500},{source=439,item=21099,price=500},{source=348,item=21099,price=500},{source=436,item=21099,price=500},{source=816,item=21099,price=500},{source=817,item=21099,price=500},{source=818,item=21099,price=500},{source=428,item=21099,price=500},{source=441,item=21099,price=500},{source=819,item=21099,price=500},{source=820,item=21099,price=500},{source=821,item=21099,price=500},{source=220,item=21099,price=500},{source=822,item=21099,price=500},{source=119,item=21099,price=500},{source=823,item=21099,price=500},{source=824,item=21099,price=500},{source=123,item=21099,price=500},{source=825,item=21099,price=500}}}
+r[25954]={vendors={243,439,348,436,816,817,818,428,441,819,820,821,220,822,119,823,824,123,825},vendorOffers={{source=243,item=21219,price=5000},{source=439,item=21219,price=5000},{source=348,item=21219,price=5000},{source=436,item=21219,price=5000},{source=816,item=21219,price=5000},{source=817,item=21219,price=5000},{source=818,item=21219,price=5000},{source=428,item=21219,price=5000},{source=441,item=21219,price=5000},{source=819,item=21219,price=5000},{source=820,item=21219,price=5000},{source=821,item=21219,price=5000},{source=220,item=21219,price=5000},{source=822,item=21219,price=5000},{source=119,item=21219,price=5000},{source=823,item=21219,price=5000},{source=824,item=21219,price=5000},{source=123,item=21219,price=5000},{source=825,item=21219,price=5000}}}
+r[28267]={vendors={119,885},vendorOffers={{source=119,item=22647,price=400},{source=885,item=22647,price=400}},quests={{name="Culinary Crunch",level=12,alternatives={{areas={3433},sides={"Horde"},starts={119},ends={119},id=9171,item=22647}}}}}
+r[33276]={vendors={991},vendorOffers={{source=991,item=27685,price=40}}}
+r[33277]={quests={{name="The Great Moongraze Hunt",level=4,alternatives={{areas={3524},sides={"Alliance"},starts={992},ends={992},id=9454,item=27686}}}}}
 r[33278]={vendors={119},vendorOffers={{source=119,item=27687,price=400}}}
-r[33279]={quests={{name="Smooth as Butter",level=58,alternatives={{areas={3483},starts={1028},ends={1028},id=9356,item=27684}}}}}
-r[33284]={vendors={1029,1030},vendorOffers={{source=1029,item=27688,price=20000},{source=1030,item=27688,price=20000}}}
-r[33285]={vendors={932},vendorOffers={{source=932,item=27689}}}
-r[33286]={vendors={1031,1032},vendorOffers={{source=1031,item=27690,price=30000},{source=1032,item=27690,price=30000}}}
-r[33287]={vendors={1033,1034},vendorOffers={{source=1033,item=27691,price=30000},{source=1034,item=27691,price=30000}}}
-r[33288]={vendors={1031,1032,1033,1034},vendorOffers={{source=1031,item=27692,price=30000},{source=1032,item=27692,price=30000},{source=1033,item=27692,price=30000},{source=1034,item=27692,price=30000}}}
-r[33289]={vendors={1033,1034},vendorOffers={{source=1033,item=27693,price=30000},{source=1034,item=27693,price=30000}}}
-r[33290]={vendors={1035,1036},vendorOffers={{source=1035,item=27694,price=20000},{source=1036,item=27694,price=20000}}}
-r[33291]={vendors={885,1036},vendorOffers={{source=885,item=27695,price=20000},{source=1036,item=27695,price=20000}}}
-r[33292]={vendors={1025},vendorOffers={{source=1025,item=27696,price=20000}}}
-r[33293]={vendors={1033,1034},vendorOffers={{source=1033,item=27697,price=30000},{source=1034,item=27697,price=30000}}}
-r[33294]={vendors={1033,1034},vendorOffers={{source=1033,item=27698,price=30000},{source=1034,item=27698,price=30000}}}
-r[33295]={vendors={1022,1037},vendorOffers={{source=1022,item=27699,price=30000},{source=1037,item=27699,price=30000}}}
-r[33296]={vendors={1022,1037},vendorOffers={{source=1022,item=27700,price=30000},{source=1037,item=27700,price=30000}}}
+r[33279]={quests={{name="Smooth as Butter",level=58,alternatives={{areas={3483},starts={993},ends={993},id=9356,item=27684}}}}}
+r[33284]={vendors={994,995},vendorOffers={{source=994,item=27688,price=20000},{source=995,item=27688,price=20000}}}
+r[33285]={vendors={897},vendorOffers={{source=897,item=27689}}}
+r[33286]={vendors={996,997},vendorOffers={{source=996,item=27690,price=30000},{source=997,item=27690,price=30000}}}
+r[33287]={vendors={998,999},vendorOffers={{source=998,item=27691,price=30000},{source=999,item=27691,price=30000}}}
+r[33288]={vendors={996,997,998,999},vendorOffers={{source=996,item=27692,price=30000},{source=997,item=27692,price=30000},{source=998,item=27692,price=30000},{source=999,item=27692,price=30000}}}
+r[33289]={vendors={998,999},vendorOffers={{source=998,item=27693,price=30000},{source=999,item=27693,price=30000}}}
+r[33290]={vendors={1000,1001},vendorOffers={{source=1000,item=27694,price=20000},{source=1001,item=27694,price=20000}}}
+r[33291]={vendors={850,1001},vendorOffers={{source=850,item=27695,price=20000},{source=1001,item=27695,price=20000}}}
+r[33292]={vendors={990},vendorOffers={{source=990,item=27696,price=20000}}}
+r[33293]={vendors={998,999},vendorOffers={{source=998,item=27697,price=30000},{source=999,item=27697,price=30000}}}
+r[33294]={vendors={998,999},vendorOffers={{source=998,item=27698,price=30000},{source=999,item=27698,price=30000}}}
+r[33295]={vendors={987,1002},vendorOffers={{source=987,item=27699,price=30000},{source=1002,item=27699,price=30000}}}
+r[33296]={vendors={987,1002},vendorOffers={{source=987,item=27700,price=30000},{source=1002,item=27700,price=30000}}}
 r[33359]={vendors={124,125,126},vendorOffers={{source=124,item=27736,price=20000},{source=125,item=27736,price=20000},{source=126,item=27736,price=20000}}}
 end fill() end
 do local function fill()
-r[36210]={vendors={932},vendorOffers={{source=932,item=30156}}}
+r[36210]={vendors={897},vendorOffers={{source=897,item=30156}}}
 r[37836]={trainers={105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128},trainerOffers={{sources={105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128},skill=1,cost=10}}}
-r[38867]={vendors={1061,1062},vendorOffers={{source=1061,item=31675,price=30000,stock=1},{source=1062,item=31675,price=30000}},quests={{name="Mok'Nathal Treats",level=65,alternatives={{areas={3522},sides={"Horde"},starts={1063},ends={1063},id=10860,item=31675}}}}}
-r[38868]={vendors={1061,1062},vendorOffers={{source=1061,item=31674,price=30000,stock=1},{source=1062,item=31674,price=30000}},quests={{name="Mok'Nathal Treats",level=65,alternatives={{areas={3522},sides={"Horde"},starts={1063},ends={1063},id=10860,item=31674}}}}}
-r[42296]={trainers={1105},trainerOffers={{sources={1105},skill=320,cost=42000}}}
-r[42302]={trainers={1105},trainerOffers={{sources={1105},skill=350,cost=60000}}}
-r[42305]={trainers={1105},trainerOffers={{sources={1105},skill=350,cost=60000}}}
-r[43707]={drops={{category="container",sources={1118}}}}
-r[43758]={drops={{category="container",sources={1118,1119}}}}
-r[43761]={drops={{category="container",sources={1118}}}}
-r[43765]={drops={{category="container",sources={1119}}}}
-r[43772]={drops={{category="container",sources={1118,1119}}}}
-r[43779]={drops={{category="container",sources={1118,1119}}}}
-r[45022]={vendors={770,773},vendorOffers={{source=770,item=34413,price=10000},{source=773,item=34413,price=10000}}}
-r[45695]={drops={{category="container",sources={1118,1119,1128,1129}}}}
-r[46684]={vendors={605,606},vendorOffers={{source=605,item=35564,price=18000},{source=606,item=35564,price=18000}}}
-r[46688]={vendors={605,606},vendorOffers={{source=605,item=35566,price=18000},{source=606,item=35566,price=18000}}}
+r[38867]={vendors={1026,1027},vendorOffers={{source=1026,item=31675,price=30000,stock=1},{source=1027,item=31675,price=30000}},quests={{name="Mok'Nathal Treats",level=65,alternatives={{areas={3522},sides={"Horde"},starts={1028},ends={1028},id=10860,item=31675}}}}}
+r[38868]={vendors={1026,1027},vendorOffers={{source=1026,item=31674,price=30000,stock=1},{source=1027,item=31674,price=30000}},quests={{name="Mok'Nathal Treats",level=65,alternatives={{areas={3522},sides={"Horde"},starts={1028},ends={1028},id=10860,item=31674}}}}}
+r[42296]={trainers={1070},trainerOffers={{sources={1070},skill=320,cost=42000}}}
+r[42302]={trainers={1070},trainerOffers={{sources={1070},skill=350,cost=60000}}}
+r[42305]={trainers={1070},trainerOffers={{sources={1070},skill=350,cost=60000}}}
+r[43707]={drops={{category="container",sources={1083}}}}
+r[43758]={drops={{category="container",sources={1083,1084}}}}
+r[43761]={drops={{category="container",sources={1083}}}}
+r[43765]={drops={{category="container",sources={1084}}}}
+r[43772]={drops={{category="container",sources={1083,1084}}}}
+r[43779]={drops={{category="container",sources={1083,1084}}}}
+r[45022]={vendors={733,736},vendorOffers={{source=733,item=34413,price=10000},{source=736,item=34413,price=10000}}}
+r[45695]={drops={{category="container",sources={1083,1084,1093,1094}}}}
+r[46684]={vendors={593,594},vendorOffers={{source=593,item=35564,price=18000},{source=594,item=35564,price=18000}}}
+r[46688]={vendors={593,594},vendorOffers={{source=593,item=35566,price=18000},{source=594,item=35566,price=18000}}}
 end fill() end

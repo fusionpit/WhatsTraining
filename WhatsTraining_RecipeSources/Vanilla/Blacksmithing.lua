@@ -131,8 +131,8 @@ r[14380]={trainers={131,135,138},trainerOffers={{sources={131,135,138},skill=200
 r[15292]={drops={{category="specific",sources={506},levels={54,54}}}}
 r[15293]={drops={{category="specific",area=1585,instance=230,sources={507,508,509,510,511,512,513,514},levels={54,56}},{category="object",sources={515}}}}
 r[15294]={drops={{category="specific",area=1585,instance=230,sources={516,517},levels={48,52}}}}
-r[15295]={drops={{category="specific",area=1585,instance=230,sources={518,519,520,521,522,507,508,523,524,525},levels={50,55},proposed=true},{category="specific",sources={526,527,528,529},levels={48,55},proposed=true},{category="object",sources={530},proposed=true}}}
-r[15296]={drops={{category="specific",area=1585,instance=230,sources={531},levels={53,53}}}}
+r[15295]={drops={{category="object",sources={518}}}}
+r[15296]={drops={{category="specific",area=1585,instance=230,sources={519},levels={53,53}}}}
 r[15972]={trainers={131,135,138},trainerOffers={{sources={131,135,138},skill=180,cost=6750}}}
 r[15973]={drops={{category="world",levels={30,40}}}}
 r[16639]={trainers={131},trainerOffers={{sources={131},skill=250,cost=10000}}}
@@ -142,105 +142,105 @@ r[16642]={drops={{category="world",levels={45,60}}}}
 r[16643]={drops={{category="world",levels={45,60}}}}
 r[16644]={drops={{category="world",levels={45,60}}}}
 r[16645]={drops={{category="world",levels={45,60}}}}
-r[16646]={quests={{name="Imperial Plate Shoulders",level=50,alternatives={{areas={440},starts={546},ends={546},id=7659,item=12687}}}}}
-r[16647]={quests={{name="Imperial Plate Belt",level=50,alternatives={{areas={440},starts={546},ends={546},id=7653,item=12688}}}}}
+r[16646]={quests={{name="Imperial Plate Shoulders",level=50,alternatives={{areas={440},starts={534},ends={534},id=7659,item=12687}}}}}
+r[16647]={quests={{name="Imperial Plate Belt",level=50,alternatives={{areas={440},starts={534},ends={534},id=7653,item=12688}}}}}
 r[16648]={drops={{category="world",levels={45,60}}}}
-r[16649]={quests={{name="Imperial Plate Bracer",level=50,alternatives={{areas={440},starts={546},ends={546},id=7655,item=12690}}}}}
+r[16649]={quests={{name="Imperial Plate Bracer",level=50,alternatives={{areas={440},starts={534},ends={534},id=7655,item=12690}}}}}
 r[16650]={drops={{category="world",levels={45,60}}}}
 r[16651]={drops={{category="world",levels={45,60}}}}
 r[16652]={drops={{category="world",levels={45,60}}}}
 r[16653]={drops={{category="world",levels={45,60}}}}
 r[16654]={drops={{category="world",levels={50,63}}}}
-r[16655]={quests={{name="Fiery Plate Gauntlets",level=55,alternatives={{areas={618},starts={547},ends={547},id=5124,item=12699}}}}}
+r[16655]={quests={{name="Fiery Plate Gauntlets",level=55,alternatives={{areas={618},starts={535},ends={535},id=5124,item=12699}}}}}
 r[16656]={drops={{category="world",levels={50,63}}}}
-r[16657]={quests={{name="Imperial Plate Boots",level=50,alternatives={{areas={440},starts={546},ends={546},id=7654,item=12700}}}}}
-r[16658]={quests={{name="Imperial Plate Helm",level=50,alternatives={{areas={440},starts={546},ends={546},id=7657,item=12701}}}}}
+r[16657]={quests={{name="Imperial Plate Boots",level=50,alternatives={{areas={440},starts={534},ends={534},id=7654,item=12700}}}}}
+r[16658]={quests={{name="Imperial Plate Helm",level=50,alternatives={{areas={440},starts={534},ends={534},id=7657,item=12701}}}}}
 r[16659]={drops={{category="world",levels={50,63}}}}
-r[16660]={vendors={548,549,550},vendorOffers={{source=548,item=12698,price=22000},{source=549,item=12698,price=22000},{source=550,item=12698,price=22000}}}
+r[16660]={vendors={536,537,538},vendorOffers={{source=536,item=12698,price=22000},{source=537,item=12698,price=22000},{source=538,item=12698,price=22000}}}
 r[16661]={drops={{category="world",levels={50,63}}},vendors={439},vendorOffers={{source=439,item=12703,price=40000}}}
 r[16662]={drops={{category="world",levels={50,63}}}}
-r[16663]={quests={{name="Imperial Plate Chest",level=50,alternatives={{areas={440},starts={546},ends={546},id=7656,item=12705}}}}}
-r[16664]={drops={{category="specific",sources={551},levels={59,61}}}}
-r[16665]={drops={{category="specific",sources={552},levels={56,58}}}}
-r[16667]={quests={{name="The Demon Forge",level=55,alternatives={{areas={618},starts={553},ends={553},id=5127,item=12696}}}}}
+r[16663]={quests={{name="Imperial Plate Chest",level=50,alternatives={{areas={440},starts={534},ends={534},id=7656,item=12705}}}}}
+r[16664]={drops={{category="specific",sources={539},levels={59,61}}}}
+r[16665]={drops={{category="specific",sources={540},levels={56,58}}}}
+r[16667]={quests={{name="The Demon Forge",level=55,alternatives={{areas={618},starts={541},ends={541},id=5127,item=12696}}}}}
 r[16724]={drops={{category="world",levels={50,63}}}}
 r[16725]={drops={{category="world",levels={55,63}}}}
-r[16726]={drops={{category="specific",sources={554},levels={59,60}}}}
+r[16726]={drops={{category="specific",sources={542},levels={59,60}}}}
 r[16728]={drops={{category="world",levels={60,63}}}}
 r[16729]={drops={{category="world",levels={60,63}}}}
-r[16730]={quests={{name="Imperial Plate Leggings",level=50,alternatives={{areas={440},starts={546},ends={546},id=7658,item=12715}}}}}
-r[16731]={drops={{category="specific",sources={555,556},levels={60,62}}}}
-r[16732]={drops={{category="specific",sources={557},levels={59,59}}}}
+r[16730]={quests={{name="Imperial Plate Leggings",level=50,alternatives={{areas={440},starts={534},ends={534},id=7658,item=12715}}}}}
+r[16731]={drops={{category="specific",sources={543,544},levels={60,62}}}}
+r[16732]={drops={{category="specific",sources={545},levels={59,59}}}}
 r[16741]={drops={{category="world",levels={60,63}}}}
-r[16742]={quests={{name="Enchanted Thorium Platemail: Volume III",level=55,alternatives={{areas={2557},startItems={558},ends={559},id=7651,item=12725}}}}}
-r[16744]={quests={{name="Enchanted Thorium Platemail: Volume II",level=60,alternatives={{areas={2557},startItems={560},ends={559},id=7650,item=12726}}}}}
-r[16745]={quests={{name="Enchanted Thorium Platemail: Volume I",level=60,alternatives={{areas={2557},startItems={561},ends={559},id=7649,item=12727}}}}}
+r[16742]={quests={{name="Enchanted Thorium Platemail: Volume III",level=55,alternatives={{areas={2557},startItems={546},ends={547},id=7651,item=12725}}}}}
+r[16744]={quests={{name="Enchanted Thorium Platemail: Volume II",level=60,alternatives={{areas={2557},startItems={548},ends={547},id=7650,item=12726}}}}}
+r[16745]={quests={{name="Enchanted Thorium Platemail: Volume I",level=60,alternatives={{areas={2557},startItems={549},ends={547},id=7649,item=12727}}}}}
 r[16746]={drops={{category="world",levels={60,63}}}}
 r[16969]={vendors={439},vendorOffers={{source=439,item=12819,price=16000}}}
-r[16970]={quests={{name="Snakestone of the Shadow Huntress",level=50,alternatives={{areas={618},starts={562},ends={562},id=5306,item=12821}}}}}
+r[16970]={quests={{name="Snakestone of the Shadow Huntress",level=50,alternatives={{areas={618},starts={550},ends={550},id=5306,item=12821}}}}}
 r[16971]={vendors={439},vendorOffers={{source=439,item=12823,price=20000}}}
-r[16973]={quests={{name="Sweet Serenity",level=50,alternatives={{areas={618},starts={563},ends={563},id=5305,item=12824}}}}}
-r[16978]={quests={{name="Corruption",level=50,alternatives={{areas={618},starts={564},ends={564},id=5307,item=12825}}}}}
-r[16983]={drops={{category="specific",area=2017,instance=329,sources={565,566,567,568,569,570},levels={55,60}},{category="object",sources={571}}}}
-r[16984]={drops={{category="specific",sources={572},levels={60,60}}}}
-r[16985]={drops={{category="specific",area=2017,instance=329,sources={573,574,575,576,577,578,579,580,581,582,583},levels={57,61},proposed=true},{category="object",sources={584},proposed=true}}}
-r[16988]={drops={{category="specific",area=2017,instance=329,sources={585},levels={61,61}}}}
-r[16990]={drops={{category="specific",area=1583,instance=229,sources={586},levels={61,61}}}}
-r[16991]={drops={{category="specific",area=1583,instance=229,sources={587},levels={59,59}}}}
-r[16992]={drops={{category="specific",sources={588},levels={58,58}}}}
-r[16993]={drops={{category="specific",area=1583,instance=229,sources={586},levels={61,61}}}}
-r[16994]={drops={{category="specific",area=1583,instance=229,sources={589},levels={59,59}}}}
-r[16995]={drops={{category="specific",area=2017,instance=329,sources={590},levels={60,60}}}}
+r[16973]={quests={{name="Sweet Serenity",level=50,alternatives={{areas={618},starts={551},ends={551},id=5305,item=12824}}}}}
+r[16978]={quests={{name="Corruption",level=50,alternatives={{areas={618},starts={552},ends={552},id=5307,item=12825}}}}}
+r[16983]={drops={{category="specific",area=2017,instance=329,sources={553,554,555,556,557,558},levels={55,60}},{category="object",sources={559}}}}
+r[16984]={drops={{category="specific",sources={560},levels={60,60}}}}
+r[16985]={drops={{category="object",sources={561}}}}
+r[16988]={drops={{category="specific",area=2017,instance=329,sources={562},levels={61,61}}}}
+r[16990]={drops={{category="specific",area=1583,instance=229,sources={563},levels={61,61}}}}
+r[16991]={drops={{category="specific",area=1583,instance=229,sources={564},levels={59,59}}}}
+r[16992]={drops={{category="specific",sources={565},levels={58,58}}}}
+r[16993]={drops={{category="specific",area=1583,instance=229,sources={563},levels={61,61}}}}
+r[16994]={drops={{category="specific",area=1583,instance=229,sources={566},levels={59,59}}}}
+r[16995]={drops={{category="specific",area=2017,instance=329,sources={567},levels={60,60}}}}
 r[19666]={trainers={130,132,133,136,146,140,143},trainerOffers={{sources={130,132,133,136,146,140,143},skill=100,cost=600}}}
 r[19667]={trainers={130,131,132,133,135,136,138,146,140,143},trainerOffers={{sources={130,131,132,133,135,136,138,146,140,143},skill=150,cost=225}}}
 r[19668]={trainers={131,135,138},trainerOffers={{sources={131,135,138},skill=200,cost=2250}}}
 r[19669]={trainers={131},trainerOffers={{sources={131},skill=275,cost=10000}}}
 r[20201]={trainers={131},trainerOffers={{sources={131},skill=275,cost=10000}}}
-r[20872]={vendors={687},vendorOffers={{source=687,item=17049,price=90000,stock=1,reputation=59,standing=6}}}
-r[20873]={vendors={687},vendorOffers={{source=687,item=17053,price=200000,reputation=59,standing=7}}}
-r[20874]={vendors={687},vendorOffers={{source=687,item=17051,price=70000,stock=1,reputation=59,standing=5}}}
-r[20876]={vendors={687},vendorOffers={{source=687,item=17052,price=180000,reputation=59,standing=7}}}
-r[20890]={vendors={687},vendorOffers={{source=687,item=17059,price=220000,stock=1,reputation=59,standing=6}}}
-r[20897]={vendors={687},vendorOffers={{source=687,item=17060,price=220000,stock=1,reputation=59,standing=6}}}
+r[20872]={vendors={666},vendorOffers={{source=666,item=17049,price=90000,stock=1,reputation=59,standing=6}}}
+r[20873]={vendors={666},vendorOffers={{source=666,item=17053,price=200000,reputation=59,standing=7}}}
+r[20874]={vendors={666},vendorOffers={{source=666,item=17051,price=70000,stock=1,reputation=59,standing=5}}}
+r[20876]={vendors={666},vendorOffers={{source=666,item=17052,price=180000,reputation=59,standing=7}}}
+r[20890]={vendors={666},vendorOffers={{source=666,item=17059,price=220000,stock=1,reputation=59,standing=6}}}
+r[20897]={vendors={666},vendorOffers={{source=666,item=17060,price=220000,stock=1,reputation=59,standing=6}}}
 end fill() end
 do local function fill()
-r[21161]={quests={{name="A Binding Contract",level=60,alternatives={{areas={1584},startItems={693},ends={687},id=7604,item=18592}}}}}
-r[21913]={drops={{category="specific",sources={694},levels={21,22}},{category="container",sources={695}}}}
-r[22757]={drops={{category="boss",area=2717,instance=409,sources={701,702,703,704,705,706,707},levels={63,63}}}}
+r[21161]={quests={{name="A Binding Contract",level=60,alternatives={{areas={1584},startItems={672},ends={666},id=7604,item=18592}}}}}
+r[21913]={drops={{category="specific",sources={673},levels={21,22}},{category="container",sources={674}}}}
+r[22757]={drops={{category="boss",area=2717,instance=409,sources={680,681,682,683,684,685,686},levels={63,63}}}}
 r[23628]={vendors={94},vendorOffers={{source=94,item=19202,price=22000,reputation=576,standing=6}}}
 r[23629]={vendors={94},vendorOffers={{source=94,item=19204,price=40000,reputation=576,standing=7}}}
-r[23632]={vendors={548,549,550},vendorOffers={{source=548,item=19203,price=22000,reputation=529,standing=6},{source=549,item=19203,price=22000,reputation=529,standing=6},{source=550,item=19203,price=22000,reputation=529,standing=6}}}
-r[23633]={vendors={548,549,550},vendorOffers={{source=548,item=19205,price=40000,reputation=529,standing=7},{source=549,item=19205,price=40000,reputation=529,standing=7},{source=550,item=19205,price=40000,reputation=529,standing=7}}}
-r[23636]={vendors={687},vendorOffers={{source=687,item=19206,price=60000,stock=1,reputation=59,standing=6}}}
-r[23637]={vendors={687},vendorOffers={{source=687,item=19207,price=80000,reputation=59,standing=7}}}
-r[23638]={vendors={687},vendorOffers={{source=687,item=19208,price=70000,reputation=59,standing=7}}}
-r[23639]={vendors={687},vendorOffers={{source=687,item=19209,price=70000,reputation=59,standing=7}}}
-r[23650]={vendors={687},vendorOffers={{source=687,item=19210,price=120000,reputation=59,standing=8}}}
-r[23652]={vendors={687},vendorOffers={{source=687,item=19211,price=120000,reputation=59,standing=8}}}
-r[23653]={vendors={687},vendorOffers={{source=687,item=19212,price=120000,reputation=59,standing=8}}}
-r[24136]={vendors={727},vendorOffers={{source=727,item=19776,price=50000,reputation=270,standing=7}}}
-r[24137]={vendors={727},vendorOffers={{source=727,item=19777,price=50000,reputation=270,standing=6}}}
-r[24138]={vendors={727},vendorOffers={{source=727,item=19778,price=50000,reputation=270,standing=5}}}
-r[24139]={vendors={727},vendorOffers={{source=727,item=19779,price=50000,reputation=270,standing=7}}}
-r[24140]={vendors={727},vendorOffers={{source=727,item=19780,price=50000,reputation=270,standing=6}}}
-r[24141]={vendors={727},vendorOffers={{source=727,item=19781,price=50000,reputation=270,standing=5}}}
-r[24399]={vendors={687},vendorOffers={{source=687,item=20040,price=80000,reputation=59,standing=8}}}
-r[24912]={drops={{category="container",sources={733}}}}
-r[24913]={drops={{category="container",sources={733}}}}
-r[24914]={drops={{category="container",sources={733}}}}
-r[27585]={vendors={769},vendorOffers={{source=769,item=22209,price=50000,reputation=609,standing=5}}}
-r[27586]={vendors={770},vendorOffers={{source=770,item=22219,price=50000,reputation=609,standing=7}}}
-r[27587]={drops={{category="boss",area=3428,instance=531,sources={741},levels={63,63}}}}
-r[27588]={vendors={769},vendorOffers={{source=769,item=22214,price=50000,reputation=609,standing=6}}}
-r[27589]={drops={{category="boss",area=3429,instance=509,sources={737},levels={63,63}}}}
-r[27590]={vendors={770},vendorOffers={{source=770,item=22221,price=80000,reputation=609,standing=8}}}
+r[23632]={vendors={536,537,538},vendorOffers={{source=536,item=19203,price=22000,reputation=529,standing=6},{source=537,item=19203,price=22000,reputation=529,standing=6},{source=538,item=19203,price=22000,reputation=529,standing=6}}}
+r[23633]={vendors={536,537,538},vendorOffers={{source=536,item=19205,price=40000,reputation=529,standing=7},{source=537,item=19205,price=40000,reputation=529,standing=7},{source=538,item=19205,price=40000,reputation=529,standing=7}}}
+r[23636]={vendors={666},vendorOffers={{source=666,item=19206,price=60000,stock=1,reputation=59,standing=6}}}
+r[23637]={vendors={666},vendorOffers={{source=666,item=19207,price=80000,reputation=59,standing=7}}}
+r[23638]={vendors={666},vendorOffers={{source=666,item=19208,price=70000,reputation=59,standing=7}}}
+r[23639]={vendors={666},vendorOffers={{source=666,item=19209,price=70000,reputation=59,standing=7}}}
+r[23650]={vendors={666},vendorOffers={{source=666,item=19210,price=120000,reputation=59,standing=8}}}
+r[23652]={vendors={666},vendorOffers={{source=666,item=19211,price=120000,reputation=59,standing=8}}}
+r[23653]={vendors={666},vendorOffers={{source=666,item=19212,price=120000,reputation=59,standing=8}}}
+r[24136]={vendors={706},vendorOffers={{source=706,item=19776,price=50000,reputation=270,standing=7}}}
+r[24137]={vendors={706},vendorOffers={{source=706,item=19777,price=50000,reputation=270,standing=6}}}
+r[24138]={vendors={706},vendorOffers={{source=706,item=19778,price=50000,reputation=270,standing=5}}}
+r[24139]={vendors={706},vendorOffers={{source=706,item=19779,price=50000,reputation=270,standing=7}}}
+r[24140]={vendors={706},vendorOffers={{source=706,item=19780,price=50000,reputation=270,standing=6}}}
+r[24141]={vendors={706},vendorOffers={{source=706,item=19781,price=50000,reputation=270,standing=5}}}
+r[24399]={vendors={666},vendorOffers={{source=666,item=20040,price=80000,reputation=59,standing=8}}}
+r[24912]={drops={{category="container",sources={712}}}}
+r[24913]={drops={{category="container",sources={712}}}}
+r[24914]={drops={{category="container",sources={712}}}}
+r[27585]={vendors={749},vendorOffers={{source=749,item=22209,price=50000,reputation=609,standing=5}}}
+r[27586]={vendors={750},vendorOffers={{source=750,item=22219,price=50000,reputation=609,standing=7}}}
+r[27587]={drops={{category="boss",area=3428,instance=531,sources={721},levels={63,63}}}}
+r[27588]={vendors={749},vendorOffers={{source=749,item=22214,price=50000,reputation=609,standing=6}}}
+r[27589]={drops={{category="boss",area=3429,instance=509,sources={716},levels={63,63}}}}
+r[27590]={vendors={750},vendorOffers={{source=750,item=22221,price=80000,reputation=609,standing=8}}}
 r[27829]={drops={{category="world",levels={55,63}}}}
 r[27830]={drops={{category="world",levels={60,63}}}}
 r[27832]={drops={{category="world",levels={60,63}}}}
-r[28242]={trainers={773},trainerOffers={{sources={773},mechanism="gossip",reputation=529,standing=8}}}
-r[28243]={trainers={773},trainerOffers={{sources={773},mechanism="gossip"}}}
-r[28244]={trainers={773},trainerOffers={{sources={773},mechanism="gossip"}}}
-r[28461]={vendors={769},vendorOffers={{source=769,item=22766,price=50000,reputation=609,standing=7}}}
-r[28462]={vendors={769},vendorOffers={{source=769,item=22767,price=50000,reputation=609,standing=6}}}
-r[28463]={vendors={769},vendorOffers={{source=769,item=22768,price=50000,reputation=609,standing=5}}}
+r[28242]={trainers={753},trainerOffers={{sources={753},mechanism="gossip",reputation=529,standing=8}}}
+r[28243]={trainers={753},trainerOffers={{sources={753},mechanism="gossip"}}}
+r[28244]={trainers={753},trainerOffers={{sources={753},mechanism="gossip"}}}
+r[28461]={vendors={749},vendorOffers={{source=749,item=22766,price=50000,reputation=609,standing=7}}}
+r[28462]={vendors={749},vendorOffers={{source=749,item=22767,price=50000,reputation=609,standing=6}}}
+r[28463]={vendors={749},vendorOffers={{source=749,item=22768,price=50000,reputation=609,standing=5}}}
 end fill() end

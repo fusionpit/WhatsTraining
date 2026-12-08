@@ -13,7 +13,7 @@ r[10098]={trainers={133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,
 r[10248]={trainers={133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151},trainerOffers={{sources={133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151},skill=200,cost=50000}}}
 r[14891]={trainers={568},trainerOffers={{sources={568},mechanism="gossip",requiredQuest=4083,skillLine=186,skill=230}}}
 r[16153]={trainers={133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151},trainerOffers={{sources={133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151},skill=250,cost=20000}}}
-r[22967]={trainers={801},trainerOffers={{sources={801},mechanism="mind_control"}}}
+r[22967]={trainers={764},trainerOffers={{sources={764},mechanism="mind_control"}}}
 r[29354]={trainers={149,150,151},trainerOffers={{sources={149,150,151},skill=275,cost=100000}}}
 r[29356]={trainers={149,150,151},trainerOffers={{sources={149,150,151},skill=300,cost=40000}}}
 r[29358]={trainers={149,150,151},trainerOffers={{sources={149,150,151},skill=325,cost=40000}}}

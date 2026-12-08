@@ -235,8 +235,6 @@ local function drops(facts)
         local method = drop.method and L["RECIPE_SOURCE_DROP_" .. drop.method:upper()]
         local label = method
             or L[category == "drop" and "DROP" or "RECIPE_SOURCE_DROP_" .. category:upper()] or category
-        local proposed = drop.proposed or drop.review
-        if proposed then label = string.format(L.RECIPE_SOURCE_DROP_PROPOSED, label) end
         local area = areaName(drop.area)
         local instance = drop.instance and GetRealZoneText and GetRealZoneText(drop.instance)
         if instance == area then instance = nil end
@@ -250,7 +248,7 @@ local function drops(facts)
             nodes[#nodes + 1] = entry(label, summary, "text", sources)
         else
             for _, node in ipairs(sources) do
-                if method or proposed or category ~= "specific" then
+                if method or category ~= "specific" then
                     node.detail = detailJoin(label, node.detail or summary)
                     node.kind = "entry"
                 end

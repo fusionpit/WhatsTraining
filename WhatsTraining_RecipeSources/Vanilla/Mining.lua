@@ -13,5 +13,5 @@ r[10098]={trainers={114,115,116,117,118,119,120,121,122,123,124,125,126},trainer
 r[10248]={trainers={114,115,116,117,118,119,120,121,122,123,124,125,126},trainerOffers={{sources={114,115,116,117,118,119,120,121,122,123,124,125,126},skill=200,cost=50000}}}
 r[14891]={trainers={505},trainerOffers={{sources={505},mechanism="gossip",requiredQuest=4083,skillLine=186,skill=230}}}
 r[16153]={trainers={114,115,116,117,118,119,120,121,122,123,124,125,126},trainerOffers={{sources={114,115,116,117,118,119,120,121,122,123,124,125,126},skill=250,cost=18000}}}
-r[22967]={trainers={716},trainerOffers={{sources={716},mechanism="mind_control"}}}
+r[22967]={trainers={695},trainerOffers={{sources={695},mechanism="mind_control"}}}
 end fill() end

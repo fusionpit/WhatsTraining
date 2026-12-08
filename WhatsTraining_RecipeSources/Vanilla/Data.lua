@@ -527,266 +527,246 @@ s[514]={kind="npc",id=8920,name="Weapon Technician",places={{area=1585}}}
 s[515]={kind="object",id=173232,name="Blacksmithing Plans",places={{area=1585}}}
 s[516]={kind="npc",id=9554,name="Hammered Patron",places={{area=1585}}}
 s[517]={kind="npc",id=10043,name="Ribbly's Crony",places={{area=1585}}}
-s[518]={kind="npc",id=8891,name="Anvilrage Guardsman",places={{area=1585}}}
-s[519]={kind="npc",id=8892,name="Anvilrage Footman",places={{area=1585}}}
-s[520]={kind="npc",id=8894,name="Anvilrage Medic",places={{area=1585}}}
-s[521]={kind="npc",id=8895,name="Anvilrage Officer",places={{area=1585}}}
-s[522]={kind="npc",id=8896,name="Shadowforge Peasant",places={{area=1585}}}
-s[523]={kind="npc",id=8909,name="Fireguard",places={{area=1585}}}
-s[524]={kind="npc",id=8912,name="Twilight's Hammer Torturer",places={{area=1585}}}
-s[525]={kind="npc",id=8913,name="Twilight Emissary",places={{area=1585}}}
-s[526]={kind="npc",id=8889,name="Anvilrage Overseer",places={{area=1585}}}
-s[527]={kind="npc",id=8890,name="Anvilrage Warden",places={{area=1585}}}
-s[528]={kind="npc",id=9438,name="Dark Keeper Bethek"}
-s[529]={kind="npc",id=9445,name="Dark Guard"}
-s[530]={kind="object",id=173234,name="Blacksmithing Plans",places={{area=1585}}}
-s[531]={kind="npc",id=9543,name="Ribbly Screwspigot",places={{area=1585}}}
-s[532]={kind="npc",id=9025,name="Lord Roccor",places={{area=1585}}}
-s[533]={kind="container",id=11422,name="Goblin Engineer's Renewal Gift"}
-s[534]={kind="npc",id=6229,name="Crowd Pummeler 9-60",places={{area=721}}}
-s[535]={kind="container",id=11423,name="Gnome Engineer's Renewal Gift"}
-s[536]={kind="npc",id=734,name="Corporal Bluth",side="Alliance",places={{area=33,map=1434,pins={37.96,2.99}}}}
-s[537]={kind="npc",id=4879,name="Ogg'marr",side="Horde",places={{area=15,map=1445,pins={36.7,30.97}}}}
-s[538]={kind="npc",id=7947,name="Vivianna",side="Alliance",places={{area=357,map=1444,pins={31.3,43.46}}}}
-s[539]={kind="npc",id=8145,name="Sheendra Tallgrass",side="Horde",places={{area=357,map=1444,pins={74.49,42.73}}}}
-s[540]={kind="npc",id=8150,name="Janet Hommers",side="Alliance",places={{area=405,map=1443,pins={66.19,6.57}}}}
-s[541]={kind="npc",id=1149,name="Uthok",side="Horde",places={{area=33,map=1434,pins={31.55,27.95}}}}
-s[542]={kind="npc",id=2803,name="Malygen",side="Alliance",places={{area=361,map=1448,pins={62.32,25.64}}}}
-s[543]={kind="npc",id=2806,name="Bale",side="Horde",places={{area=361,map=1448,pins={34.75,53.23}}}}
-s[544]={kind="npc",id=11187,name="Himmik",places={{area=618,map=1452,pins={61.33,39.16}}}}
-s[545]={kind="npc",id=2118,name="Abigail Shiel",side="Horde",places={{area=85,map=1420,pins={61.03,52.37}}}}
-s[546]={kind="npc",id=14567,name="Derotain Mudsipper",places={{area=440,map=1446,pins={51.38,28.67}}}}
-s[547]={kind="npc",id=10637,name="Malyfous Darkhammer",places={{area=618,map=1452,pins={60.99,38.78}}}}
-s[548]={kind="npc",id=10856,name="Argent Quartermaster Hasana",places={{area=85,map=1420,pins={83.26,68.14}}}}
-s[549]={kind="npc",id=10857,name="Argent Quartermaster Lightspark",places={{area=28,map=1422,pins={42.84,83.72}}}}
-s[550]={kind="npc",id=11536,name="Quartermaster Miranda Breechlock",places={{area=139,map=1423,pins={81.62,60.0}}}}
-s[551]={kind="npc",id=4366,name="Strashaz Serpent Guard",places={{area=15,map=1445,cells={35,54,55},areaWaypoints={0.775,0.1875}}}}
-s[552]={kind="npc",id=1836,name="Scarlet Cavalier",places={{area=28,map=1422,cells={28,48},areaWaypoints={0.425,0.1125}}}}
-s[553]={kind="npc",id=10918,name="Lorax",places={{area=618,map=1452,pins={63.79,73.76}}}}
-s[554]={kind="npc",id=4364,name="Strashaz Warrior",places={{area=15,map=1445,cells={35,54,55},areaWaypoints={0.775,0.1875}}}}
-s[555]={kind="npc",id=4368,name="Strashaz Myrmidon",places={{area=15,map=1445,cells={55},areaWaypoints={0.775,0.1875}}}}
-s[556]={kind="npc",id=16072,name="Tidelord Rrurgaz",places={{area=15,map=1445,pins={76.48,19.47}}}}
-s[557]={kind="npc",id=1885,name="Scarlet Smith",places={{area=28,map=1422,pins={44.36,13.54}}}}
-s[558]={kind="item",id=18771,name="Enchanted Thorium Platemail"}
-s[559]={kind="npc",id=14368,name="Lorekeeper Lydros",places={{area=2557}}}
-s[560]={kind="item",id=18770,name="Enchanted Thorium Platemail"}
-s[561]={kind="item",id=18769,name="Enchanted Thorium Platemail"}
-s[562]={kind="npc",id=11192,name="Kilram",places={{area=618,map=1452,pins={61.3,37.07}}}}
-s[563]={kind="npc",id=11191,name="Lilith the Lithe",places={{area=618,map=1452,pins={61.33,37.13}}}}
-s[564]={kind="npc",id=11193,name="Seril Scourgebane",places={{area=618,map=1452,pins={61.33,37.19}}}}
-s[565]={kind="npc",id=10390,name="Skeletal Guardian",places={{area=2017}}}
-s[566]={kind="npc",id=10391,name="Skeletal Berserker",places={{area=2017}}}
-s[567]={kind="npc",id=10421,name="Crimson Defender",places={{area=2017}}}
-s[568]={kind="npc",id=10422,name="Crimson Sorcerer",places={{area=2017}}}
-s[569]={kind="npc",id=10423,name="Crimson Priest",places={{area=2017}}}
-s[570]={kind="npc",id=10424,name="Crimson Gallant",places={{area=2017}}}
-s[571]={kind="object",id=176325,name="Blacksmithing Plans",places={{area=2017}}}
-s[572]={kind="npc",id=10119,name="Volchan",places={{area=46,map=1428,pins={74.3,37.82}}}}
-s[573]={kind="npc",id=10398,name="Thuzadin Shadowcaster",places={{area=2017}}}
-s[574]={kind="npc",id=10399,name="Thuzadin Acolyte",places={{area=2017}}}
-s[575]={kind="npc",id=10400,name="Thuzadin Necromancer",places={{area=2017}}}
-s[576]={kind="npc",id=10406,name="Ghoul Ravener",places={{area=2017}}}
-s[577]={kind="npc",id=10407,name="Fleshflayer Ghoul",places={{area=2017}}}
-s[578]={kind="npc",id=10408,name="Rockwing Gargoyle",places={{area=2017}}}
-s[579]={kind="npc",id=10409,name="Rockwing Screecher",places={{area=2017}}}
-s[580]={kind="npc",id=10412,name="Crypt Crawler",places={{area=2017}}}
-s[581]={kind="npc",id=10413,name="Crypt Beast",places={{area=2017}}}
-s[582]={kind="npc",id=10463,name="Shrieking Banshee",places={{area=2017}}}
-s[583]={kind="npc",id=10464,name="Wailing Banshee",places={{area=2017}}}
-s[584]={kind="object",id=176327,name="Blacksmithing Plans",places={{area=2017}}}
-s[585]={kind="npc",id=10438,name="Maleki the Pallid",places={{area=2017}}}
-s[586]={kind="npc",id=10899,name="Goraluk Anvilcrack",places={{area=1583}}}
-s[587]={kind="npc",id=9736,name="Quartermaster Zigris",places={{area=1583}}}
-s[588]={kind="npc",id=1844,name="Foreman Marcrid",places={{area=28,map=1422,pins={49.04,32.73}}}}
-s[589]={kind="npc",id=9596,name="Bannok Grimaxe",places={{area=1583}}}
-s[590]={kind="npc",id=10997,name="Cannon Master Willey",places={{area=2017}}}
-s[591]={kind="npc",id=7027,name="Blackrock Slayer",places={{area=46,map=1428,cells={87,88,147,148,149,150,151},areaWaypoints={0.375,0.3375,0.475,0.5625}}}}
-s[592]={kind="npc",id=9449,name="Scarlet Cleric",places={{area=139,map=1423,cells={195,215,216,217,233,235,236},areaWaypoints={0.825,0.7875,0.675,0.8625}}}}
-s[593]={kind="npc",id=9450,name="Scarlet Curate",places={{area=139,map=1423,cells={217,236,237},areaWaypoints={0.875,0.8625}}}}
-s[594]={kind="npc",id=9451,name="Scarlet Archmage",places={{area=139,map=1423,cells={217,237},areaWaypoints={0.875,0.7875}}}}
-s[595]={kind="npc",id=9452,name="Scarlet Enchanter",places={{area=139,map=1423,pins={85.53,75.44},cells={196,215,216,233,235,236},areaWaypoints={0.825,0.7875,0.675,0.8625}}}}
-s[596]={kind="npc",id=15162,name="Scarlet Inquisitor",places={{area=139,map=1423,pins={80.55,85.59,80.73,85.19}}}}
-s[597]={kind="npc",id=11188,name="Evie Whirlbrew",places={{area=618,map=1452,pins={60.75,37.78}}}}
-s[598]={kind="container",id=15699,name="Small Brown-wrapped Package"}
-s[599]={kind="npc",id=9499,name="Plugger Spazzring",places={{area=1585}}}
-s[600]={kind="npc",id=6201,name="Legashi Rogue",places={{area=16,map=1447,cells={50,53,72},areaWaypoints={0.525,0.1875,0.675,0.1875,0.625,0.2625}}}}
+s[518]={kind="object",id=173234,name="Blacksmithing Plans",places={{area=1585}}}
+s[519]={kind="npc",id=9543,name="Ribbly Screwspigot",places={{area=1585}}}
+s[520]={kind="npc",id=9025,name="Lord Roccor",places={{area=1585}}}
+s[521]={kind="container",id=11422,name="Goblin Engineer's Renewal Gift"}
+s[522]={kind="npc",id=6229,name="Crowd Pummeler 9-60",places={{area=721}}}
+s[523]={kind="container",id=11423,name="Gnome Engineer's Renewal Gift"}
+s[524]={kind="npc",id=734,name="Corporal Bluth",side="Alliance",places={{area=33,map=1434,pins={37.96,2.99}}}}
+s[525]={kind="npc",id=4879,name="Ogg'marr",side="Horde",places={{area=15,map=1445,pins={36.7,30.97}}}}
+s[526]={kind="npc",id=7947,name="Vivianna",side="Alliance",places={{area=357,map=1444,pins={31.3,43.46}}}}
+s[527]={kind="npc",id=8145,name="Sheendra Tallgrass",side="Horde",places={{area=357,map=1444,pins={74.49,42.73}}}}
+s[528]={kind="npc",id=8150,name="Janet Hommers",side="Alliance",places={{area=405,map=1443,pins={66.19,6.57}}}}
+s[529]={kind="npc",id=1149,name="Uthok",side="Horde",places={{area=33,map=1434,pins={31.55,27.95}}}}
+s[530]={kind="npc",id=2803,name="Malygen",side="Alliance",places={{area=361,map=1448,pins={62.32,25.64}}}}
+s[531]={kind="npc",id=2806,name="Bale",side="Horde",places={{area=361,map=1448,pins={34.75,53.23}}}}
+s[532]={kind="npc",id=11187,name="Himmik",places={{area=618,map=1452,pins={61.33,39.16}}}}
+s[533]={kind="npc",id=2118,name="Abigail Shiel",side="Horde",places={{area=85,map=1420,pins={61.03,52.37}}}}
+s[534]={kind="npc",id=14567,name="Derotain Mudsipper",places={{area=440,map=1446,pins={51.38,28.67}}}}
+s[535]={kind="npc",id=10637,name="Malyfous Darkhammer",places={{area=618,map=1452,pins={60.99,38.78}}}}
+s[536]={kind="npc",id=10856,name="Argent Quartermaster Hasana",places={{area=85,map=1420,pins={83.26,68.14}}}}
+s[537]={kind="npc",id=10857,name="Argent Quartermaster Lightspark",places={{area=28,map=1422,pins={42.84,83.72}}}}
+s[538]={kind="npc",id=11536,name="Quartermaster Miranda Breechlock",places={{area=139,map=1423,pins={81.62,60.0}}}}
+s[539]={kind="npc",id=4366,name="Strashaz Serpent Guard",places={{area=15,map=1445,cells={35,54,55},areaWaypoints={0.775,0.1875}}}}
+s[540]={kind="npc",id=1836,name="Scarlet Cavalier",places={{area=28,map=1422,cells={28,48},areaWaypoints={0.425,0.1125}}}}
+s[541]={kind="npc",id=10918,name="Lorax",places={{area=618,map=1452,pins={63.79,73.76}}}}
+s[542]={kind="npc",id=4364,name="Strashaz Warrior",places={{area=15,map=1445,cells={35,54,55},areaWaypoints={0.775,0.1875}}}}
+s[543]={kind="npc",id=4368,name="Strashaz Myrmidon",places={{area=15,map=1445,cells={55},areaWaypoints={0.775,0.1875}}}}
+s[544]={kind="npc",id=16072,name="Tidelord Rrurgaz",places={{area=15,map=1445,pins={76.48,19.47}}}}
+s[545]={kind="npc",id=1885,name="Scarlet Smith",places={{area=28,map=1422,pins={44.36,13.54}}}}
+s[546]={kind="item",id=18771,name="Enchanted Thorium Platemail"}
+s[547]={kind="npc",id=14368,name="Lorekeeper Lydros",places={{area=2557}}}
+s[548]={kind="item",id=18770,name="Enchanted Thorium Platemail"}
+s[549]={kind="item",id=18769,name="Enchanted Thorium Platemail"}
+s[550]={kind="npc",id=11192,name="Kilram",places={{area=618,map=1452,pins={61.3,37.07}}}}
+s[551]={kind="npc",id=11191,name="Lilith the Lithe",places={{area=618,map=1452,pins={61.33,37.13}}}}
+s[552]={kind="npc",id=11193,name="Seril Scourgebane",places={{area=618,map=1452,pins={61.33,37.19}}}}
+s[553]={kind="npc",id=10390,name="Skeletal Guardian",places={{area=2017}}}
+s[554]={kind="npc",id=10391,name="Skeletal Berserker",places={{area=2017}}}
+s[555]={kind="npc",id=10421,name="Crimson Defender",places={{area=2017}}}
+s[556]={kind="npc",id=10422,name="Crimson Sorcerer",places={{area=2017}}}
+s[557]={kind="npc",id=10423,name="Crimson Priest",places={{area=2017}}}
+s[558]={kind="npc",id=10424,name="Crimson Gallant",places={{area=2017}}}
+s[559]={kind="object",id=176325,name="Blacksmithing Plans",places={{area=2017}}}
+s[560]={kind="npc",id=10119,name="Volchan",places={{area=46,map=1428,pins={74.3,37.82}}}}
+s[561]={kind="object",id=176327,name="Blacksmithing Plans",places={{area=2017}}}
+s[562]={kind="npc",id=10438,name="Maleki the Pallid",places={{area=2017}}}
+s[563]={kind="npc",id=10899,name="Goraluk Anvilcrack",places={{area=1583}}}
+s[564]={kind="npc",id=9736,name="Quartermaster Zigris",places={{area=1583}}}
+s[565]={kind="npc",id=1844,name="Foreman Marcrid",places={{area=28,map=1422,pins={49.04,32.73}}}}
+s[566]={kind="npc",id=9596,name="Bannok Grimaxe",places={{area=1583}}}
+s[567]={kind="npc",id=10997,name="Cannon Master Willey",places={{area=2017}}}
+s[568]={kind="npc",id=7027,name="Blackrock Slayer",places={{area=46,map=1428,cells={87,88,147,148,149,150,151},areaWaypoints={0.375,0.3375,0.475,0.5625}}}}
+s[569]={kind="npc",id=9449,name="Scarlet Cleric",places={{area=139,map=1423,cells={195,215,216,217,233,235,236},areaWaypoints={0.825,0.7875,0.675,0.8625}}}}
+s[570]={kind="npc",id=9450,name="Scarlet Curate",places={{area=139,map=1423,cells={217,236,237},areaWaypoints={0.875,0.8625}}}}
+s[571]={kind="npc",id=9451,name="Scarlet Archmage",places={{area=139,map=1423,cells={217,237},areaWaypoints={0.875,0.7875}}}}
+s[572]={kind="npc",id=9452,name="Scarlet Enchanter",places={{area=139,map=1423,pins={85.53,75.44},cells={196,215,216,233,235,236},areaWaypoints={0.825,0.7875,0.675,0.8625}}}}
+s[573]={kind="npc",id=15162,name="Scarlet Inquisitor",places={{area=139,map=1423,pins={80.55,85.59,80.73,85.19}}}}
+s[574]={kind="npc",id=11188,name="Evie Whirlbrew",places={{area=618,map=1452,pins={60.75,37.78}}}}
+s[575]={kind="container",id=15699,name="Small Brown-wrapped Package"}
+s[576]={kind="npc",id=9499,name="Plugger Spazzring",places={{area=1585}}}
+s[577]={kind="npc",id=6201,name="Legashi Rogue",places={{area=16,map=1447,cells={50,53,72},areaWaypoints={0.525,0.1875,0.675,0.1875,0.625,0.2625}}}}
+s[578]={kind="npc",id=7106,name="Jadefire Rogue",places={{area=361,map=1448,cells={166,167,187},areaWaypoints={0.375,0.6375}}}}
+s[579]={kind="npc",id=9262,name="Firebrand Invoker",places={{area=1583}}}
+s[580]={kind="npc",id=9264,name="Firebrand Pyromancer",places={{area=1583}}}
+s[581]={kind="npc",id=7428,name="Frostmaul Giant",places={{area=618,map=1452,cells={171,172,191,192,193},areaWaypoints={0.625,0.7125}}}}
+s[582]={kind="npc",id=1812,name="Rotting Behemoth",places={{area=28,map=1422,cells={92,112,113},areaWaypoints={0.625,0.4125}}}}
+s[583]={kind="npc",id=1813,name="Decaying Horror",places={{area=28,map=1422,pins={61.63,36.21,61.98,33.84}}}}
+s[584]={kind="npc",id=7437,name="Cobalt Mageweaver",places={{area=618,map=1452,cells={130,131,150,151},areaWaypoints={0.525,0.4875}}}}
+s[585]={kind="npc",id=8546,name="Dark Adept",places={{area=139,map=1423,cells={93,113,116,117,127,128,136,137,147,148},areaWaypoints={0.675,0.3375,0.825,0.4125,0.375,0.4875}}}}
+s[586]={kind="npc",id=8550,name="Shadowmage",places={{area=139,map=1423,cells={93,113,116,117,127,128,136,137,147,148},areaWaypoints={0.675,0.3375,0.825,0.4125,0.375,0.4875}}}}
+s[587]={kind="npc",id=1853,name="Darkmaster Gandling"}
+s[588]={kind="npc",id=10363,name="General Drakkisath",places={{area=1583}}}
+s[589]={kind="npc",id=10813,name="Balnazzar"}
+s[590]={kind="npc",id=10508,name="Ras Frostwhisper",places={{area=2057}}}
+s[591]={kind="npc",id=10339,name="Gyth"}
+s[592]={kind="npc",id=8137,name="Gikkix",places={{area=440,map=1446,pins={66.64,22.08}}}}
+s[593]={kind="npc",id=12919,name="Nat Pagle",places={{area=15,map=1445,pins={58.61,60.06}}}}
+s[594]={kind="npc",id=8125,name="Dirge Quikcleave",places={{area=440,map=1446,pins={52.63,28.11}}}}
+s[595]={kind="npc",id=11189,name="Qia",places={{area=618,map=1452,pins={61.2,37.21}}}}
+s[596]={kind="npc",id=7940,name="Darnall",places={{area=493,map=1450,pins={51.47,33.25}}}}
+s[597]={kind="npc",id=5861,name="Twilight Fire Guard",places={{area=51,map=1427,cells={64,65,66,83,84,85,102,103,104},areaWaypoints={0.225,0.3375}}}}
+s[598]={kind="npc",id=7864,name="Lingering Highborne",places={{area=16,map=1447,cells={127,128,147,167},areaWaypoints={0.375,0.5625}}}}
+s[599]={kind="npc",id=8538,name="Unseen Servant",places={{area=139,map=1423,cells={171,172,191,192},areaWaypoints={0.575,0.6375}}}}
+s[600]={kind="npc",id=7037,name="Thaurissan Firewalker",places={{area=46,map=1428,cells={92,110,112,113},areaWaypoints={0.625,0.4125,0.525,0.4125}}}}
 end fill() end
 do local function fill()
-s[601]={kind="npc",id=7106,name="Jadefire Rogue",places={{area=361,map=1448,cells={166,167,187},areaWaypoints={0.375,0.6375}}}}
-s[602]={kind="npc",id=9262,name="Firebrand Invoker",places={{area=1583}}}
-s[603]={kind="npc",id=9264,name="Firebrand Pyromancer",places={{area=1583}}}
-s[604]={kind="npc",id=7428,name="Frostmaul Giant",places={{area=618,map=1452,cells={171,172,191,192,193},areaWaypoints={0.625,0.7125}}}}
-s[605]={kind="npc",id=1812,name="Rotting Behemoth",places={{area=28,map=1422,cells={92,112,113},areaWaypoints={0.625,0.4125}}}}
-s[606]={kind="npc",id=1813,name="Decaying Horror",places={{area=28,map=1422,pins={61.63,36.21,61.98,33.84}}}}
-s[607]={kind="npc",id=7437,name="Cobalt Mageweaver",places={{area=618,map=1452,cells={130,131,150,151},areaWaypoints={0.525,0.4875}}}}
-s[608]={kind="npc",id=8546,name="Dark Adept",places={{area=139,map=1423,cells={93,113,116,117,127,128,136,137,147,148},areaWaypoints={0.675,0.3375,0.825,0.4125,0.375,0.4875}}}}
-s[609]={kind="npc",id=8550,name="Shadowmage",places={{area=139,map=1423,cells={93,113,116,117,127,128,136,137,147,148},areaWaypoints={0.675,0.3375,0.825,0.4125,0.375,0.4875}}}}
-s[610]={kind="npc",id=1853,name="Darkmaster Gandling"}
-s[611]={kind="npc",id=10363,name="General Drakkisath",places={{area=1583}}}
-s[612]={kind="npc",id=10813,name="Balnazzar"}
-s[613]={kind="npc",id=10508,name="Ras Frostwhisper",places={{area=2057}}}
-s[614]={kind="npc",id=10339,name="Gyth"}
-s[615]={kind="npc",id=8137,name="Gikkix",places={{area=440,map=1446,pins={66.64,22.08}}}}
-s[616]={kind="npc",id=12919,name="Nat Pagle",places={{area=15,map=1445,pins={58.61,60.06}}}}
-s[617]={kind="npc",id=8125,name="Dirge Quikcleave",places={{area=440,map=1446,pins={52.63,28.11}}}}
-s[618]={kind="npc",id=11189,name="Qia",places={{area=618,map=1452,pins={61.2,37.21}}}}
-s[619]={kind="npc",id=7940,name="Darnall",places={{area=493,map=1450,pins={51.47,33.25}}}}
-s[620]={kind="npc",id=5861,name="Twilight Fire Guard",places={{area=51,map=1427,cells={64,65,66,83,84,85,102,103,104},areaWaypoints={0.225,0.3375}}}}
-s[621]={kind="npc",id=7864,name="Lingering Highborne",places={{area=16,map=1447,cells={127,128,147,167},areaWaypoints={0.375,0.5625}}}}
-s[622]={kind="npc",id=8538,name="Unseen Servant",places={{area=139,map=1423,cells={171,172,191,192},areaWaypoints={0.575,0.6375}}}}
-s[623]={kind="npc",id=7037,name="Thaurissan Firewalker",places={{area=46,map=1428,cells={92,110,112,113},areaWaypoints={0.625,0.4125,0.525,0.4125}}}}
-s[624]={kind="npc",id=12022,name="Lorelae Wintersong",places={{area=493,map=1450,pins={48.24,40.14}}}}
-s[625]={kind="npc",id=8551,name="Dark Summoner",places={{area=139,map=1423,pins={27.05,36.6,32.85,23.81,40.62,38.18,43.47,25.73},cells={191,192},areaWaypoints={0.575,0.7125}}}}
-s[626]={kind="npc",id=9026,name="Overmaster Pyron"}
-s[627]={kind="npc",id=10384,name="Spectral Citizen",places={{area=2017}}}
-s[628]={kind="npc",id=8526,name="Dark Caster",places={{area=139,map=1423,cells={171,172,191},areaWaypoints={0.575,0.6375}}}}
-s[629]={kind="npc",id=12956,name="Zannok Hidepiercer",places={{area=1377,map=1451,pins={82.0,17.74}}}}
-s[630]={kind="npc",id=12942,name="Leonard Porter",side="Alliance",places={{area=28,map=1422,pins={43.08,84.31}}}}
-s[631]={kind="npc",id=12943,name="Werg Thickblade",side="Horde",places={{area=85,map=1420,pins={83.3,69.72}}}}
-s[632]={kind="npc",id=11874,name="Masat T'andr",places={{area=8,map=1435,pins={26.46,31.47}}}}
-s[633]={kind="npc",id=5981,name="Portal Seeker",places={{area=4,map=1419,pins={44.31,33.6,55.25,44.07}}}}
-s[634]={kind="npc",id=6005,name="Shadowsworn Thug",places={{area=4,map=1419,cells={73,92,93,112,132},areaWaypoints={0.625,0.3375}}}}
-s[635]={kind="npc",id=12957,name="Blimo Gadgetspring",places={{area=16,map=1447,pins={45.21,90.85}}}}
-s[636]={kind="npc",id=7035,name="Firegut Brute",places={{area=46,map=1428,cells={95,96,97,115,116,136,137},areaWaypoints={0.825,0.4125}}}}
-s[637]={kind="npc",id=5226,name="Murk Worm",places={{area=1477}}}
-s[638]={kind="npc",id=12958,name="Gigget Zipcoil",places={{area=47,map=1425,pins={34.46,38.59}}}}
-s[639]={kind="npc",id=7025,name="Blackrock Soldier",places={{area=46,map=1428,pins={55.4,54.37,55.6,54.14},cells={128,129,148,149},areaWaypoints={0.425,0.4875}}}}
-s[640]={kind="npc",id=7112,name="Jaedenar Cultist",places={{area=361,map=1448,cells={147,166,167},areaWaypoints={0.375,0.6375}}}}
-s[641]={kind="npc",id=7107,name="Jadefire Trickster",places={{area=361,map=1448,pins={36.67,56.8},cells={28,29,48},areaWaypoints={0.425,0.1125}}}}
-s[642]={kind="npc",id=7440,name="Winterfall Den Watcher",places={{area=618,map=1452,pins={41.6,42.64},cells={86,93},areaWaypoints={0.325,0.3375,0.675,0.3375}}}}
-s[643]={kind="npc",id=9259,name="Firebrand Grunt",places={{area=1583}}}
-s[644]={kind="npc",id=7158,name="Deadwood Shaman",places={{area=361,map=1448,cells={12,32},areaWaypoints={0.625,0.0375}}}}
-s[645]={kind="npc",id=6138,name="Arkkoran Oracle",places={{area=16,map=1447,cells={95,114,115,135},areaWaypoints={0.775,0.4125}}}}
-s[646]={kind="npc",id=13021,name="Warpwood Crusher",places={{area=2557}}}
-s[647]={kind="npc",id=7156,name="Deadwood Den Watcher",places={{area=361,map=1448,cells={12,32},areaWaypoints={0.625,0.0375}}}}
-s[648]={kind="npc",id=11663,name="Flamewaker Healer"}
-s[649]={kind="container",id=5759,name="Thorium Lockbox"}
-s[650]={kind="npc",id=12941,name="Jase Farlane",places={{area=139,map=1423,pins={80.59,57.57}}}}
-s[651]={kind="npc",id=12959,name="Nergal",places={{area=490,map=1449,pins={43.27,7.73}}}}
-s[652]={kind="npc",id=2644,name="Vilebranch Hideskinner",places={{area=47,map=1425,cells={171,172,192,193,212,213},areaWaypoints={0.625,0.7125}}}}
-s[653]={kind="npc",id=7441,name="Winterfall Totemic",places={{area=618,map=1452,cells={85,86,106,107,108},areaWaypoints={0.325,0.4125}}}}
-s[654]={kind="npc",id=6146,name="Cliff Breaker",places={{area=16,map=1447,cells={34,35,54,55,74,189,209,210,211,212,229,231,232},areaWaypoints={0.725,0.1875,0.525,0.7875}}}}
-s[655]={kind="npc",id=6144,name="Son of Arkkoroc",places={{area=16,map=1447,pins={56.73,42.04,62.04,37.97,59.49,64.66},cells={131,150,151,170},areaWaypoints={0.525,0.5625}}}}
-s[656]={kind="npc",id=14392,name="Overlord Runthak",places={{area=1637,map=1454,pins={51.71,75.46}}}}
-s[657]={kind="npc",id=14394,name="Major Mattingly",places={{area=1519,map=1453,pins={61.37,78.93}}}}
-s[658]={kind="npc",id=6556,name="Muculent Ooze",places={{area=490,map=1449,pins={72.57,39.46,74.32,35.48,72.63,68.11,74.29,54.81},cells={72,73,74,92,93,111,112},areaWaypoints={0.625,0.3375}}}}
-s[659]={kind="npc",id=6557,name="Primal Ooze",places={{area=490,map=1449,pins={38.52,17.34,51.82,17.85,57.54,82.97,61.49,60.48},cells={69,90,131,132,151,168,169,170,171,188,189,191},areaWaypoints={0.475,0.2625,0.525,0.3375,0.525,0.6375}}}}
-s[660]={kind="npc",id=6559,name="Glutinous Ooze",places={{area=490,map=1449,pins={38.59,21.24},cells={66,85,86,87,104,106,107,108,125,126,127,128,147,148,165,166,167,168,186,187,206,207},areaWaypoints={0.375,0.5625,0.225,0.4125}}}}
-s[661]={kind="npc",id=9477,name="Cloned Ooze"}
-s[662]={kind="npc",id=10499,name="Spectral Researcher",places={{area=2057}}}
-s[663]={kind="npc",id=7029,name="Blackrock Battlemaster",places={{area=46,map=1428,cells={87,88},areaWaypoints={0.375,0.3375}}}}
-s[664]={kind="npc",id=9260,name="Firebrand Legionnaire",places={{area=1583}}}
-s[665]={kind="npc",id=11582,name="Scholomance Dark Summoner",places={{area=2057}}}
-s[666]={kind="npc",id=10425,name="Crimson Battle Mage",places={{area=2017}}}
-s[667]={kind="npc",id=7438,name="Winterfall Ursa",places={{area=618,map=1452,cells={93,113},areaWaypoints={0.675,0.3375}}}}
-s[668]={kind="npc",id=8903,name="Anvilrage Captain",places={{area=1585}}}
-s[669]={kind="npc",id=3413,name="Sovik",side="Horde",places={{area=1637,map=1454,pins={75.49,25.36}}}}
-s[670]={kind="npc",id=6195,name="Spitelash Siren",places={{area=16,map=1447,cells={108,109,110,127,128,129,146,147,148,149,167,168,169,170},areaWaypoints={0.425,0.5625}}}}
-s[671]={kind="npc",id=11185,name="Xizzer Fizzbolt",places={{area=618,map=1452,pins={60.8,38.6}}}}
-s[672]={kind="npc",id=8897,name="Doomforge Craftsman",places={{area=1585}}}
-s[673]={kind="npc",id=10426,name="Crimson Inquisitor",places={{area=2017}}}
-s[674]={kind="npc",id=8561,name="Mossflayer Shadowhunter",places={{area=139,map=1423,cells={33,34,52,53,54},areaWaypoints={0.675,0.1875}}}}
-s[675]={kind="npc",id=2642,name="Vilebranch Shadowcaster",places={{area=47,map=1425,cells={172,192,193},areaWaypoints={0.625,0.7125}}}}
-s[676]={kind="npc",id=7372,name="Deadwind Warlock",places={{area=41,map=1430,pins={60.51,61.69},cells={212,213},areaWaypoints={0.625,0.7875}}}}
-s[677]={kind="npc",id=9198,name="Spirestone Mystic",places={{area=1583}}}
-s[678]={kind="npc",id=5259,name="Atal'ai Witch Doctor",places={{area=1477}}}
-s[679]={kind="npc",id=9447,name="Scarlet Warder",places={{area=139,map=1423,cells={213,215,216,217,233,235,236},areaWaypoints={0.675,0.7875,0.825,0.7875}}}}
-s[680]={kind="npc",id=4561,name="Daniel Bartlett",side="Horde",places={{area=1497,map=1458,pins={64.05,37.37}}}}
-s[681]={kind="npc",id=7524,name="Anguished Highborne",places={{area=618,map=1452,cells={110,111,130},areaWaypoints={0.525,0.4125}}}}
-s[682]={kind="npc",id=10317,name="Blackhand Elite",places={{area=1583}}}
-s[683]={kind="npc",id=9216,name="Spirestone Warlord",places={{area=1583}}}
-s[684]={kind="npc",id=4494,name="Scarlet Spellbinder",places={{area=28,map=1422,cells={70,71,90,91},areaWaypoints={0.525,0.2625}}}}
-s[685]={kind="npc",id=10469,name="Scholomance Adept",places={{area=2057}}}
-s[686]={kind="npc",id=8139,name="Jabbey",places={{area=440,map=1446,pins={67.01,21.99}}}}
-s[687]={kind="npc",id=12944,name="Lokhtos Darkbargainer",places={{area=1585}}}
-s[688]={kind="npc",id=13420,name="Penney Copperpinch",side="Horde",places={{area=1637,map=1454,pins={53.21,65.89}}}}
-s[689]={kind="npc",id=13429,name="Nardstrum Copperpinch",side="Horde",places={{area=1497,map=1458,pins={68.24,38.86}}}}
-s[690]={kind="npc",id=13432,name="Seersa Copperpinch",side="Horde",places={{area=1638,map=1456,pins={39.04,61.07}}}}
-s[691]={kind="npc",id=13433,name="Wulmort Jinglepocket",side="Alliance",places={{area=1537,map=1455,pins={33.7,67.23}}}}
-s[692]={kind="npc",id=13435,name="Khole Jinglepocket",side="Alliance",places={{area=1519,map=1453,pins={55.01,59.26}}}}
-s[693]={kind="item",id=18628,name="Thorium Brotherhood Contract"}
-s[694]={kind="npc",id=445,name="Redridge Alpha",places={{area=44,map=1433,cells={43,45,65},areaWaypoints={0.175,0.1875,0.275,0.1875}}}}
-s[695]={kind="container",id=17726,name="Smokywood Pastures Special Gift"}
-s[696]={kind="npc",id=8598,name="Frenzied Plaguehound",places={{area=139,map=1423,cells={51,63,64,69,70,71,72,73,84,86,88,89,90,91,92,93,106,107,108,109,110,112,113,114,131,132,133},areaWaypoints={0.525,0.3375,0.225,0.2625}}}}
-s[697]={kind="npc",id=7856,name="Southsea Freebooter",places={{area=440,map=1446,cells={114,134,135},areaWaypoints={0.725,0.4875}}}}
-s[698]={kind="npc",id=4782,name="Truk Wildbeard",side="Alliance",places={{area=47,map=1425,pins={14.36,42.31}}}}
-s[699]={kind="npc",id=7733,name="Innkeeper Fizzgrimble",places={{area=440,map=1446,pins={52.51,27.91}}}}
-s[700]={kind="object",id=179552,name="Schematic: Field Repair Bot 74A",places={{area=1585}}}
+s[601]={kind="npc",id=12022,name="Lorelae Wintersong",places={{area=493,map=1450,pins={48.24,40.14}}}}
+s[602]={kind="npc",id=8551,name="Dark Summoner",places={{area=139,map=1423,pins={27.05,36.6,32.85,23.81,40.62,38.18,43.47,25.73},cells={191,192},areaWaypoints={0.575,0.7125}}}}
+s[603]={kind="npc",id=9026,name="Overmaster Pyron"}
+s[604]={kind="npc",id=10384,name="Spectral Citizen",places={{area=2017}}}
+s[605]={kind="npc",id=8526,name="Dark Caster",places={{area=139,map=1423,cells={171,172,191},areaWaypoints={0.575,0.6375}}}}
+s[606]={kind="npc",id=12956,name="Zannok Hidepiercer",places={{area=1377,map=1451,pins={82.0,17.74}}}}
+s[607]={kind="npc",id=12942,name="Leonard Porter",side="Alliance",places={{area=28,map=1422,pins={43.08,84.31}}}}
+s[608]={kind="npc",id=12943,name="Werg Thickblade",side="Horde",places={{area=85,map=1420,pins={83.3,69.72}}}}
+s[609]={kind="npc",id=11874,name="Masat T'andr",places={{area=8,map=1435,pins={26.46,31.47}}}}
+s[610]={kind="npc",id=5981,name="Portal Seeker",places={{area=4,map=1419,pins={44.31,33.6,55.25,44.07}}}}
+s[611]={kind="npc",id=6005,name="Shadowsworn Thug",places={{area=4,map=1419,cells={73,92,93,112,132},areaWaypoints={0.625,0.3375}}}}
+s[612]={kind="npc",id=12957,name="Blimo Gadgetspring",places={{area=16,map=1447,pins={45.21,90.85}}}}
+s[613]={kind="npc",id=7035,name="Firegut Brute",places={{area=46,map=1428,cells={95,96,97,115,116,136,137},areaWaypoints={0.825,0.4125}}}}
+s[614]={kind="npc",id=5226,name="Murk Worm",places={{area=1477}}}
+s[615]={kind="npc",id=12958,name="Gigget Zipcoil",places={{area=47,map=1425,pins={34.46,38.59}}}}
+s[616]={kind="npc",id=7025,name="Blackrock Soldier",places={{area=46,map=1428,pins={55.4,54.37,55.6,54.14},cells={128,129,148,149},areaWaypoints={0.425,0.4875}}}}
+s[617]={kind="npc",id=7112,name="Jaedenar Cultist",places={{area=361,map=1448,cells={147,166,167},areaWaypoints={0.375,0.6375}}}}
+s[618]={kind="npc",id=7107,name="Jadefire Trickster",places={{area=361,map=1448,pins={36.67,56.8},cells={28,29,48},areaWaypoints={0.425,0.1125}}}}
+s[619]={kind="npc",id=7440,name="Winterfall Den Watcher",places={{area=618,map=1452,pins={41.6,42.64},cells={86,93},areaWaypoints={0.325,0.3375,0.675,0.3375}}}}
+s[620]={kind="npc",id=9259,name="Firebrand Grunt",places={{area=1583}}}
+s[621]={kind="npc",id=7158,name="Deadwood Shaman",places={{area=361,map=1448,cells={12,32},areaWaypoints={0.625,0.0375}}}}
+s[622]={kind="npc",id=6138,name="Arkkoran Oracle",places={{area=16,map=1447,cells={95,114,115,135},areaWaypoints={0.775,0.4125}}}}
+s[623]={kind="npc",id=13021,name="Warpwood Crusher",places={{area=2557}}}
+s[624]={kind="npc",id=7156,name="Deadwood Den Watcher",places={{area=361,map=1448,cells={12,32},areaWaypoints={0.625,0.0375}}}}
+s[625]={kind="npc",id=11663,name="Flamewaker Healer"}
+s[626]={kind="container",id=5759,name="Thorium Lockbox"}
+s[627]={kind="npc",id=12941,name="Jase Farlane",places={{area=139,map=1423,pins={80.59,57.57}}}}
+s[628]={kind="npc",id=12959,name="Nergal",places={{area=490,map=1449,pins={43.27,7.73}}}}
+s[629]={kind="npc",id=2644,name="Vilebranch Hideskinner",places={{area=47,map=1425,cells={171,172,192,193,212,213},areaWaypoints={0.625,0.7125}}}}
+s[630]={kind="npc",id=7441,name="Winterfall Totemic",places={{area=618,map=1452,cells={85,86,106,107,108},areaWaypoints={0.325,0.4125}}}}
+s[631]={kind="npc",id=6146,name="Cliff Breaker",places={{area=16,map=1447,cells={34,35,54,55,74,189,209,210,211,212,229,231,232},areaWaypoints={0.725,0.1875,0.525,0.7875}}}}
+s[632]={kind="npc",id=6144,name="Son of Arkkoroc",places={{area=16,map=1447,pins={56.73,42.04,62.04,37.97,59.49,64.66},cells={131,150,151,170},areaWaypoints={0.525,0.5625}}}}
+s[633]={kind="npc",id=10406,name="Ghoul Ravener",places={{area=2017}}}
+s[634]={kind="npc",id=14392,name="Overlord Runthak",places={{area=1637,map=1454,pins={51.71,75.46}}}}
+s[635]={kind="npc",id=14394,name="Major Mattingly",places={{area=1519,map=1453,pins={61.37,78.93}}}}
+s[636]={kind="npc",id=6556,name="Muculent Ooze",places={{area=490,map=1449,pins={72.57,39.46,74.32,35.48,72.63,68.11,74.29,54.81},cells={72,73,74,92,93,111,112},areaWaypoints={0.625,0.3375}}}}
+s[637]={kind="npc",id=6557,name="Primal Ooze",places={{area=490,map=1449,pins={38.52,17.34,51.82,17.85,57.54,82.97,61.49,60.48},cells={69,90,131,132,151,168,169,170,171,188,189,191},areaWaypoints={0.475,0.2625,0.525,0.3375,0.525,0.6375}}}}
+s[638]={kind="npc",id=6559,name="Glutinous Ooze",places={{area=490,map=1449,pins={38.59,21.24},cells={66,85,86,87,104,106,107,108,125,126,127,128,147,148,165,166,167,168,186,187,206,207},areaWaypoints={0.375,0.5625,0.225,0.4125}}}}
+s[639]={kind="npc",id=9477,name="Cloned Ooze"}
+s[640]={kind="npc",id=10499,name="Spectral Researcher",places={{area=2057}}}
+s[641]={kind="npc",id=7029,name="Blackrock Battlemaster",places={{area=46,map=1428,cells={87,88},areaWaypoints={0.375,0.3375}}}}
+s[642]={kind="npc",id=9260,name="Firebrand Legionnaire",places={{area=1583}}}
+s[643]={kind="npc",id=11582,name="Scholomance Dark Summoner",places={{area=2057}}}
+s[644]={kind="npc",id=10425,name="Crimson Battle Mage",places={{area=2017}}}
+s[645]={kind="npc",id=7438,name="Winterfall Ursa",places={{area=618,map=1452,cells={93,113},areaWaypoints={0.675,0.3375}}}}
+s[646]={kind="npc",id=8903,name="Anvilrage Captain",places={{area=1585}}}
+s[647]={kind="npc",id=3413,name="Sovik",side="Horde",places={{area=1637,map=1454,pins={75.49,25.36}}}}
+s[648]={kind="npc",id=6195,name="Spitelash Siren",places={{area=16,map=1447,cells={108,109,110,127,128,129,146,147,148,149,167,168,169,170},areaWaypoints={0.425,0.5625}}}}
+s[649]={kind="npc",id=11185,name="Xizzer Fizzbolt",places={{area=618,map=1452,pins={60.8,38.6}}}}
+s[650]={kind="npc",id=8897,name="Doomforge Craftsman",places={{area=1585}}}
+s[651]={kind="npc",id=10426,name="Crimson Inquisitor",places={{area=2017}}}
+s[652]={kind="npc",id=8561,name="Mossflayer Shadowhunter",places={{area=139,map=1423,cells={33,34,52,53,54},areaWaypoints={0.675,0.1875}}}}
+s[653]={kind="npc",id=2642,name="Vilebranch Shadowcaster",places={{area=47,map=1425,cells={172,192,193},areaWaypoints={0.625,0.7125}}}}
+s[654]={kind="npc",id=7372,name="Deadwind Warlock",places={{area=41,map=1430,pins={60.51,61.69},cells={212,213},areaWaypoints={0.625,0.7875}}}}
+s[655]={kind="npc",id=9198,name="Spirestone Mystic",places={{area=1583}}}
+s[656]={kind="npc",id=5259,name="Atal'ai Witch Doctor",places={{area=1477}}}
+s[657]={kind="npc",id=9447,name="Scarlet Warder",places={{area=139,map=1423,cells={213,215,216,217,233,235,236},areaWaypoints={0.675,0.7875,0.825,0.7875}}}}
+s[658]={kind="npc",id=4561,name="Daniel Bartlett",side="Horde",places={{area=1497,map=1458,pins={64.05,37.37}}}}
+s[659]={kind="npc",id=7524,name="Anguished Highborne",places={{area=618,map=1452,cells={110,111,130},areaWaypoints={0.525,0.4125}}}}
+s[660]={kind="npc",id=10317,name="Blackhand Elite",places={{area=1583}}}
+s[661]={kind="npc",id=9216,name="Spirestone Warlord",places={{area=1583}}}
+s[662]={kind="npc",id=10398,name="Thuzadin Shadowcaster",places={{area=2017}}}
+s[663]={kind="npc",id=4494,name="Scarlet Spellbinder",places={{area=28,map=1422,cells={70,71,90,91},areaWaypoints={0.525,0.2625}}}}
+s[664]={kind="npc",id=10469,name="Scholomance Adept",places={{area=2057}}}
+s[665]={kind="npc",id=8139,name="Jabbey",places={{area=440,map=1446,pins={67.01,21.99}}}}
+s[666]={kind="npc",id=12944,name="Lokhtos Darkbargainer",places={{area=1585}}}
+s[667]={kind="npc",id=13420,name="Penney Copperpinch",side="Horde",places={{area=1637,map=1454,pins={53.21,65.89}}}}
+s[668]={kind="npc",id=13429,name="Nardstrum Copperpinch",side="Horde",places={{area=1497,map=1458,pins={68.24,38.86}}}}
+s[669]={kind="npc",id=13432,name="Seersa Copperpinch",side="Horde",places={{area=1638,map=1456,pins={39.04,61.07}}}}
+s[670]={kind="npc",id=13433,name="Wulmort Jinglepocket",side="Alliance",places={{area=1537,map=1455,pins={33.7,67.23}}}}
+s[671]={kind="npc",id=13435,name="Khole Jinglepocket",side="Alliance",places={{area=1519,map=1453,pins={55.01,59.26}}}}
+s[672]={kind="item",id=18628,name="Thorium Brotherhood Contract"}
+s[673]={kind="npc",id=445,name="Redridge Alpha",places={{area=44,map=1433,cells={43,45,65},areaWaypoints={0.175,0.1875,0.275,0.1875}}}}
+s[674]={kind="container",id=17726,name="Smokywood Pastures Special Gift"}
+s[675]={kind="npc",id=8598,name="Frenzied Plaguehound",places={{area=139,map=1423,cells={51,63,64,69,70,71,72,73,84,86,88,89,90,91,92,93,106,107,108,109,110,112,113,114,131,132,133},areaWaypoints={0.525,0.3375,0.225,0.2625}}}}
+s[676]={kind="npc",id=7856,name="Southsea Freebooter",places={{area=440,map=1446,cells={114,134,135},areaWaypoints={0.725,0.4875}}}}
+s[677]={kind="npc",id=4782,name="Truk Wildbeard",side="Alliance",places={{area=47,map=1425,pins={14.36,42.31}}}}
+s[678]={kind="npc",id=7733,name="Innkeeper Fizzgrimble",places={{area=440,map=1446,pins={52.51,27.91}}}}
+s[679]={kind="object",id=179552,name="Schematic: Field Repair Bot 74A",places={{area=1585}}}
+s[680]={kind="npc",id=11982,name="Magmadar",places={{area=2717}}}
+s[681]={kind="npc",id=11988,name="Golemagg the Incinerator",places={{area=2717}}}
+s[682]={kind="npc",id=12056,name="Baron Geddon",places={{area=2717}}}
+s[683]={kind="npc",id=12057,name="Garr",places={{area=2717}}}
+s[684]={kind="npc",id=12118,name="Lucifron",places={{area=2717}}}
+s[685]={kind="npc",id=12259,name="Gehennas",places={{area=2717}}}
+s[686]={kind="npc",id=12264,name="Shazzrah",places={{area=2717}}}
+s[687]={kind="npc",id=14354,name="Pusillin",places={{area=2557}}}
+s[688]={kind="npc",id=14338,name="Knot Thimblejack",places={{area=2557,map=234,pins={20.7,30.8}}}}
+s[689]={kind="npc",id=11448,name="Gordok Warlock",places={{area=2557}}}
+s[690]={kind="npc",id=11450,name="Gordok Reaver",places={{area=2557}}}
+s[691]={kind="npc",id=417,name="Felhunter"}
+s[692]={kind="object",id=179501,name="Knot Thimblejack's Cache",places={{area=2557}}}
+s[693]={kind="npc",id=14351,name="Gordok Bushwacker"}
+s[694]={kind="npc",id=14371,name="Shen'dralar Provisioner",places={{area=2557,map=234,pins={28.73,68.67}}}}
+s[695]={kind="npc",id=14401,name="Master Elemental Shaper Krixix",places={{area=2677}}}
+s[696]={kind="npc",id=1304,name="Darian Singh",side="Alliance",places={{area=1519,map=1453,pins={29.42,67.83}}}}
+s[697]={kind="npc",id=2838,name="Crazk Sparks",places={{area=33,map=1434,pins={28.36,76.66}}}}
+s[698]={kind="npc",id=8131,name="Blizrik Buckshot",places={{area=440,map=1446,pins={50.74,27.53}}}}
+s[699]={kind="object",id=179564,name="Gordok Tribute",places={{area=2557}}}
+s[700]={kind="npc",id=10264,name="Solakar Flamewreath"}
 end fill() end
 do local function fill()
-s[701]={kind="npc",id=11982,name="Magmadar",places={{area=2717}}}
-s[702]={kind="npc",id=11988,name="Golemagg the Incinerator",places={{area=2717}}}
-s[703]={kind="npc",id=12056,name="Baron Geddon",places={{area=2717}}}
-s[704]={kind="npc",id=12057,name="Garr",places={{area=2717}}}
-s[705]={kind="npc",id=12118,name="Lucifron",places={{area=2717}}}
-s[706]={kind="npc",id=12259,name="Gehennas",places={{area=2717}}}
-s[707]={kind="npc",id=12264,name="Shazzrah",places={{area=2717}}}
-s[708]={kind="npc",id=14354,name="Pusillin",places={{area=2557}}}
-s[709]={kind="npc",id=14338,name="Knot Thimblejack",places={{area=2557,map=234,pins={20.7,30.8}}}}
-s[710]={kind="npc",id=11448,name="Gordok Warlock",places={{area=2557}}}
-s[711]={kind="npc",id=11450,name="Gordok Reaver",places={{area=2557}}}
-s[712]={kind="npc",id=417,name="Felhunter"}
-s[713]={kind="object",id=179501,name="Knot Thimblejack's Cache",places={{area=2557}}}
-s[714]={kind="npc",id=14351,name="Gordok Bushwacker"}
-s[715]={kind="npc",id=14371,name="Shen'dralar Provisioner",places={{area=2557,map=234,pins={28.73,68.67}}}}
-s[716]={kind="npc",id=14401,name="Master Elemental Shaper Krixix",places={{area=2677}}}
-s[717]={kind="npc",id=1304,name="Darian Singh",side="Alliance",places={{area=1519,map=1453,pins={29.42,67.83}}}}
-s[718]={kind="npc",id=2838,name="Crazk Sparks",places={{area=33,map=1434,pins={28.36,76.66}}}}
-s[719]={kind="npc",id=8131,name="Blizrik Buckshot",places={{area=440,map=1446,pins={50.74,27.53}}}}
-s[720]={kind="object",id=179564,name="Gordok Tribute",places={{area=2557}}}
-s[721]={kind="npc",id=10264,name="Solakar Flamewreath"}
-s[722]={kind="npc",id=3366,name="Tamar",side="Horde",places={{area=1637,map=1454,pins={63.05,45.53}}}}
-s[723]={kind="npc",id=5128,name="Bombus Finespindle",side="Alliance",places={{area=1537,map=1455,pins={39.62,34.49}}}}
-s[724]={kind="npc",id=14742,name="Zap Farflinger",places={{area=618,map=1452,pins={61.18,37.6}}}}
-s[725]={kind="npc",id=14743,name="Jhordy Lapforge",places={{area=440,map=1446,pins={52.3,26.89}}}}
-s[726]={kind="npc",id=14637,name="Zorbin Fandazzle",places={{area=357,map=1444,pins={44.81,43.42}}}}
-s[727]={kind="npc",id=14921,name="Rin'wosho the Trader",places={{area=33,map=1434,pins={15.07,16.0}}}}
-s[728]={kind="object",id=180368,name="Tablet of Madness",places={{area=1977}}}
-s[729]={kind="npc",id=15293,name="Aendel Windspear",places={{area=1377,map=1451,pins={62.57,49.79}}}}
-s[730]={kind="object",id=180503,name="Sandy Cookbook",places={{area=1377,map=1451,pins={37.94,45.31}}}}
-s[731]={kind="npc",id=15174,name="Calandrath",places={{area=1377,map=1451,pins={51.89,39.16}}}}
-s[732]={kind="npc",id=11881,name="Twilight Geolord",places={{area=1377,map=1451,cells={84,85,104,107,108,127,128,203,223,224},areaWaypoints={0.225,0.3375,0.375,0.4125,0.175,0.8625}}}}
-s[733]={kind="container",id=20469,name="Decoded True Believer Clippings"}
-s[734]={kind="npc",id=15275,name="Emperor Vek'nilash",places={{area=3428}}}
-s[735]={kind="npc",id=15276,name="Emperor Vek'lor",places={{area=3428}}}
-s[736]={kind="npc",id=15339,name="Ossirian the Unscarred",places={{area=3429}}}
-s[737]={kind="npc",id=15340,name="Moam",places={{area=3429}}}
-s[738]={kind="npc",id=15348,name="Kurinnaxx",places={{area=3429}}}
-s[739]={kind="npc",id=15369,name="Ayamiss the Hunter",places={{area=3429}}}
-s[740]={kind="npc",id=15370,name="Buru the Gorger",places={{area=3429}}}
-s[741]={kind="npc",id=15263,name="The Prophet Skeram",places={{area=3428}}}
-s[742]={kind="npc",id=15299,name="Viscidus",places={{area=3428}}}
-s[743]={kind="npc",id=15509,name="Princess Huhuran",places={{area=3428}}}
-s[744]={kind="npc",id=15510,name="Fankriss the Unyielding",places={{area=3428}}}
-s[745]={kind="npc",id=15511,name="Lord Kri",places={{area=3428}}}
-s[746]={kind="npc",id=15516,name="Battleguard Sartura",places={{area=3428}}}
-s[747]={kind="npc",id=15543,name="Princess Yauj",places={{area=3428}}}
-s[748]={kind="npc",id=15544,name="Vem",places={{area=3428}}}
-s[749]={kind="npc",id=15341,name="General Rajaxx",places={{area=3429}}}
-s[750]={kind="npc",id=3085,name="Gloria Femmel",side="Alliance",places={{area=44,map=1433,pins={26.64,43.48}}}}
-s[751]={kind="npc",id=3400,name="Xen'to",side="Horde",places={{area=1637,map=1454,pins={57.57,52.9}}}}
-s[752]={kind="npc",id=4223,name="Fyldan",side="Alliance",places={{area=1657,map=1457,pins={48.53,21.6}}}}
-s[753]={kind="npc",id=5160,name="Emrul Riknussun",side="Alliance",places={{area=1537,map=1455,pins={59.88,37.37}}}}
-s[754]={kind="npc",id=5483,name="Erika Tate",side="Alliance",places={{area=1519,map=1453,pins={76.06,36.76}}}}
-s[755]={kind="npc",id=8307,name="Tarban Hearthgrain",side="Horde",places={{area=17,map=1413,pins={55.16,32.08}}}}
-s[756]={kind="npc",id=14738,name="Otho Moji'ko",side="Horde",places={{area=47,map=1425,pins={79.38,79.08}}}}
-s[757]={kind="npc",id=10305,name="Umi Rumplesnicker",places={{area=618,map=1452,pins={60.88,37.62}}}}
-s[758]={kind="object",id=180794,name="Journal of Jandice Barov",places={{area=2057}}}
-s[759]={kind="npc",id=5844,name="Dark Iron Slaver",places={{area=51,map=1427,pins={58.05,41.95,58.15,42.0},cells={68,69,88,107,108,109,127,128,129,147,148},areaWaypoints={0.425,0.4125}}}}
-s[760]={kind="npc",id=5846,name="Dark Iron Taskmaster",places={{area=51,map=1427,pins={57.97,41.9},cells={68,69,87,88,107,108,109,126,127,128,147,148},areaWaypoints={0.425,0.4125}}}}
-s[761]={kind="npc",id=8637,name="Dark Iron Watchman",places={{area=51,map=1427,cells={152,172},areaWaypoints={0.625,0.5625}}}}
-s[762]={kind="npc",id=14454,name="The Windreaver",places={{area=1377,map=1451,pins={28.66,26.85}}}}
-s[763]={kind="npc",id=14457,name="Princess Tempestria",places={{area=618,map=1452,pins={54.96,41.58}}}}
-s[764]={kind="npc",id=15909,name="Fariel Starsong",places={{area=493,map=1450,pins={53.79,35.32}}}}
-s[765]={kind="container",id=21740,name="Small Rocket Recipes"}
-s[766]={kind="container",id=21742,name="Large Rocket Recipes"}
-s[767]={kind="container",id=21741,name="Cluster Rocket Recipes"}
-s[768]={kind="container",id=21743,name="Large Cluster Rocket Recipes"}
-s[769]={kind="npc",id=15176,name="Vargus",places={{area=1377,map=1451,pins={51.23,38.86}}}}
-s[770]={kind="npc",id=15471,name="Lieutenant General Andorov",places={{area=3428}}}
-s[771]={kind="npc",id=11487,name="Magister Kalendris",places={{area=2557}}}
-s[772]={kind="npc",id=15179,name="Mishta",places={{area=1377,map=1451,pins={49.88,36.33}}}}
-s[773]={kind="npc",id=16365,name="Master Craftsman Omarion",places={{area=3456}}}
+s[701]={kind="npc",id=3366,name="Tamar",side="Horde",places={{area=1637,map=1454,pins={63.05,45.53}}}}
+s[702]={kind="npc",id=5128,name="Bombus Finespindle",side="Alliance",places={{area=1537,map=1455,pins={39.62,34.49}}}}
+s[703]={kind="npc",id=14742,name="Zap Farflinger",places={{area=618,map=1452,pins={61.18,37.6}}}}
+s[704]={kind="npc",id=14743,name="Jhordy Lapforge",places={{area=440,map=1446,pins={52.3,26.89}}}}
+s[705]={kind="npc",id=14637,name="Zorbin Fandazzle",places={{area=357,map=1444,pins={44.81,43.42}}}}
+s[706]={kind="npc",id=14921,name="Rin'wosho the Trader",places={{area=33,map=1434,pins={15.07,16.0}}}}
+s[707]={kind="object",id=180368,name="Tablet of Madness",places={{area=1977}}}
+s[708]={kind="npc",id=15293,name="Aendel Windspear",places={{area=1377,map=1451,pins={62.57,49.79}}}}
+s[709]={kind="object",id=180503,name="Sandy Cookbook",places={{area=1377,map=1451,pins={37.94,45.31}}}}
+s[710]={kind="npc",id=15174,name="Calandrath",places={{area=1377,map=1451,pins={51.89,39.16}}}}
+s[711]={kind="npc",id=11881,name="Twilight Geolord",places={{area=1377,map=1451,cells={84,85,104,107,108,127,128,203,223,224},areaWaypoints={0.225,0.3375,0.375,0.4125,0.175,0.8625}}}}
+s[712]={kind="container",id=20469,name="Decoded True Believer Clippings"}
+s[713]={kind="npc",id=15275,name="Emperor Vek'nilash",places={{area=3428}}}
+s[714]={kind="npc",id=15276,name="Emperor Vek'lor",places={{area=3428}}}
+s[715]={kind="npc",id=15339,name="Ossirian the Unscarred",places={{area=3429}}}
+s[716]={kind="npc",id=15340,name="Moam",places={{area=3429}}}
+s[717]={kind="npc",id=15341,name="General Rajaxx",places={{area=3429}}}
+s[718]={kind="npc",id=15348,name="Kurinnaxx",places={{area=3429}}}
+s[719]={kind="npc",id=15369,name="Ayamiss the Hunter",places={{area=3429}}}
+s[720]={kind="npc",id=15370,name="Buru the Gorger",places={{area=3429}}}
+s[721]={kind="npc",id=15263,name="The Prophet Skeram",places={{area=3428}}}
+s[722]={kind="npc",id=15299,name="Viscidus",places={{area=3428}}}
+s[723]={kind="npc",id=15509,name="Princess Huhuran",places={{area=3428}}}
+s[724]={kind="npc",id=15510,name="Fankriss the Unyielding",places={{area=3428}}}
+s[725]={kind="npc",id=15511,name="Lord Kri",places={{area=3428}}}
+s[726]={kind="npc",id=15516,name="Battleguard Sartura",places={{area=3428}}}
+s[727]={kind="npc",id=15517,name="Ouro",places={{area=3428}}}
+s[728]={kind="npc",id=15543,name="Princess Yauj",places={{area=3428}}}
+s[729]={kind="npc",id=15544,name="Vem",places={{area=3428}}}
+s[730]={kind="npc",id=3085,name="Gloria Femmel",side="Alliance",places={{area=44,map=1433,pins={26.64,43.48}}}}
+s[731]={kind="npc",id=3400,name="Xen'to",side="Horde",places={{area=1637,map=1454,pins={57.57,52.9}}}}
+s[732]={kind="npc",id=4223,name="Fyldan",side="Alliance",places={{area=1657,map=1457,pins={48.53,21.6}}}}
+s[733]={kind="npc",id=5160,name="Emrul Riknussun",side="Alliance",places={{area=1537,map=1455,pins={59.88,37.37}}}}
+s[734]={kind="npc",id=5483,name="Erika Tate",side="Alliance",places={{area=1519,map=1453,pins={76.06,36.76}}}}
+s[735]={kind="npc",id=8307,name="Tarban Hearthgrain",side="Horde",places={{area=17,map=1413,pins={55.16,32.08}}}}
+s[736]={kind="npc",id=14738,name="Otho Moji'ko",side="Horde",places={{area=47,map=1425,pins={79.38,79.08}}}}
+s[737]={kind="npc",id=10305,name="Umi Rumplesnicker",places={{area=618,map=1452,pins={60.88,37.62}}}}
+s[738]={kind="object",id=180794,name="Journal of Jandice Barov",places={{area=2057}}}
+s[739]={kind="npc",id=5844,name="Dark Iron Slaver",places={{area=51,map=1427,pins={58.05,41.95,58.15,42.0},cells={68,69,88,107,108,109,127,128,129,147,148},areaWaypoints={0.425,0.4125}}}}
+s[740]={kind="npc",id=5846,name="Dark Iron Taskmaster",places={{area=51,map=1427,pins={57.97,41.9},cells={68,69,87,88,107,108,109,126,127,128,147,148},areaWaypoints={0.425,0.4125}}}}
+s[741]={kind="npc",id=8637,name="Dark Iron Watchman",places={{area=51,map=1427,cells={152,172},areaWaypoints={0.625,0.5625}}}}
+s[742]={kind="npc",id=14454,name="The Windreaver",places={{area=1377,map=1451,pins={28.66,26.85}}}}
+s[743]={kind="npc",id=14457,name="Princess Tempestria",places={{area=618,map=1452,pins={54.96,41.58}}}}
+s[744]={kind="npc",id=15909,name="Fariel Starsong",places={{area=493,map=1450,pins={53.79,35.32}}}}
+s[745]={kind="container",id=21740,name="Small Rocket Recipes"}
+s[746]={kind="container",id=21742,name="Large Rocket Recipes"}
+s[747]={kind="container",id=21741,name="Cluster Rocket Recipes"}
+s[748]={kind="container",id=21743,name="Large Cluster Rocket Recipes"}
+s[749]={kind="npc",id=15176,name="Vargus",places={{area=1377,map=1451,pins={51.23,38.86}}}}
+s[750]={kind="npc",id=15471,name="Lieutenant General Andorov",places={{area=3428}}}
+s[751]={kind="npc",id=11487,name="Magister Kalendris",places={{area=2557}}}
+s[752]={kind="npc",id=15179,name="Mishta",places={{area=1377,map=1451,pins={49.88,36.33}}}}
+s[753]={kind="npc",id=16365,name="Master Craftsman Omarion",places={{area=3456}}}
 end fill() end
 WhatsTraining_RecipeSourcesData = { sources = s, recipes = {} }
 WhatsTraining_RecipeSourcesData.itemNames = {[728]="Recipe: Westfall Stew",[2697]="Recipe: Goretusk Liver Pie",[2698]="Recipe: Cooked Crab Claw",[2699]="Recipe: Redridge Goulash",[2700]="Recipe: Succulent Pork Ribs",[2701]="Recipe: Seasoned Wolf Kabob",[2889]="Recipe: Beer Basted Boar Ribs",[3609]="Plans: Copper Chain Vest",[3678]="Recipe: Crocolisk Steak",[3679]="Recipe: Blood Sausage",[3680]="Recipe: Murloc Fin Soup",[3681]="Recipe: Crocolisk Gumbo",[3682]="Recipe: Curiously Tasty Omelet",[3683]="Recipe: Gooey Spider Cake",[3734]="Recipe: Big Bear Steak",[3735]="Recipe: Hot Lion Chops",[3736]="Recipe: Tasty Lion Steak",[3737]="Recipe: Soothing Turtle Bisque",[4355]="Pattern: Icy Cloak",[4597]="Recipe: Discolored Healing Potion",[4609]="Recipe: Barbecued Buzzard Wing",[4624]="Recipe: Lesser Stoneshield Potion",[5083]="Pattern: Kodo Hide Bag",[5482]="Recipe: Kaldorei Spider Kabob",[5483]="Recipe: Scorpid Surprise",[5484]="Recipe: Roasted Kodo Meat",[5485]="Recipe: Fillet of Frenzy",[5486]="Recipe: Strider Stew",[5487]="Recipe: Dig Rat Stew",[5488]="Recipe: Crispy Lizard Tail",[5489]="Recipe: Lean Venison",[5528]="Recipe: Clam Chowder",[5640]="Recipe: Rage Potion",[5642]="Recipe: Free Action Potion",[5643]="Recipe: Great Rage Potion",[5771]="Pattern: Red Linen Bag",[5772]="Pattern: Red Woolen Bag",[5786]="Pattern: Murloc Scale Belt",[5787]="Pattern: Murloc Scale Breastplate",[5788]="Pattern: Thick Murloc Armor",[5789]="Pattern: Murloc Scale Bracers",[5973]="Pattern: Barbaric Leggings",[6039]="Recipe: Giant Clam Scorcho",[6047]="Plans: Golden Scale Coif",[6053]="Recipe: Holy Protection Potion",[6054]="Recipe: Shadow Protection Potion",[6055]="Recipe: Fire Protection Potion",[6056]="Recipe: Frost Protection Potion",[6057]="Recipe: Nature Protection Potion",[6068]="Recipe: Shadow Oil",[6270]="Pattern: Blue Linen Vest",[6272]="Pattern: Blue Linen Robe",[6274]="Pattern: Blue Overalls",[6275]="Pattern: Greater Adept's Robe",[6325]="Recipe: Brilliant Smallfish",[6326]="Recipe: Slitherskin Mackerel",[6328]="Recipe: Longjaw Mud Snapper",[6329]="Recipe: Loch Frenzy Delight",[6330]="Recipe: Bristle Whisker Catfish",[6342]="Formula: Enchant Chest - Minor Mana",[6346]="Formula: Enchant Chest - Lesser Mana",[6349]="Formula: Enchant 2H Weapon - Lesser Intellect",[6368]="Recipe: Rainbow Fin Albacore",[6369]="Recipe: Rockscale Cod",[6377]="Formula: Enchant Boots - Minor Agility",[6401]="Pattern: Dark Silk Shirt",[6474]="Pattern: Deviate Scale Cloak",[6475]="Pattern: Deviate Scale Gloves",[6476]="Pattern: Deviate Scale Belt",[6672]="Schematic: Flash Bomb",[6710]="Pattern: Moonglow Vest",[6735]="Plans: Ironforge Breastplate",[6892]="Recipe: Smoked Bear Meat",[7087]="Pattern: Crimson Silk Cloak",[7088]="Pattern: Crimson Silk Robe",[7089]="Pattern: Azure Silk Cloak",[7114]="Pattern: Azure Silk Gloves",[7289]="Pattern: Black Whelp Cloak",[7290]="Pattern: Red Whelp Gloves",[7361]="Pattern: Herbalist's Gloves",[7362]="Pattern: Earthen Leather Shoulders",[7451]="Pattern: Green Whelp Bracers",[7560]="Schematic: Gnomish Universal Remote",[7561]="Schematic: Goblin Jumper Cables",[7613]="Pattern: Green Leather Armor",[7742]="Schematic: Gnomish Cloaking Device",[7978]="Plans: Barbaric Iron Shoulders",[7979]="Plans: Barbaric Iron Breastplate",[7980]="Plans: Barbaric Iron Helm",[7981]="Plans: Barbaric Iron Boots",[7982]="Plans: Barbaric Iron Gloves",[7983]="Plans: Ornate Mithril Pants",[7984]="Plans: Ornate Mithril Gloves",[7985]="Plans: Ornate Mithril Shoulder",[7995]="Plans: Mithril Scale Bracers",[8030]="Plans: Ebon Shiv",[8385]="Pattern: Turtle Scale Gloves",[8403]="Pattern: Wild Leather Shoulders",[8404]="Pattern: Wild Leather Vest",[8405]="Pattern: Wild Leather Helmet",[8406]="Pattern: Wild Leather Boots",[8407]="Pattern: Wild Leather Leggings",[8408]="Pattern: Wild Leather Cloak",[8409]="Pattern: Nightscape Shoulders",[9300]="Recipe: Elixir of Demonslaying",[9301]="Recipe: Elixir of Shadow Power",[9302]="Recipe: Ghost Dye",[9303]="Recipe: Philosopher's Stone",[9304]="Recipe: Transmute Iron to Gold",[9305]="Recipe: Transmute Mithril to Truesilver",[9327]="Security DELTA Data Access Card",[9367]="Plans: Golden Scale Gauntlets",[10311]="Pattern: Orange Martial Shirt",[10314]="Pattern: Lavender Mageweave Shirt",[10317]="Pattern: Pink Mageweave Shirt",[10318]="Pattern: Admiral's Hat",[10321]="Pattern: Tuxedo Shirt",[10323]="Pattern: Tuxedo Pants",[10325]="Pattern: White Wedding Dress",[10326]="Pattern: Tuxedo Jacket",[10463]="Pattern: Shadoweave Mask",[10602]="Schematic: Deadly Scope",[10607]="Schematic: Deepdive Helmet",[10609]="Schematic: Mithril Mechanical Dragonling",[10644]="Recipe: Goblin Rocket Fuel",[10713]="Plans: Inlaid Mithril Cylinder",[10728]="Pattern: Black Swashbuckler's Shirt",[10858]="Plans: Solid Iron Maul",[11039]="Formula: Enchant Cloak - Minor Agility",[11101]="Formula: Enchant Bracer - Lesser Strength",[11163]="Formula: Enchant Bracer - Lesser Deflection",[11223]="Formula: Enchant Bracer - Deflection",[12162]="Plans: Hardened Iron Shortsword",[12163]="Plans: Moonsteel Broadsword",[12164]="Plans: Massive Iron Axe",[12226]="Recipe: Crispy Bat Wing",[12227]="Recipe: Lean Wolf Steak",[12228]="Recipe: Roast Raptor",[12229]="Recipe: Hot Wolf Ribs",[12231]="Recipe: Jungle Stew",[12232]="Recipe: Carrion Surprise",[12233]="Recipe: Mystery Stew",[12239]="Recipe: Dragonbreath Chili",[12240]="Recipe: Heavy Kodo Stew",[12687]="Plans: Imperial Plate Shoulders",[12688]="Plans: Imperial Plate Belt",[12690]="Plans: Imperial Plate Bracers",[12696]="Plans: Demon Forged Breastplate",[12698]="Plans: Dawnbringer Shoulders",[12699]="Plans: Fiery Plate Gauntlets",[12700]="Plans: Imperial Plate Boots",[12701]="Plans: Imperial Plate Helm",[12703]="Plans: Storm Gauntlets",[12705]="Plans: Imperial Plate Chest",[12715]="Plans: Imperial Plate Leggings",[12725]="Plans: Enchanted Thorium Helm",[12726]="Plans: Enchanted Thorium Leggings",[12727]="Plans: Enchanted Thorium Breastplate",[12819]="Plans: Ornate Thorium Handaxe",[12821]="Plans: Dawn's Edge",[12823]="Plans: Huge Thorium Battleaxe",[12824]="Plans: Enchanted Battlehammer",[12825]="Plans: Blazing Rapier",[12958]="Recipe: Transmute Arcanite",[13287]="Pattern: Raptor Hide Harness",[13288]="Pattern: Raptor Hide Belt",[13308]="Schematic: Ice Deflector",[13309]="Schematic: Lovingly Crafted Boomstick",[13310]="Schematic: Accurate Scope",[13311]="Schematic: Mechanical Dragonling",[13477]="Recipe: Superior Mana Potion",[13478]="Recipe: Elixir of Superior Defense",[13480]="Recipe: Major Healing Potion",[13482]="Recipe: Transmute Air to Fire",[13483]="Recipe: Transmute Fire to Earth",[13484]="Recipe: Transmute Earth to Water",[13485]="Recipe: Transmute Water to Air",[13501]="Recipe: Major Mana Potion",[13939]="Recipe: Spotted Yellowtail",[13940]="Recipe: Cooked Glossy Mightfish",[13941]="Recipe: Filet of Redgill",[13942]="Recipe: Grilled Squid",[13943]="Recipe: Hot Smoked Bass",[13945]="Recipe: Nightfin Soup",[13946]="Recipe: Poached Sunscale Salmon",[13947]="Recipe: Lobster Stew",[13948]="Recipe: Mightfish Steak",[13949]="Recipe: Baked Salmon",[14468]="Pattern: Runecloth Bag",[14469]="Pattern: Runecloth Robe",[14472]="Pattern: Runecloth Cloak",[14481]="Pattern: Runecloth Gloves",[14483]="Pattern: Felcloth Pants",[14488]="Pattern: Runecloth Boots",[14526]="Pattern: Mooncloth",[14627]="Pattern: Bright Yellow Shirt",[14630]="Pattern: Enchanter's Cowl",[14634]="Recipe: Frost Oil",[14635]="Pattern: Gem-studded Leather Belt",[14639]="Schematic: Minor Recombobulator",[15724]="Pattern: Heavy Scorpid Bracers",[15725]="Pattern: Wicked Leather Gauntlets",[15726]="Pattern: Green Dragonscale Breastplate",[15729]="Pattern: Chimeric Gloves",[15734]="Pattern: Living Shoulders",[15735]="Pattern: Ironfeather Shoulders",[15740]="Pattern: Frostsaber Boots",[15741]="Pattern: Stormshroud Pants",[15751]="Pattern: Blue Dragonscale Breastplate",[15756]="Pattern: Runic Leather Headband",[15758]="Pattern: Devilsaur Gauntlets",[15759]="Pattern: Black Dragonscale Breastplate",[15762]="Pattern: Heavy Scorpid Helm",[16041]="Schematic: Thorium Grenade",[16042]="Schematic: Thorium Widget",[16046]="Schematic: Masterwork Target Dummy",[16047]="Schematic: Thorium Tube",[16050]="Schematic: Delicate Arcanite Converter",[16072]="Expert Cookbook",[16083]="Expert Fishing - The Bass and You",[16084]="Expert First Aid - Under Wraps",[16110]="Recipe: Monster Omelet",[16111]="Recipe: Spiced Chili Crab",[16112]="Manual: Heavy Silk Bandage",[16113]="Manual: Mageweave Bandage",[16217]="Formula: Enchant Shield - Greater Stamina",[16221]="Formula: Enchant Chest - Major Health",[16224]="Formula: Enchant Cloak - Superior Defense",[16243]="Formula: Runed Arcanite Rod",[16767]="Recipe: Undermine Clam Chowder",[17017]="Pattern: Flarecore Mantle",[17018]="Pattern: Flarecore Gloves",[17022]="Pattern: Corehound Boots",[17023]="Pattern: Molten Helm",[17025]="Pattern: Black Dragonscale Boots",[17049]="Plans: Fiery Chain Girdle",[17051]="Plans: Dark Iron Bracers",[17052]="Plans: Dark Iron Leggings",[17053]="Plans: Fiery Chain Shoulders",[17059]="Plans: Dark Iron Reaver",[17060]="Plans: Dark Iron Destroyer",[17062]="Recipe: Mithril Head Trout",[17200]="Recipe: Gingerbread Cookie",[17201]="Recipe: Egg Nog",[18046]="Recipe: Tender Wolf Steak",[18160]="Recipe: Thistle Tea",[18239]="Pattern: Shadowskin Gloves",[18487]="Pattern: Mooncloth Robe",[18592]="Plans: Sulfuron Hammer",[18647]="Schematic: Red Firework",[18648]="Schematic: Green Firework",[18649]="Schematic: Blue Firework",[18650]="Schematic: EZ-Thro Dynamite II",[18651]="Schematic: Truesilver Transformer",[18652]="Schematic: Gyrofreeze Ice Reflector",[18656]="Schematic: Powerful Seaforium Charge",[18731]="Pattern: Heavy Leather Ball",[18949]="Pattern: Barbaric Bracers",[19027]="Schematic: Snake Burst Firework",[19202]="Plans: Heavy Timbermaw Belt",[19203]="Plans: Girdle of the Dawn",[19204]="Plans: Heavy Timbermaw Boots",[19205]="Plans: Gloves of the Dawn",[19206]="Plans: Dark Iron Helm",[19207]="Plans: Dark Iron Gauntlets",[19208]="Plans: Black Amnesty",[19209]="Plans: Blackfury",[19210]="Plans: Ebon Hand",[19211]="Plans: Blackguard",[19212]="Plans: Nightfall",[19215]="Pattern: Wisdom of the Timbermaw",[19216]="Pattern: Argent Boots",[19217]="Pattern: Argent Shoulders",[19218]="Pattern: Mantle of the Timbermaw",[19219]="Pattern: Flarecore Robe",[19220]="Pattern: Flarecore Leggings",[19326]="Pattern: Might of the Timbermaw",[19327]="Pattern: Timbermaw Brawlers",[19328]="Pattern: Dawn Treaders",[19329]="Pattern: Golden Mantle of the Dawn",[19330]="Pattern: Lava Belt",[19331]="Pattern: Chromatic Gauntlets",[19332]="Pattern: Corehound Belt",[19333]="Pattern: Molten Belt",[19442]="Formula: Powerful Anti-Venom",[19444]="Formula: Enchant Weapon - Strength",[19445]="Formula: Enchant Weapon - Agility",[19446]="Formula: Enchant Bracer - Mana Regeneration",[19447]="Formula: Enchant Bracer - Healing",[19448]="Formula: Enchant Weapon - Mighty Spirit",[19449]="Formula: Enchant Weapon - Mighty Intellect",[19764]="Pattern: Bloodvine Vest",[19765]="Pattern: Bloodvine Leggings",[19766]="Pattern: Bloodvine Boots",[19769]="Pattern: Primal Batskin Jerkin",[19770]="Pattern: Primal Batskin Gloves",[19771]="Pattern: Primal Batskin Bracers",[19772]="Pattern: Blood Tiger Breastplate",[19773]="Pattern: Blood Tiger Shoulders",[19776]="Plans: Bloodsoul Breastplate",[19777]="Plans: Bloodsoul Shoulders",[19778]="Plans: Bloodsoul Gauntlets",[19779]="Plans: Darksoul Breastplate",[19780]="Plans: Darksoul Leggings",[19781]="Plans: Darksoul Shoulders",[20000]="Schematic: Bloodvine Goggles",[20001]="Schematic: Bloodvine Lens",[20011]="Recipe: Mageblood Potion",[20012]="Recipe: Greater Dreamless Sleep",[20013]="Recipe: Living Action Potion",[20014]="Recipe: Major Troll's Blood Potion",[20040]="Plans: Dark Iron Boots",[20075]="Recipe: Heavy Crocolisk Stew",[20253]="Pattern: Warbear Harness",[20254]="Pattern: Warbear Woolies",[20382]="Pattern: Dreamscale Breastplate",[20506]="Pattern: Spitfire Bracers",[20507]="Pattern: Spitfire Gauntlets",[20508]="Pattern: Spitfire Breastplate",[20509]="Pattern: Sandstalker Bracers",[20510]="Pattern: Sandstalker Gauntlets",[20511]="Pattern: Sandstalker Breastplate",[20576]="Pattern: Black Whelp Tunic",[20732]="Formula: Enchant Cloak - Greater Fire Resistance",[20733]="Formula: Enchant Cloak - Greater Nature Resistance",[20752]="Formula: Minor Mana Oil",[20753]="Formula: Lesser Wizard Oil",[20754]="Formula: Lesser Mana Oil",[20755]="Formula: Wizard Oil",[20756]="Formula: Brilliant Wizard Oil",[20757]="Formula: Brilliant Mana Oil",[20758]="Formula: Minor Wizard Oil",[20761]="Recipe: Transmute Elemental Fire",[21025]="Recipe: Dirge's Kickin' Chimaerok Chops",[21099]="Recipe: Smoked Sagefish",[21219]="Recipe: Sagefish Delight",[21358]="Pattern: Soul Pouch",[21722]="Pattern: Festival Dress",[21723]="Pattern: Festive Red Pant Suit",[21737]="Schematic: Cluster Launcher",[21738]="Schematic: Firework Launcher",[22209]="Plans: Heavy Obsidian Belt",[22214]="Plans: Light Obsidian Belt",[22219]="Plans: Jagged Obsidian Shield",[22221]="Plans: Obsidian Mail Tunic",[22307]="Pattern: Enchanted Mageweave Pouch",[22308]="Pattern: Enchanted Runecloth Bag",[22310]="Pattern: Cenarion Herb Bag",[22312]="Pattern: Satchel of Cenarius",[22392]="Formula: Enchant 2H Weapon - Agility",[22683]="Pattern: Gaea's Embrace",[22766]="Plans: Ironvine Breastplate",[22767]="Plans: Ironvine Gloves",[22768]="Plans: Ironvine Belt",[22769]="Pattern: Bramblewood Belt",[22770]="Pattern: Bramblewood Boots",[22771]="Pattern: Bramblewood Helm",[22772]="Pattern: Sylvan Shoulders",[22773]="Pattern: Sylvan Crown",[22774]="Pattern: Sylvan Vest"}
