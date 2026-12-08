@@ -1,6 +1,8 @@
 ## Interface: 20506, 16001, 11509
 ## Title: What's Training? - Recipe Sources
 ## Notes: Recipe source data for What's Training?, loaded on demand.
+## Title-zhTW: What's Training? - 配方來源
+## Notes-zhTW: What's Training? 的配方來源資料，僅能隨需求載入。
 ## Version: @project-version@
 ## Author: Sveng
 ## Dependencies: WhatsTraining
