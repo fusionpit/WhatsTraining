@@ -30,6 +30,18 @@ local function activeBook()
     end
 end
 
+local function hideNativeBookTooltip(book)
+    if not GameTooltip:IsShown() then return end
+    local owner = GameTooltip:GetOwner()
+    while owner do
+        if owner == book then
+            GameTooltip:Hide()
+            return
+        end
+        owner = owner:GetParent()
+    end
+end
+
 function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
     wt.ControllerFrame = root
     mainFrame.continues:SetPoint("BOTTOMRIGHT", mainFrame, "BOTTOMRIGHT", -24, Forever.CONTENT_RISE)
@@ -579,6 +591,7 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
         root:EnableGamePadButton(true)
         root:EnableGamePadStick(true)
         capture = true
+        hideNativeBookTooltip(book)
         root:Show()
         updatePreview(nil)
     end
@@ -723,6 +736,8 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
                 or not selectedPage:IsVisible()) then
                 restoreSelection()
             end
+            -- SmartNavigation retains its native focus while the overlay is open.
+            if root:IsShown() then hideNativeBookTooltip(book) end
         else
             releaseCapture() -- Defer protected cleanup until combat ends.
             if down and not wasDown and wasAtEnd and atEnd then enterBook(book) end
