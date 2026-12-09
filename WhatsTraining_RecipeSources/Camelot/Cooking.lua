@@ -53,7 +53,7 @@ r[15856]={vendors={631,632,210}}
 r[15861]={vendors={629,206,213}}
 r[15863]={vendors={600,630,260,213}}
 r[15865]={vendors={361,633,210}}
-r[15906]={drops={{category="specific",sources={634}}},vendors={630,361,210}}
+r[15906]={drops={{category="specific",sources={634}}}}
 r[15910]={vendors={633,260,213}}
 r[15915]={vendors={600,635,322}}
 r[15933]={vendors={636,637,638}}

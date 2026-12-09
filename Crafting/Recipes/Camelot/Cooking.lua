@@ -86,7 +86,7 @@ ns.Recipes[185] = {
     { spell = 1249966, skill = 180, creates = 249874, teach = 249888, source = { "vendor" }, reputation = { 2586, 5, ns.L.FACTION_2586, 2587, 5, ns.L.FACTION_2587 }, merchantFavor = 60, bound = true },
     { spell = 1250150, skill = 180, creates = 250073, teach = 250181, source = { "drop" }, bound = true },
     { spell = 1295834, skill = 185, creates = 274976, teach = 274977, source = { "quest", "vendor" }, bound = true, questFaction = "Horde" },
-    { spell = 15906, skill = 200, creates = 12217, teach = 12239, source = { "drop", "vendor" }, bound = false },
+    { spell = 15906, skill = 200, creates = 12217, teach = 12239, source = { "drop" }, bound = false },
     { spell = 15910, skill = 200, creates = 12215, count = 2, teach = 12240, source = { "vendor" }, bound = true },
     { spell = 21175, skill = 200, creates = 17222, source = { "trainer" }, cost = 4000 },
     { spell = 1249961, skill = 200, creates = 249869, teach = 249883, source = { "drop" }, bound = true },
