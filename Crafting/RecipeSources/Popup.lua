@@ -111,9 +111,15 @@ local function button(row, onButtonClick, isPin)
     result:SetScale(0.75)
     texture(result, "BACKGROUND", 0, "Interface\\Minimap\\UI-Minimap-Background", 25, 3, -4)
     local icon = result:CreateTexture(nil, "ARTWORK")
-    if isPin then RS.Style.SetPinTexture(icon) else icon:SetAtlas("common-search-magnifyingglass") end
-    icon:SetSize(20, 20)
-    icon:SetPoint("TOPLEFT", 7, -6)
+    if isPin then
+        RS.Style.SetPinTexture(icon)
+        icon:SetSize(20, 20)
+        icon:SetPoint("TOPLEFT", 7, -6)
+    else
+        icon:SetAtlas("common-search-magnifyingglass")
+        icon:SetSize(15, 15)
+        icon:SetPoint("TOPLEFT", 9.5, -8.5)
+    end
     local border = texture(result, "OVERLAY", 1, "Interface\\Minimap\\MiniMap-TrackingBorder", 54, 0, 0)
     if classic then
         result.Active = texture(result, "OVERLAY", 2, "Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight", 32, 0, 0)
