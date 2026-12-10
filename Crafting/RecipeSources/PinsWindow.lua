@@ -37,7 +37,9 @@ local function restoreButton()
     local width, height = buttonRange()
     local saved = settings()
     -- default to the lower right to leave room for other addons' map buttons
-    positionButton(width * (saved.buttonX or 1), height * (saved.buttonY or 1))
+    local questLogTogglePadding = 32 + 1 + 4;
+    local y = saved.buttonY and height * saved.buttonY or math.max(0, height - (questLogTogglePadding - INSET))
+    positionButton(width * (saved.buttonX or 1), y)
 end
 
 local function dragButton()
@@ -177,6 +179,12 @@ local function create()
         button:SetScript("OnUpdate", nil)
     end)
     button:SetScript("OnHide", function() button:SetScript("OnUpdate", nil) end)
+    button:SetScript("OnEnter", function()
+        GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
+        GameTooltip:SetText(wt.L.MINIMAP_DRAG_HINT, 1, 1, 1)
+        GameTooltip:Show()
+    end)
+    wt.HideTooltipOnLeave(button)
 
     window = CreateFrame("Frame", nil, UIParent, "BackdropTemplate")
     window:SetFrameStrata("FULLSCREEN_DIALOG")
