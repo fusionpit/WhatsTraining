@@ -5,6 +5,7 @@ local hasSelection, professionLess, Category = wt.HasSelection, wt.ProfessionLes
 
 local HEADER_CAP_FRACTION = 8 / 1024
 local MERCHANTS_FAVOR_CURRENCY = 3402
+local SOURCE_LINK_COLOR = CreateColor(0.44, 0.84, 1) -- chat spell-link blue
 
 local columns = {0, 0.46, 0.75, 1}
 local gradients = {}
@@ -65,7 +66,6 @@ local function layoutRow(row)
     local width = row:GetWidth()
     row.cells[1]:SetText(data.name)
     row.cells[2]:SetText(data.skillLabel)
-    row.cells[3]:SetText(data.source)
     for j, cell in ipairs(row.cells) do
         local inset = j == 1 and 38 or 4
         cell:ClearAllPoints()
@@ -74,15 +74,16 @@ local function layoutRow(row)
     end
     local sources, source = wt.RecipeSources, row.cells[3]
     local hasSource = sources and sources.CanShow(data.recipe.spell)
-    row.sourceLink:SetShown(hasSource)
+    local link = row.sourceLink
+    link:SetShown(hasSource)
     if hasSource then
-        local heading = sources.Style.colors.heading
-        source:SetTextColor(unpack(heading))
-        row.sourceLink:SetPoint("LEFT", source, "LEFT")
-        row.sourceLink:SetSize(math.max(1, math.min(source:GetStringWidth(), width * (columns[4] - columns[3]) - 8)),
-            row:GetHeight())
-        row.sourceLink.underline:SetColorTexture(unpack(heading))
+        source:SetText("[" .. data.source .. "]")
+        source:SetTextColor(SOURCE_LINK_COLOR:GetRGB())
+        local textWidth = math.max(1, math.min(source:GetStringWidth(), source:GetWidth()))
+        link:SetPoint("LEFT", source, "LEFT")
+        link:SetSize(textWidth, row:GetHeight())
     else
+        source:SetText(data.source)
         source:SetTextColor(1, 1, 1)
     end
 end
@@ -93,6 +94,8 @@ local function createSourceLink(row)
     link.underline = wt.PixelLine(link, "OVERLAY")
     link.underline:SetPoint("TOPLEFT", row.cells[3], "BOTTOMLEFT", 0, -1)
     link.underline:SetPoint("RIGHT", link, "RIGHT")
+    link.underline:SetColorTexture(SOURCE_LINK_COLOR:GetRGB())
+    link.underline:Hide()
     link:SetScript("OnClick", function(_, button)
         if button == "LeftButton" and not IsControlKeyDown() and not IsShiftKeyDown() then
             wt.RecipeSources.Show(row.data)
@@ -101,10 +104,12 @@ local function createSourceLink(row)
         end
     end)
     link:SetScript("OnEnter", function()
+        link.underline:Show()
         row:LockHighlight()
         row:GetScript("OnEnter")(row)
     end)
     link:SetScript("OnLeave", function()
+        link.underline:Hide()
         row:UnlockHighlight()
         row:GetScript("OnLeave")(row)
     end)
