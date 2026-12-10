@@ -1,7 +1,7 @@
 local _, wt = ...
 local ignoreStore = LibStub:GetLibrary("FusionIgnoreStore-1.0")
 local ROW_HEIGHT, ROWS = 18, 16
-local SOURCE_SIZE, SOURCE_GAP = 16, 4
+local SOURCE_SIZE, SOURCE_GAP, BRACKET_GAP = 16, 4, 1
 local categories, Category = wt.RecipeCategories, wt.RecipeCategory
 local sourceTextures = {
     trainer = "Interface\\GossipFrame\\TrainerGossipIcon",
@@ -28,20 +28,30 @@ local function paintSources(row)
     end
     local details = wt.RecipeSources
     local available = spell and details and details.CanShow(spell)
+    -- clickable sources sit in link-colored brackets, like a chat hyperlink
+    local open, close = sourceGroup.open, sourceGroup.close
+    local inset = available and open:GetStringWidth() + BRACKET_GAP or 0
     for index, source in ipairs(sources) do
         local icon = icons[index]
         if not icon then
             icon = sourceGroup:CreateTexture(nil, "ARTWORK")
             icon:SetSize(SOURCE_SIZE, SOURCE_SIZE)
-            icon:SetPoint("LEFT", (index - 1) * (SOURCE_SIZE + SOURCE_GAP), 0)
             icons[index] = icon
         end
+        icon:ClearAllPoints()
+        icon:SetPoint("LEFT", inset + (index - 1) * (SOURCE_SIZE + SOURCE_GAP), 0)
         icon:SetTexture(sourceTextures[source])
         icon:SetDesaturated(not (available and details.HasSource(spell, source)))
         icon:Show()
     end
     for index = #sources + 1, #icons do icons[index]:Hide() end
-    sourceGroup:SetWidth(math.max(1, #sources * (SOURCE_SIZE + SOURCE_GAP) - SOURCE_GAP))
+    local iconsWidth = #sources * (SOURCE_SIZE + SOURCE_GAP) - SOURCE_GAP
+    close:ClearAllPoints()
+    close:SetPoint("LEFT", inset + iconsWidth + BRACKET_GAP, 0)
+    open:SetShown(available)
+    close:SetShown(available)
+    local bracketsWidth = available and inset + BRACKET_GAP + close:GetStringWidth() or 0
+    sourceGroup:SetWidth(math.max(1, iconsWidth + bracketsWidth))
     sourceGroup:SetShown(#sources > 0)
 end
 
@@ -304,6 +314,13 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
                     end
                 end)
                 group:SetMouseMotionEnabled(false)
+                for _, key in ipairs({"open", "close"}) do
+                    local bracket = group:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+                    bracket:SetText(key == "open" and "[" or "]")
+                    bracket:SetTextColor(unpack(wt.SourceLinkColor))
+                    group[key] = bracket
+                end
+                group.open:SetPoint("LEFT")
                 group:Hide()
                 row.source, row.sourceIcons = group, {}
             end

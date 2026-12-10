@@ -5,7 +5,6 @@ local hasSelection, professionLess, Category = wt.HasSelection, wt.ProfessionLes
 
 local HEADER_CAP_FRACTION = 8 / 1024
 local MERCHANTS_FAVOR_CURRENCY = 3402
-local SOURCE_LINK_COLOR = CreateColor(0.44, 0.84, 1) -- chat spell-link blue
 
 local columns = {0, 0.46, 0.75, 1}
 local gradients = {}
@@ -78,7 +77,7 @@ local function layoutRow(row)
     link:SetShown(hasSource)
     if hasSource then
         source:SetText("[" .. data.source .. "]")
-        source:SetTextColor(SOURCE_LINK_COLOR:GetRGB())
+        source:SetTextColor(unpack(wt.SourceLinkColor))
         local textWidth = math.max(1, math.min(source:GetStringWidth(), source:GetWidth()))
         link:SetPoint("LEFT", source, "LEFT")
         link:SetSize(textWidth, row:GetHeight())
@@ -94,7 +93,7 @@ local function createSourceLink(row)
     link.underline = wt.PixelLine(link, "OVERLAY")
     link.underline:SetPoint("TOPLEFT", row.cells[3], "BOTTOMLEFT", 0, -1)
     link.underline:SetPoint("RIGHT", link, "RIGHT")
-    link.underline:SetColorTexture(SOURCE_LINK_COLOR:GetRGB())
+    link.underline:SetColorTexture(unpack(wt.SourceLinkColor))
     link.underline:Hide()
     link:SetScript("OnClick", function(_, button)
         if button == "LeftButton" and not IsControlKeyDown() and not IsShiftKeyDown() then

@@ -1,6 +1,8 @@
 local _, wt = ...
 local ignoreStore = LibStub:GetLibrary("FusionIgnoreStore-1.0")
 
+wt.SourceLinkColor = {0.44, 0.84, 1} -- chat spell-link blue
+
 local professions = {
     129, -- First Aid
     186, -- Mining
