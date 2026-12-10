@@ -325,6 +325,23 @@ local function create()
     frame.profession:SetPoint("TOPLEFT", frame.recipeName, "BOTTOMLEFT", 0, -6)
     frame.profession:SetPoint("RIGHT", -16, 0)
     frame.profession:SetTextColor(unpack(colors.text))
+    local recipeHover = CreateFrame("Frame", nil, frame)
+    recipeHover:SetPoint("TOPLEFT", frame.icon)
+    recipeHover:SetPoint("BOTTOMLEFT", frame.icon)
+    recipeHover:SetPoint("RIGHT", frame.recipeName)
+    recipeHover:SetScript("OnEnter", function(self)
+        local row = frame.current
+        if not (row and row.recipe) then return end
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetSpellByID(row.recipe.spell)
+        GameTooltip:Show()
+    end)
+    local function endRecipeHover(self)
+        if GameTooltip:IsOwned(self) then GameTooltip:Hide() end
+    end
+    recipeHover:SetScript("OnLeave", endRecipeHover)
+    recipeHover:SetScript("OnHide", endRecipeHover)
+    recipeHover:SetMouseClickEnabled(false)
     local scroll = CreateFrame("Frame", nil, frame, "WowScrollBoxList")
     frame.scroll = scroll
     scroll:SetPoint("TOPLEFT", 16, -HEADER)
