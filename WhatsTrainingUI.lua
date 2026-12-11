@@ -521,10 +521,11 @@ end
 
 -- Shared by the compact list and the standalone Era/TBC minimap menu.
 function wt.CreateOptionsPopup(parent)
-    local basePopupHeight = 182
+    local minPopupWidth, basePopupHeight = 200, 182
+    local inset, checkboxOffset = 16, -3
     local sectionTitleHeight, sectionSpacing, providerRowHeight = 24, 8, 22
     local popup = CreateFrame("Frame", "$parentGroupingPopup", parent, "BackdropTemplate")
-    popup:SetSize(200, basePopupHeight)
+    popup:SetSize(minPopupWidth, basePopupHeight)
     popup:SetClampedToScreen(true)
     popup:SetFrameStrata("DIALOG")
     popup:SetBackdrop(BACKDROP_DIALOG_32_32)
@@ -532,8 +533,9 @@ function wt.CreateOptionsPopup(parent)
     popup:Hide()
 
     local title = popup:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    title:SetPoint("TOPLEFT", popup, "TOPLEFT", 16, -14)
+    title:SetPoint("TOPLEFT", popup, "TOPLEFT", inset, -14)
     title:SetText(wt.L.GROUPING_OPTIONS_TITLE)
+    local baseContentWidth = title:GetUnboundedStringWidth()
 
     local function addRadio(group, name, groupTitle, onSelect)
         local radio = CreateFrame("CheckButton", name, popup, "UIRadioButtonTemplate")
@@ -553,14 +555,16 @@ function wt.CreateOptionsPopup(parent)
         tinsert(group, radio)
         return radio
     end
-    local function labelRadio(radio, label)
-        local text = radio.text or radio.Text or _G[radio:GetName() .. "Text"]
-        if text then
-            text:SetFontObject("GameFontNormalSmall")
-            text:SetText(label)
-            text:SetPoint("LEFT", radio, "RIGHT", 2, 0)
-            radio:SetHitRectInsets(0, -(text:GetStringWidth() + 2), 0, 0)
-        end
+    local function labelOption(button, label, gap)
+        local text = button.text or button.Text or _G[button:GetName() .. "Text"]
+        if not text then return button:GetWidth() end
+        text:SetFontObject("GameFontNormalSmall")
+        text:SetText(label)
+        text:ClearAllPoints()
+        text:SetPoint("LEFT", button, "RIGHT", gap, 0)
+        local textWidth = text:GetUnboundedStringWidth()
+        button:SetHitRectInsets(0, -(textWidth + 2), 0, 0)
+        return button:GetWidth() + gap + textWidth
     end
 
     local radioDefs = {
@@ -576,78 +580,53 @@ function wt.CreateOptionsPopup(parent)
     for i, def in ipairs(radioDefs) do
         local radio = addRadio(popup.radios, "$parentRadio" .. i, title, setGrouping)
         radio.value = def.mode
-        labelRadio(radio, def.label)
+        baseContentWidth = math.max(baseContentWidth, labelOption(radio, def.label, 2))
     end
 
-    local function addKnownCheckbox(name, caption, anchor, x, set)
+    local function addCheckbox(name, caption, anchor, x, set)
         local check = CreateFrame("CheckButton", name, popup, "UICheckButtonTemplate")
         check:SetSize(22, 22)
         check:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", x, -4)
-        local text = check.text or check.Text
-        text:SetFontObject("GameFontNormalSmall")
-        text:SetText(caption)
-        text:ClearAllPoints()
-        text:SetPoint("LEFT", check, "RIGHT", 0, 0)
-        check:SetHitRectInsets(0, -(text:GetStringWidth() + 2), 0, 0)
+        baseContentWidth = math.max(baseContentWidth, checkboxOffset + labelOption(check, caption, 0))
         check:SetScript("OnClick", function(self)
             PlaySound(SOUNDKIT.U_CHAT_SCROLL_BUTTON)
             set(self:GetChecked())
         end)
         return check
     end
-    local showKnown = addKnownCheckbox("$parentShowKnown", wt.L.LEDGER_SHOW_KNOWN, popup.radios[#popup.radios], -3,
+    local showKnown = addCheckbox("$parentShowKnown", wt.L.LEDGER_SHOW_KNOWN, popup.radios[#popup.radios], checkboxOffset,
         function(value)
             WT_ShowKnownWeaponSkills = value
             wt:ApplyFilter()
         end)
-    local showKnownAbilities = addKnownCheckbox("$parentShowKnownAbilities", wt.L.SHOW_KNOWN_ABILITIES, showKnown, 0,
+    local showKnownAbilities = addCheckbox("$parentShowKnownAbilities", wt.L.SHOW_KNOWN_ABILITIES, showKnown, 0,
         wt.SetShowKnownAbilities)
 
     -- forever has this in its settings window
     local hideMinimap, enableProfessions
     if not wt.isForever() then
-        hideMinimap = CreateFrame("CheckButton", "$parentHideMinimap", popup, "UICheckButtonTemplate")
-        hideMinimap:SetSize(22, 22)
-        hideMinimap:SetPoint("TOPLEFT", showKnownAbilities, "BOTTOMLEFT", 0, -4)
-        local hideMinimapText = hideMinimap.text or hideMinimap.Text
-        hideMinimapText:SetFontObject("GameFontNormalSmall")
-        hideMinimapText:SetText(wt.L.HIDE_MINIMAP_ICON)
-        hideMinimapText:ClearAllPoints()
-        hideMinimapText:SetPoint("LEFT", hideMinimap, "RIGHT", 0, 0)
-        hideMinimap:SetHitRectInsets(0, -(hideMinimapText:GetStringWidth() + 2), 0, 0)
-        hideMinimap:SetScript("OnClick", function(self)
-            PlaySound(SOUNDKIT.U_CHAT_SCROLL_BUTTON)
-            wt.SetMinimapHidden(self:GetChecked())
-            -- the minimap button's own popup would otherwise reopen with the button
-            if not popup:IsVisible() then popup:Hide() end
-        end)
-        basePopupHeight = basePopupHeight + 26
-        enableProfessions = CreateFrame("CheckButton", "$parentEnableProfessions", popup, "UICheckButtonTemplate")
-        enableProfessions:SetSize(22, 22)
-        enableProfessions:SetPoint("TOPLEFT", hideMinimap, "BOTTOMLEFT", 0, -4)
-        local text = enableProfessions.text or enableProfessions.Text
-        text:SetFontObject("GameFontNormalSmall")
-        text:SetText(wt.L.ENABLE_PROFESSIONS)
-        text:ClearAllPoints()
-        text:SetPoint("LEFT", enableProfessions, "RIGHT", 0, 0)
-        enableProfessions:SetHitRectInsets(0, -(text:GetStringWidth() + 2), 0, 0)
-        enableProfessions:SetScript("OnClick", function(self)
-            PlaySound(SOUNDKIT.U_CHAT_SCROLL_BUTTON)
-            wt.SetProfessionsEnabled(self:GetChecked())
-        end)
-        basePopupHeight = basePopupHeight + 26
+        hideMinimap = addCheckbox("$parentHideMinimap", wt.L.HIDE_MINIMAP_ICON, showKnownAbilities, 0,
+            function(value)
+                wt.SetMinimapHidden(value)
+                -- the minimap button's own popup would otherwise reopen with the button
+                if not popup:IsVisible() then popup:Hide() end
+            end)
+        enableProfessions = addCheckbox("$parentEnableProfessions", wt.L.ENABLE_PROFESSIONS, hideMinimap, 0,
+            wt.SetProfessionsEnabled)
+        basePopupHeight = basePopupHeight + 52
         popup:SetHeight(basePopupHeight)
     end
     popup.hideMinimap = hideMinimap
     popup.enableProfessions = enableProfessions
 
     local iconTitle = popup:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    iconTitle:SetPoint("TOPLEFT", enableProfessions or hideMinimap or showKnownAbilities, "BOTTOMLEFT", 3, -8)
+    iconTitle:SetPoint("TOPLEFT", enableProfessions or hideMinimap or showKnownAbilities, "BOTTOMLEFT", -checkboxOffset, -8)
     iconTitle:SetText(wt.L.ADDON_ICON_TITLE)
     local iconPicker = wt.createIconPicker(popup)
     iconPicker:SetPoint("TOPLEFT", iconTitle, "BOTTOMLEFT", 0, -6)
     iconPicker:Setup(wt.SpellbookIcon)
     wt.SpellbookIcon.onChanged(function() iconPicker:Refresh() end)
+    baseContentWidth = math.max(baseContentWidth, iconTitle:GetUnboundedStringWidth(), iconPicker:GetWidth())
 
     local providerTitle = popup:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     providerTitle:SetPoint("TOPLEFT", iconPicker, "BOTTOMLEFT", 0, -8)
@@ -674,11 +653,13 @@ function wt.CreateOptionsPopup(parent)
         local providers = wt.waypointProviders()
         local count = #providers > 1 and #providers or 0
         local active = wt.activeWaypointProvider()
+        local contentWidth = baseContentWidth
+        if count > 0 then contentWidth = math.max(contentWidth, providerTitle:GetUnboundedStringWidth()) end
         for i = 1, count do
             local radio = self.providerRadios[i]
                 or addRadio(self.providerRadios, "$parentProviderRadio" .. i, providerTitle, wt.setWaypointProvider)
             radio.value = providers[i].id
-            labelRadio(radio, providers[i].name)
+            contentWidth = math.max(contentWidth, labelOption(radio, providers[i].name, 2))
             radio:SetChecked(providers[i] == active)
         end
         for i, radio in ipairs(self.providerRadios) do
@@ -688,6 +669,7 @@ function wt.CreateOptionsPopup(parent)
         iconPicker:Refresh()
         local height = basePopupHeight + sectionTitleHeight + iconPicker:GetHeight() + sectionSpacing
         if count > 0 then height = height + sectionTitleHeight + providerRowHeight * count end
+        self:SetWidth(math.max(minPopupWidth, contentWidth + 2 * inset))
         self:SetHeight(height)
     end)
     return popup
