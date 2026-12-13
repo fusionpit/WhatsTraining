@@ -480,11 +480,11 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
         end
     end
 
-    local stickDirection, stickDelay, stickInterval
+    local input = Forever.createGamepadInput(root, move)
     local menuReturn, spellMenuPosition
     -- returns whether to open the toggled menu
     local function beginToggle(shown)
-        stickDirection = nil
+        input:StopRepeat()
         local origin = selected == total and total or selected and selected.spell or menuReturn
         hideMenus()
         search:ClearFocus()
@@ -538,7 +538,7 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
     local searchReturn
     search:HookScript("OnEditFocusGained", function()
         searchReturn = selected and selected.spell
-        stickDirection = nil
+        input:StopRepeat()
         hideMenus(); clearSelection()
     end)
     search:HookScript("OnEditFocusLost", function()
@@ -558,43 +558,33 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
         spellMenuPosition = nil
         returnFromMenu(position)
     end }
-    local held, closing, capture = {}, false, false
-    local connected, buttonKeys = false, {}
+    local held, closing = {}, false
     local nativeTab, nativeButton
     local function canNavigateWithStick()
         return root:IsShown() and not InCombatLockdown() and not closing
             and not menuShown() and not search:HasFocus()
     end
-    local function releaseCapture()
-        if capture and not InCombatLockdown() then
-            root:EnableGamePadButton(false)
-            root:EnableGamePadStick(false)
-            capture = false
-        end
-    end
     root:SetScript("OnHide", function()
-        stickDirection = nil
+        input:StopRepeat()
         subgrid, paneSelections = nil, {}
         clearSelection()
         search:ClearFocus()
         hideMenus()
         held, closing = {}, false
-        releaseCapture()
+        input:SetCapture(false)
     end)
     root:SetScript("OnShow", function() wt:ApplyFilter() end)
     local function enterBook(book)
         if root:IsShown() or InCombatLockdown() or not book or not placeCover(book) then return end
         held, closing = {}, false
         nativeTab, nativeButton = book:GetTab(), SmartNavigation:GetCurrentButton()
-        root:EnableGamePadButton(true)
-        root:EnableGamePadStick(true)
-        capture = true
+        input:SetCapture(true)
         hideNativeBookTooltip(book)
         root:Show()
         updatePreview(nil)
     end
     root.previewTab:SetScript("OnClick", function()
-        if root.previewTab:IsVisible() and connected then enterBook(activeBook()) end
+        if root.previewTab:IsVisible() and input.connected then enterBook(activeBook()) end
     end)
     root:SetScript("OnGamePadButtonDown", function(_, button)
         if InCombatLockdown() or closing or held[button] then return false end
@@ -630,17 +620,17 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
             if button == "PAD1" then search:ClearFocus()
             elseif button == "PAD3" then search:SetText("") end
         elseif (button == "PADLTRIGGER" or button == "PADRTRIGGER") and mainFrame.expanded and mainFrame.sideBySide then
-            stickDirection = nil
+            input:StopRepeat()
             switchPane(button == "PADLTRIGGER" and mainFrame or mainFrame.weaponPage)
         elseif button == "PAD1" then
-            stickDirection = nil
+            input:StopRepeat()
             if not subgrid and canFold(selected) then
                 pendingFoldKey = Forever.collapseKey(selected.collapseSection, selected.collapseLevel)
                 selected:GetScript("OnClick")(selected, "LeftButton")
                 pendingFoldKey = nil
             end
         elseif button == "PADRSTICK" then
-            stickDirection = nil
+            input:StopRepeat()
             toggleGroup()
         elseif button == "PADDUP" or button == "PADDDOWN" or button == "PADDLEFT" or button == "PADDRIGHT" then
             move(button)
@@ -662,74 +652,30 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
     end)
     root:SetScript("OnGamePadStick", function(_, stick, x, y)
         if stick ~= "Movement" then return false end
-        local strength = math.max(math.abs(x), math.abs(y))
-        if strength < 0.3 or not canNavigateWithStick() then
-            stickDirection = nil
-            return false
-        end
-        local direction
-        if math.abs(x) > math.abs(y) then direction = x > 0 and "PADDRIGHT" or "PADDLEFT"
-        else direction = y > 0 and "PADDUP" or "PADDDOWN" end
-        stickInterval = 0.15 - math.min(1, (strength - 0.3) / 0.7) * 0.1
-        if math.abs(x) > math.abs(y) and not subgrid and (not mainFrame.expanded or mainFrame.sideBySide) then
-            stickInterval = 0.25 -- slow down screen jumps
-        end
-        if direction ~= stickDirection then
-            stickDirection, stickDelay = direction, 0.3
-            move(direction)
-        end
+        if canNavigateWithStick() then
+            input:Navigate(x, y, not subgrid and (not mainFrame.expanded or mainFrame.sideBySide))
+        else input:StopRepeat() end
         return false
     end)
     root:SetScript("OnUpdate", function(_, elapsed)
-        if not canNavigateWithStick() then stickDirection = nil end
-        if not stickDirection then return end
-        stickDelay = stickDelay - elapsed
-        if stickDelay <= 0 then
-            move(stickDirection)
-            -- one repeat per frame prevents jumps
-            stickDelay = stickInterval
-        end
+        if canNavigateWithStick() then input:Repeat(elapsed) else input:StopRepeat() end
     end)
     tinsert(UISpecialFrames, root:GetName())
 
-    local wasDown, wasAtEnd = false, false
-    local observer = CreateFrame("Frame", nil, UIParent)
-    local function updateDevice()
-        -- snapshot only on device changes
-        local mapped = C_GamePad and C_GamePad.GetDeviceMappedState and C_GamePad.GetDeviceMappedState()
-        connected, buttonKeys = mapped ~= nil, {}
-        if mapped then
-            for index = 0, mapped.buttonCount - 1 do
-                local key = C_GamePad.ButtonIndexToBinding(index)
-                if key then buttonKeys[#buttonKeys + 1] = key end
-            end
-        end
-        wasDown, wasAtEnd = IsKeyDown("PADRSHOULDER") == true, false
-    end
-    observer:RegisterEvent("GAME_PAD_CONNECTED")
-    observer:RegisterEvent("GAME_PAD_DISCONNECTED")
-    observer:RegisterEvent("GAME_PAD_CONFIGS_CHANGED")
-    observer:RegisterEvent("GAME_PAD_ACTIVE_CHANGED")
-    observer:SetScript("OnEvent", updateDevice)
-    updateDevice()
-    -- observe entry without capturing native input
+    local observer = input:ObserveDevice()
     observer:SetScript("OnUpdate", function()
-        local down = connected and IsKeyDown("PADRSHOULDER") == true
         local book = activeBook()
         local controls = book and book.PagedSpellsFrame.PagingControls
-        local atEnd = connected and book and not book:GetNextCategoryMixin(true)
+        local atEnd = input.connected and book and not book:GetNextCategoryMixin(true)
             and controls:GetCurrentPage() == controls:GetMaxPages() or false
+        local enter = input:PressedAtEdge("PADRSHOULDER", atEnd)
         if root:IsShown() then
-            if InCombatLockdown() or not connected or not book or not placeCover(book) then
+            if InCombatLockdown() or not input.connected or not book or not placeCover(book) then
                 root:Hide()
             elseif book:GetTab() ~= nativeTab or SmartNavigation:GetCurrentButton() ~= nativeButton then
                 root:Hide()
             elseif closing then
-                local anyDown = false
-                for _, key in ipairs(buttonKeys) do
-                    if IsKeyDown(key) then anyDown = true; break end
-                end
-                if not anyDown then root:Hide() end
+                if input:AllReleased() then root:Hide() end
             elseif selected and (not selected:IsVisible() or (selected ~= total and not selected.spell)
                 or not selectedPage:IsVisible()) then
                 restoreSelection()
@@ -737,11 +683,9 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
             -- SmartNavigation retains its native focus while the overlay is open.
             if root:IsShown() then hideNativeBookTooltip(book) end
         else
-            releaseCapture() -- Defer protected cleanup until combat ends.
-            if down and not wasDown and wasAtEnd and atEnd then enterBook(book) end
+            input:SetCapture(false) -- Defer protected cleanup until combat ends.
+            if enter then enterBook(book) end
         end
-        -- may need to use button events if we miss short taps
-        wasDown, wasAtEnd = down, atEnd
-        updatePreview(connected and book, atEnd and not InCombatLockdown())
+        updatePreview(input.connected and book, atEnd and not InCombatLockdown())
     end)
 end

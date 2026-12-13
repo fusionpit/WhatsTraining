@@ -257,7 +257,7 @@ end)
 
 -- controller: R on the crafting overlay opens this list, which owns gamepad input while shown
 -- X unpins the selected row and B closes, so rows drop their Unpin buttons
-local STICK_DEADZONE, STICK_REPEAT, PAD_BOTTOM = 0.3, 0.12, 4
+local PAD_BOTTOM = 4
 local pad
 RS.PinsPad = {}
 
@@ -299,13 +299,6 @@ local function padRefresh()
     pad.window:SetSize(WIDTH, CHROME + PAD_BOTTOM + math.min(#pins, MAX_ROWS) * ROW_HEIGHT)
     pad.scroll:SetDataProvider(CreateDataProvider(pins), ScrollBoxConstants.RetainScrollPosition)
     padSelect(pad.index)
-end
-
-local function setCapture(on)
-    if pad.capture == on or InCombatLockdown() then return end
-    pad.window:EnableGamePadButton(on)
-    pad.window:EnableGamePadStick(on)
-    pad.capture = on
 end
 
 local function padButton(button)
@@ -366,28 +359,22 @@ local function padCreate()
     pad.glow = RS.Style.FocusGlow(window, "pins")
     pad.glow:Show()
 
+    pad.input = wt.Forever.createGamepadInput(window, function(step) padSelect((pad.index or 0) + step) end)
     window:SetScript("OnGamePadButtonDown", function(_, button) padButton(button); return false end)
     window:SetScript("OnGamePadStick", function(_, stick, x, y)
-        if stick ~= "Movement" and stick ~= "Left" then return false end
-        local direction = math.abs(y) >= STICK_DEADZONE and math.abs(y) > math.abs(x) and (y > 0 and -1 or 1) or nil
-        if direction ~= pad.stick then
-            pad.stick, pad.delay = direction, 0.3
-            if direction then padSelect((pad.index or 0) + direction) end
-        end
+        if stick == "Movement" or stick == "Left" then pad.input:Scroll(x, y) end
         return false
     end)
     window:SetScript("OnUpdate", function(_, elapsed)
-        if pad.stick then
-            pad.delay = pad.delay - elapsed
-            if pad.delay <= 0 then padSelect((pad.index or 0) + pad.stick); pad.delay = STICK_REPEAT end
-        end
+        pad.input:Repeat(elapsed)
         -- scrolling recycles rows
         if pad.pin and scroll:FindFrame(pad.pin) ~= pad.row then padSelect(pad.index) end
     end)
     window:SetScript("OnHide", function()
         if pad.row then pad.row.padHighlight:Hide() end
-        pad.row, pad.pin, pad.index, pad.stick = nil, nil, nil, nil
-        setCapture(false)
+        pad.row, pad.pin, pad.index = nil, nil, nil
+        pad.input:StopRepeat()
+        pad.input:SetCapture(false)
     end)
     window:Hide()
 end
@@ -400,7 +387,7 @@ function RS.PinsPad.Show()
     if #padPins() == 0 then return end
     if not pad then padCreate() end
     pad.window:Show()
-    setCapture(true)
+    pad.input:SetCapture(true)
     padRefresh()
 end
 RS.Pins.Subscribe(function() if RS.PinsPad.Active() then padRefresh() end end)

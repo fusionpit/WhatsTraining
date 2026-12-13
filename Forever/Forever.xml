@@ -2,6 +2,7 @@
 ..\FrameXML\UI.xsd">
     <Script file="Theme.lua"/>
     <Script file="Layout.lua"/>
+    <Script file="GamepadInput.lua"/>
     <Script file="Widgets.lua"/>
     <Script file="Menu.lua"/>
     <Script file="Settings.lua"/>

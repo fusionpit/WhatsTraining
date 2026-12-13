@@ -12,9 +12,7 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
     local _, filters = search:GetPoint()
     local selectedNode, selectedData, selectedIndex, selectedRow
     local nativeTab, nativeButton
-    local held, closing, capture = {}, false, false
-    local connected, buttonKeys = false, {}
-    local stickDirection, stickDelay, stickInterval
+    local held, closing = {}, false
 
     local settings = view.filterDropdown:GetMenu()
     settings:SetPoint("TOPRIGHT", view.filterDropdown, "BOTTOMRIGHT", 0, -4)
@@ -134,6 +132,7 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
         local node = scroll:FindElementData(index)
         if node then selectNode(node, index) end
     end
+    local input = Forever.createGamepadInput(root, move)
     local function returnFromMenu()
         contextKind = nil
         if root:IsShown() and not menuShown() and not search:HasFocus() then restoreSelection() end
@@ -141,7 +140,7 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
     local contextInput = { forwardedInput = true, onHide = returnFromMenu }
     -- toggling the open menu just closes it
     local function toggleMenu(kind, open)
-        stickDirection = nil
+        input:StopRepeat()
         local show = not hideMenus(kind)
         search:ClearFocus()
         if show then open(); clearSelection() else restoreSelection() end
@@ -169,7 +168,7 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
     end)
     search:HookScript("OnEditFocusGained", function()
         if not root:IsShown() then return end
-        stickDirection = nil
+        input:StopRepeat()
         hideMenus(); clearSelection()
     end)
     search:HookScript("OnEditFocusLost", returnFromMenu)
@@ -189,19 +188,6 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
         end
         return true
     end
-    local function releaseCapture()
-        if capture and not InCombatLockdown() then
-            root:EnableGamePadButton(false)
-            root:EnableGamePadStick(false)
-            capture = false
-        end
-    end
-    local function takeCapture()
-        if capture or InCombatLockdown() then return end
-        root:EnableGamePadButton(true)
-        root:EnableGamePadStick(true)
-        capture = true
-    end
     -- the recipe source popup and the pins list take over input while open
     local function pinsPad() return wt.RecipeSources and wt.RecipeSources.PinsPad end
     local function popupActive()
@@ -218,18 +204,19 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
             if wt.RecipeSources.Hide then wt.RecipeSources.Hide() end
             if pinsPad() then pinsPad().Hide() end
         end
-        stickDirection, selectedNode, selectedData, selectedIndex = nil, nil, nil, nil
+        input:StopRepeat()
+        selectedNode, selectedData, selectedIndex = nil, nil, nil
         clearSelection()
         search:ClearFocus()
         hideMenus()
         page:Hide(); returnTab:Hide()
         held, closing = {}, false
-        releaseCapture()
+        input:SetCapture(false)
     end)
     local syncedAvailable, syncedActive, syncedEdge, syncedPosition, syncedContext
     local syncedScale, syncedLegend, syncedLegendWidth, syncedLegendHeight, syncedPins
     function root:Sync(onlyIfChanged)
-        local available = connected and activeBook() and not InCombatLockdown() or false
+        local available = input.connected and activeBook() and not InCombatLockdown() or false
         local active, edge = self:IsShown(), atEdge()
         local position = WT_ProfessionTabPosition
         local scale = book:GetEffectiveScale() / UIParent:GetEffectiveScale()
@@ -295,22 +282,22 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
     end
     function root:Toggle()
         if self:IsShown() then self:Hide(); return end
-        if not connected or not activeBook() or InCombatLockdown() then return end
+        if not input.connected or not activeBook() or InCombatLockdown() then return end
         nativeTab, nativeButton = selectedNativeTab(), SmartNavigation:GetCurrentButton()
         held, closing = {}, false
-        takeCapture()
+        input:SetCapture(true)
         self:Show()
         self:Sync()
         restoreSelection()
     end
     function root:OpenPositionMenu()
-        if not self:IsShown() or InCombatLockdown() or not connected or not activeBook() then return end
+        if not self:IsShown() or InCombatLockdown() or not input.connected or not activeBook() then return end
         toggleMenu("positions", openPositions)
         self:Sync()
     end
     function root:Deactivate()
         self:Hide()
-        releaseCapture()
+        input:SetCapture(false)
         page:SetParent(book); launcher:SetParent(book); returnTab:SetParent(book)
         view:SetFrameStrata("HIGH")
         launcher:SetFrameStrata(book:GetFrameStrata())
@@ -369,72 +356,38 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
     end)
     root:SetScript("OnGamePadStick", function(_, stick, x, y)
         if stick ~= "Movement" then return false end
-        local strength = math.max(math.abs(x), math.abs(y))
-        if strength < 0.3 or not canNavigate() then stickDirection = nil; return false end
-        local direction
-        if math.abs(x) > math.abs(y) then direction = x > 0 and "PADDRIGHT" or "PADDLEFT"
-        else direction = y > 0 and "PADDUP" or "PADDDOWN" end
-        stickInterval = math.abs(x) > math.abs(y) and 0.25 or 0.15 - math.min(1, (strength - 0.3) / 0.7) * 0.1
-        if direction ~= stickDirection then stickDirection, stickDelay = direction, 0.3; move(direction) end
+        if canNavigate() then input:Navigate(x, y, true) else input:StopRepeat() end
         return false
     end)
     tinsert(UISpecialFrames, root:GetName())
 
-    local observer = CreateFrame("Frame", nil, UIParent)
-    local wasDown, wasAtEdge, previousButton = false, false, entryButton()
-    local function updateDevice()
-        local mapped = C_GamePad and C_GamePad.GetDeviceMappedState and C_GamePad.GetDeviceMappedState()
-        connected, buttonKeys = mapped ~= nil, {}
-        if mapped then
-            for index = 0, mapped.buttonCount - 1 do
-                local key = C_GamePad.ButtonIndexToBinding(index)
-                if key then buttonKeys[#buttonKeys + 1] = key end
-            end
-        end
-        previousButton = entryButton()
-        wasDown, wasAtEdge = IsKeyDown(previousButton) == true, false
-    end
-    for _, event in ipairs({"GAME_PAD_CONNECTED", "GAME_PAD_DISCONNECTED", "GAME_PAD_CONFIGS_CHANGED", "GAME_PAD_ACTIVE_CHANGED"}) do
-        observer:RegisterEvent(event)
-    end
-    observer:SetScript("OnEvent", updateDevice)
-    updateDevice()
+    local observer = input:ObserveDevice()
     observer:SetScript("OnUpdate", function(_, elapsed)
-        if not wt.isGamepadUIEnabled() then releaseCapture(); return end
-        local button = entryButton()
-        local down, edge = connected and IsKeyDown(button) == true, atEdge()
-        if button ~= previousButton then
-            wasDown, wasAtEdge, previousButton = down, false, button
-        end
+        if not wt.isGamepadUIEnabled() then input:SetCapture(false); return end
+        local enter = input:PressedAtEdge(entryButton(), atEdge())
         if root:IsShown() then
-            if not activeBook() or not connected or InCombatLockdown() or selectedNativeTab() ~= nativeTab
+            if not activeBook() or not input.connected or InCombatLockdown() or selectedNativeTab() ~= nativeTab
                 or SmartNavigation:GetCurrentButton() ~= nativeButton then root:Hide()
             elseif popupActive() then
-                releaseCapture()
+                input:SetCapture(false)
                 clearSelection()
-            elseif not capture then
+            elseif not input.captured then
                 -- back from the popup; the next frame restores the selection
                 -- presses made while it had input never reached OnGamePadButtonUp here
                 held = {}
-                takeCapture()
+                input:SetCapture(true)
             elseif closing then
-                local anyDown = false
-                for _, key in ipairs(buttonKeys) do if IsKeyDown(key) then anyDown = true; break end end
-                if not anyDown then root:Hide() end
+                if input:AllReleased() then root:Hide() end
             elseif canNavigate() then
                 if not selectedNode or scroll:FindFrame(selectedNode) ~= selectedRow or not selectedRow
                     or selectedRow.data ~= selectedData then restoreSelection() end
-                if stickDirection then
-                    stickDelay = stickDelay - elapsed
-                    if stickDelay <= 0 then move(stickDirection); stickDelay = stickInterval end
-                end
+                input:Repeat(elapsed)
             end
         else
-            releaseCapture()
-            if down and not wasDown and wasAtEdge and edge then root:Toggle() end
+            input:SetCapture(false)
+            if enter then root:Toggle() end
         end
-        if not canNavigate() then stickDirection = nil end
-        wasDown, wasAtEdge = down, edge
+        if not canNavigate() then input:StopRepeat() end
         root:Sync(true)
     end)
     return root

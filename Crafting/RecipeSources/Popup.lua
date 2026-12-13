@@ -386,7 +386,7 @@ local function insert(parent, nodes, depth)
 end
 
 -- controller: the popup owns gamepad input while shown
-local PAN_SPEED, STICK_DEADZONE, STICK_REPEAT = 300, 0.3, 0.12
+local PAN_SPEED, PAN_DEADZONE = 300, 0.3
 
 function RS.ControllerActive() return frame ~= nil and frame:IsShown() and pad ~= nil and pad.active end
 -- hiding the popup also hides its map
@@ -472,49 +472,36 @@ local function handleButton(button)
     if frame:IsShown() then selectNode(pad.node) end
 end
 
-local function setCapture(on)
-    if pad.capture == on or InCombatLockdown() then return end
-    pad.input:EnableGamePadButton(on)
-    pad.input:EnableGamePadStick(on)
-    pad.capture = on
-end
-
 local function createController()
     pad = {panX = 0, panY = 0}
     pad.menuInput = {forwardedInput = true, onHide = function() pad.menu = false end}
-    local input = CreateFrame("Frame", nil, frame)
-    pad.input = input
-    input:SetScript("OnGamePadButtonDown", function(_, button) handleButton(button); return false end)
-    input:SetScript("OnGamePadStick", function(_, stick, x, y)
+    local receiver = CreateFrame("Frame", nil, frame)
+    pad.input = wt.Forever.createGamepadInput(receiver, move)
+    receiver:SetScript("OnGamePadButtonDown", function(_, button) handleButton(button); return false end)
+    receiver:SetScript("OnGamePadStick", function(_, stick, x, y)
         if stick == "Camera" or stick == "Right" then
             pad.panX, pad.panY = x, y
         elseif stick == "Movement" or stick == "Left" then
-            local direction = math.abs(y) >= STICK_DEADZONE and math.abs(y) > math.abs(x) and (y > 0 and -1 or 1) or nil
-            if direction ~= pad.stick then
-                pad.stick, pad.delay = direction, 0.3
-                if direction and not menuOpen() then move(direction) end
-            end
+            pad.input:Scroll(x, y, menuOpen())
         end
         return false
     end)
-    input:SetScript("OnUpdate", function(_, elapsed)
+    receiver:SetScript("OnUpdate", function(_, elapsed)
         if not pad.active then return end
-        if pad.stick and not menuOpen() then
-            pad.delay = pad.delay - elapsed
-            if pad.delay <= 0 then move(pad.stick); pad.delay = STICK_REPEAT end
-        end
-        if math.abs(pad.panX) >= STICK_DEADZONE or math.abs(pad.panY) >= STICK_DEADZONE then
+        if not menuOpen() then pad.input:Repeat(elapsed) end
+        if math.abs(pad.panX) >= PAN_DEADZONE or math.abs(pad.panY) >= PAN_DEADZONE then
             RS.MapPane.Pan(pad.panX * PAN_SPEED * elapsed, -pad.panY * PAN_SPEED * elapsed)
         end
         -- scrolling recycles rows
         if pad.node and frame.scroll:FindFrame(pad.node) ~= pad.row then selectNode(pad.node) end
     end)
-    input:SetScript("OnHide", function()
+    receiver:SetScript("OnHide", function()
         if pad.row then pad.row:UnlockHighlight() end
-        pad.node, pad.row, pad.stick, pad.panX, pad.panY = nil, nil, nil, 0, 0
+        pad.node, pad.row, pad.panX, pad.panY = nil, nil, 0, 0
+        pad.input:StopRepeat()
         local menu = menuOpen()
         if menu then menu:Hide() end
-        setCapture(false)
+        pad.input:SetCapture(false)
     end)
 
     pad.pointer = CreateFrame("Frame", nil, frame, "SmartNavigationPointerTemplate")
@@ -569,7 +556,7 @@ local function startController()
     frame.recipeName:SetPoint("RIGHT", pad.settingsIcon, "LEFT", -4, 0)
     pad.pointer:SetFrameLevel(frame:GetFrameLevel() + 50)
     pad.pointer.Icon:SetFrameLevel(frame:GetFrameLevel() + 60)
-    setCapture(true)
+    pad.input:SetCapture(true)
     local first
     for _, node in frame.scroll:EnumerateDataProvider() do
         first = first or node
@@ -587,7 +574,7 @@ local function stopController()
     frame.scroll:SetPoint("BOTTOMRIGHT", -30, FOOTER)
     resize()
     frame.recipeName:SetPoint("RIGHT", frame.cog, "LEFT", -4, 0)
-    setCapture(false)
+    pad.input:SetCapture(false)
 end
 
 function RS.Show(row)
