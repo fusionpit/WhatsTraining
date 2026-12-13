@@ -203,9 +203,8 @@ local function categorizeWeaponSkills(playerLevel)
     end
 end
 
--- One wrapper per weapon skill over the shared spellInfo; view-specific fields live on the
--- wrapper, never on spellInfo (the flat view references it too). Stashed unfiltered; applyFilter
--- rebuilds wt.weaponGroupedData from a filtered subset.
+-- grouped views share one wrapper per skill
+-- flat view uses spellInfo directly
 local function buildGroupedWeaponData(playerLevel, isLevelUpEvent)
     wipe(wt.weaponGroupedData)
     wt.weaponWrapperById = {}
@@ -506,9 +505,6 @@ function wt.applyFilter()
     filterCategoryData(wt.spellCategoryData, wt.spellListData)
     filterCategoryData(wt.weaponCategoryData, wt.weaponListData)
 
-    -- Only ONE grouped assembler may run per pass: each stamps wrapper.indent on the
-    -- shared wrappers, so assembling both would clobber the other's indents. Assemble
-    -- exactly the grouped view that is currently selected.
     local mode = WT_WeaponGrouping
     if mode == "weaponskill" then
         buildFilteredSkillGroupedData()

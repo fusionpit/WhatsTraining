@@ -130,7 +130,9 @@ local function showHeading(page, item, y, color, fromAlpha, toAlpha)
     return heading
 end
 
-local function showSkill(row, skill)
+local function showSkill(row, item)
+    -- controller focus follows the same skill across searches, even as rows are rebuilt
+    local skill = item.skill
     row.spell = skill
     row.icon:SetTexture(skill.icon)
     row.name:SetText(skill.name)
