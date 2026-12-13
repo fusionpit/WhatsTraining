@@ -174,10 +174,10 @@ end
 -- skipInvalidation lets a batch invalidate once
 local function setCollapsed(view, node, isCollapsed, skipInvalidation)
     local data = node:GetData()
-    if view.searchBox:GetText() ~= "" then
-        view.searchCollapsed[data.key or data.category] = isCollapsed
-    elseif data.professionID then
-        view.expanded[data.category][data.professionID] = not isCollapsed
+    if data.professionID then
+        data:SetExpanded(view, not isCollapsed)
+    elseif view.query ~= "" then
+        view.searchCollapsed[data.category] = isCollapsed
     else
         view.collapsedSections[data.category] = isCollapsed or nil
     end
@@ -290,13 +290,7 @@ local function initializeProfessionHeader(button, node)
         button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     end
     button.data = data
-    local count = data.recipeCount > 0
-        and string.format(data.recipeCount == 1 and wt.L.RECIPE_COUNT or wt.L.RECIPES_COUNT, data.recipeCount) or ""
-    local notice = data.notice or ""
-    if data.category == Category.LATER and data.rankCount > 0 then
-        notice = "|cffaaaaaa"
-            .. string.format(data.rankCount == 1 and wt.L.RANK_COUNT or wt.L.RANKS_COUNT, data.rankCount) .. "|r"
-    end
+    local count, notice = data:Labels()
     wt.SetCategoryHeader(button, data.profession, node:IsCollapsed())
     button.details:SetText("|cffaaaaaa" .. count .. "|r")
     button.rankNotice:SetText(notice)
@@ -382,9 +376,9 @@ local function rebuildModel(view)
         local inventory = parent:GetData()
         local node = inventory.byProfession[data.professionID]
         if not node then
-            node = parent:Insert({category = category, key = category .. ":" .. data.professionID,
-                professionID = data.professionID, profession = data.profession, id = data.professionID,
-                items = {}, nodes = {}})
+            local group = wt.CreateRecipeGroup(category, data)
+            group.nodes = {}
+            node = parent:Insert(group)
             inventory.byProfession[data.professionID] = node
             tinsert(inventory.nodes, node)
         end
@@ -417,9 +411,8 @@ local function filter(self, resetScroll)
     local roots = provider:GetRootNode():GetNodes()
     clear(roots)
     if selected then
-        local query = strlower(self.searchBox:GetText())
-        local searching = query ~= ""
-        local collapsedSections = searching and self.searchCollapsed or self.collapsedSections
+        self.query = strlower(self.searchBox:GetText())
+        local collapsedSections = self.query ~= "" and self.searchCollapsed or self.collapsedSections
         local nodes = self.categoryNodes
         -- category nodes are empty until the first rebuild
         for _, index in ipairs(#nodes > 0 and wt.RecipeCategoryOrder or nodes) do
@@ -432,35 +425,20 @@ local function filter(self, resetScroll)
                 local subgroup = node:GetData()
                 local recipesShown = node:GetNodes()
                 clear(recipesShown)
-                clear(subgroup.items)
-                subgroup.recipeCount, subgroup.rankCount = 0, 0
-                subgroup.notice = nil
+                subgroup:Reset()
                 if self.selectedProfessions[subgroup.id] then
                     for _, recipeNode in ipairs(subgroup.nodes) do
                         local data = recipeNode:GetData()
-                        if wt.RecipeMatchesFilters(self, data, query) then
+                        if wt.RecipeMatchesFilters(self, data, self.query) then
                             tinsert(recipesShown, recipeNode)
-                            tinsert(subgroup.items, data)
+                            subgroup:Add(data)
                             tinsert(category.items, data)
-                            if data.recipe.rank then
-                                subgroup.rankCount = subgroup.rankCount + 1
-                            else
-                                subgroup.recipeCount = subgroup.recipeCount + 1
-                            end
-                            if data.recipe.rank and (category.category == Category.AVAILABLE
-                                or category.category == Category.SOON) and not subgroup.notice then
-                                subgroup.notice = string.format(
-                                    category.category == Category.AVAILABLE and wt.L.RANK_AVAILABLE or wt.L.RANK_SOON,
-                                    data.rankName and data.rankName ~= "" and data.rankName or wt.L.RANK_UP)
-                            end
                         end
                     end
                 end
                 if #recipesShown > 0 then
                     tinsert(professionsShown, node)
-                    local isExpanded = (searching and not self.searchCollapsed[subgroup.key])
-                        or (not searching and self.expanded[category.category][subgroup.id])
-                    node:SetCollapsed(not isExpanded, false, true)
+                    node:SetCollapsed(not subgroup:IsExpanded(self), false, true)
                 end
             end
             category.count = #category.items

@@ -153,10 +153,11 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
                 local color = categories[data.category].text
                 row.rankBackground:SetColorTexture(color[1], color[2], color[3], 0.07)
                 row.rankBackground:SetShown(not not (recipe and recipe.rank and data.category <= Category.LATER))
-                local notice = profession and data.notice or ""
-                if profession and data.category == Category.LATER and data.rankCount > 0 then
-                    notice = "|cffaaaaaa" .. string.format(
-                        data.rankCount == 1 and wt.L.RANK_COUNT or wt.L.RANKS_COUNT, data.rankCount) .. "|r"
+                local name, notice = data.name, ""
+                if profession then
+                    local count
+                    count, notice = data:Labels()
+                    name = data.profession .. (count ~= "" and "  |cffaaaaaa" .. count .. "|r" or "")
                 end
                 row.notice:SetText(notice)
                 row.notice:SetTextColor(unpack(color))
@@ -167,12 +168,6 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
                 row.label:SetPoint("LEFT", recipe and (self.scoped and 24 or 42) or profession and 22 or 0, 0)
                 if recipe then row.label:SetPoint("RIGHT", row.source, "LEFT", -4, 0)
                 elseif not profession then row.label:SetPoint("RIGHT", row, "RIGHT", -4, 0) end
-                local name = data.name
-                if profession then
-                    local count = data.recipeCount > 0 and string.format(
-                        data.recipeCount == 1 and wt.L.RECIPE_COUNT or wt.L.RECIPES_COUNT, data.recipeCount) or ""
-                    name = data.profession .. (count ~= "" and "  |cffaaaaaa" .. count .. "|r" or "")
-                end
                 row.label:SetText(name)
                 if profession then
                     local noticeWidth = row.notice:GetStringWidth()
@@ -187,8 +182,7 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
                 row.icon:SetShown(not not (recipe or profession))
                 row.icon:ClearAllPoints()
                 row.icon:SetPoint("LEFT", recipe and (self.scoped and 4 or 22) or 2, 0)
-                local expanded = profession and (self.query ~= "" and not self.searchCollapsed[data.key]
-                    or self.query == "" and self.expanded[data.category][data.id])
+                local expanded = profession and data:IsExpanded(self)
                 row.icon:SetTexture(recipe and data.icon or (expanded
                     and "Interface\\Buttons\\UI-MinusButton-Up" or "Interface\\Buttons\\UI-PlusButton-Up"))
             end
@@ -211,20 +205,11 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
                 if selected and wt.RecipeMatchesFilters(self, recipe, self.query) then
                     local id = recipe.professionID
                     if not byID[id] then
-                        byID[id] = {id = id, profession = recipe.profession, category = category, items = {},
-                            key = category .. ":" .. id, recipeCount = 0, rankCount = 0}
+                        byID[id] = wt.CreateRecipeGroup(category, recipe)
                         tinsert(professions, byID[id])
                     end
                     recipe.category = category
-                    tinsert(byID[id].items, recipe)
-                    local count = recipe.recipe.rank and "rankCount" or "recipeCount"
-                    byID[id][count] = byID[id][count] + 1
-                    if recipe.recipe.rank and (category == Category.AVAILABLE or category == Category.SOON)
-                        and not byID[id].notice then
-                        byID[id].notice = string.format(
-                            category == Category.AVAILABLE and wt.L.RANK_AVAILABLE or wt.L.RANK_SOON,
-                            recipe.rankName and recipe.rankName ~= "" and recipe.rankName or wt.L.RANK_UP)
-                    end
+                    byID[id]:Add(recipe)
                 end
             end
             table.sort(professions, wt.ProfessionLess)
@@ -246,8 +231,7 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
                 tinsert(items, {category = category, name = heading, count = count})
                 for _, profession in ipairs(professions) do
                     if not self.scoped then tinsert(items, profession) end
-                    if self.scoped or (self.query ~= "" and not self.searchCollapsed[profession.key])
-                        or (self.query == "" and self.expanded[category][profession.id]) then
+                    if self.scoped or profession:IsExpanded(self) then
                         for _, recipe in ipairs(profession.items) do tinsert(items, recipe) end
                     end
                 end
@@ -350,8 +334,7 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
                     openMenu(self, function(_, menu)
                         wt.GenerateRecipeRowMenu(menuData, menu, not view.scoped and function(isCollapsed)
                             for _, profession in ipairs(professions) do
-                                if view.query ~= "" then view.searchCollapsed[profession.key] = isCollapsed
-                                else view.expanded[data.category][profession.id] = not isCollapsed end
+                                profession:SetExpanded(view, not isCollapsed)
                             end
                             PlaySound(SOUNDKIT.U_CHAT_SCROLL_BUTTON)
                             view:Filter()
@@ -361,8 +344,7 @@ function wt.CreateSkillsRecipeList(page, scoped, maxRows)
                 elseif button == "LeftButton" and data.recipe then
                     wt.LinkRecipe(data.recipe)
                 elseif button == "LeftButton" and data.items then
-                    if view.query ~= "" then view.searchCollapsed[data.key] = not view.searchCollapsed[data.key]
-                    else view.expanded[data.category][data.id] = not view.expanded[data.category][data.id] end
+                    data:SetExpanded(view, not data:IsExpanded(view))
                     view:Filter()
                 end
             end)

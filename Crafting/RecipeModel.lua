@@ -107,6 +107,56 @@ function wt.ProfessionLess(a, b)
     return a.profession < b.profession
 end
 
+local RecipeGroup = {}
+RecipeGroup.__index = RecipeGroup
+
+function wt.CreateRecipeGroup(category, row)
+    local id = row.professionID
+    local group = setmetatable({category = category, id = id, professionID = id, profession = row.profession,
+        key = category .. ":" .. id, items = {}}, RecipeGroup)
+    group:Reset()
+    return group
+end
+
+function RecipeGroup:Reset()
+    for i = #self.items, 1, -1 do self.items[i] = nil end
+    self.recipeCount, self.rankCount, self.notice = 0, 0, nil
+end
+
+function RecipeGroup:Add(row)
+    tinsert(self.items, row)
+    if not row.recipe.rank then
+        self.recipeCount = self.recipeCount + 1
+        return
+    end
+    self.rankCount = self.rankCount + 1
+    if self.rankCount == 1 and (self.category == Category.AVAILABLE or self.category == Category.SOON) then
+        self.notice = string.format(self.category == Category.AVAILABLE and wt.L.RANK_AVAILABLE or wt.L.RANK_SOON,
+            row.rankName and row.rankName ~= "" and row.rankName or wt.L.RANK_UP)
+    end
+end
+
+function RecipeGroup:Labels()
+    local count = self.recipeCount > 0
+        and string.format(self.recipeCount == 1 and wt.L.RECIPE_COUNT or wt.L.RECIPES_COUNT, self.recipeCount) or ""
+    local notice = self.notice or ""
+    if self.category == Category.LATER and self.rankCount > 0 then
+        notice = "|cffaaaaaa" .. string.format(self.rankCount == 1 and wt.L.RANK_COUNT or wt.L.RANKS_COUNT,
+            self.rankCount) .. "|r"
+    end
+    return count, notice
+end
+
+function RecipeGroup:IsExpanded(view)
+    if view.query ~= "" then return not view.searchCollapsed[self.key] end
+    return view.expanded[self.category][self.id]
+end
+
+function RecipeGroup:SetExpanded(view, expanded)
+    if view.query ~= "" then view.searchCollapsed[self.key] = not expanded
+    else view.expanded[self.category][self.id] = expanded end
+end
+
 function wt.GetRecipeSources(recipe)
     local sources = wt.RecipeSources
     return sources and sources.sourceOverrides and sources.sourceOverrides[recipe.spell] or recipe.source or {}
