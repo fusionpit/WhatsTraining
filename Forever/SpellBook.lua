@@ -1,7 +1,6 @@
 local _, wt = ...
 local Forever = wt.Forever
-local tooltip = Forever.tooltip
-local label, hideTooltip, createPage = Forever.label, Forever.hideTooltip, Forever.createPage
+local label, createPage = Forever.label, Forever.createPage
 local views, updatePage, endsSplit = Forever.views, Forever.updatePage, Forever.endsSplit
 local createCategoryBanner, updateBanner = Forever.createCategoryBanner, Forever.updateBanner
 
@@ -318,13 +317,13 @@ local function createLedger(mainFrame)
     local function showBreakdown()
         local spells, header = wt.availableSpells()
         if not header then return end
-        tooltip:SetOwner(totalHover, "ANCHOR_RIGHT")
+        local tooltip = wt.PrepareTooltip(totalHover)
         wt.addPricingBlock(tooltip, header, spells)
         tooltip:Show()
     end
     totalHover:SetScript("OnEnter", showBreakdown)
-    totalHover:SetScript("OnLeave", hideTooltip)
-    totalHover:SetScript("OnHide", hideTooltip)
+    totalHover:SetScript("OnLeave", wt.HideTooltip)
+    totalHover:SetScript("OnHide", wt.HideTooltip)
     totalHover:SetScript("OnMouseUp", function(_, button)
         if button == "RightButton" then Forever.openContextMenu(totalHover, wt.priceMenuGenerator) end
     end)
@@ -345,7 +344,7 @@ local function createLedger(mainFrame)
     mainFrame.total:SetPoint("RIGHT", arrow, "LEFT", -2, 4)
     arrow:SetupMenu(wt.priceMenuGenerator)
     arrow:HookScript("OnEnter", showBreakdown)
-    arrow:HookScript("OnLeave", function() hideTooltip(totalHover) end)
+    arrow:HookScript("OnLeave", function() wt.HideTooltip(totalHover) end)
     totalHover:RegisterEvent("UPDATE_FACTION")
     totalHover:RegisterEvent("PLAYER_PVP_RANK_CHANGED")
     totalHover:SetScript("OnEvent", wt.RefreshUI)
@@ -630,12 +629,12 @@ function wt.CreateFrame()
         sync()
     end)
     launcher:SetScript("OnEnter", function(self)
-        tooltip:SetOwner(self, "ANCHOR_RIGHT")
+        local tooltip = wt.PrepareTooltip(self)
         tooltip:SetText(wt.L.TAB_TEXT)
         tooltip:Show()
     end)
-    launcher:SetScript("OnLeave", hideTooltip)
-    launcher:SetScript("OnHide", hideTooltip)
+    launcher:SetScript("OnLeave", wt.HideTooltip)
+    launcher:SetScript("OnHide", wt.HideTooltip)
 
     -- cover the toolbar, having sync set the left edge
     attic = cover()
@@ -664,15 +663,16 @@ function wt.CreateFrame()
     if controller then
         wt.ApplyTheme()
         root:SetFrameStrata("TOOLTIP")
-        root:SetFrameLevel(500)
-        mainFrame:SetFrameLevel(502)
+        root:SetFrameLevel(wt.FrameLevel.OVERLAY)
+        mainFrame:SetFrameLevel(root:GetFrameLevel() + 2)
         EventUtil.ContinueOnAddOnLoaded("Blizzard_PlayerSpells", function()
             createLedger(mainFrame)
+            local tabLevel = root:GetFrameLevel() + 5
             launcher:SetParent(root)
-            launcher:SetFrameLevel(505)
+            launcher:SetFrameLevel(tabLevel)
             selectTab(launcher, true)
             launcher:Show()
-            returnTab:SetFrameLevel(505)
+            returnTab:SetFrameLevel(tabLevel)
             launcher:SetScript("OnClick", function() root:Hide() end)
             returnTab:SetScript("OnClick", function() root:Hide() end)
             local rbIcon = CreateFrame("Frame", nil, root, "InputIconTextureFrameTemplate")
@@ -681,13 +681,13 @@ function wt.CreateFrame()
             rbIcon:SetInputKey(GAMEPAD_SHOULDER_RIGHT)
             rbIcon:SetPressable()
             rbIcon:EnableMouse(false)
-            rbIcon:SetFrameLevel(505)
+            rbIcon:SetFrameLevel(tabLevel)
             previewTab = makeTab("WhatsTrainingControllerPreview", UIParent)
             root.previewTab = previewTab
             previewTab:Hide()
             previewTab:EnableMouse(true)
             previewTab:SetFrameStrata("HIGH")
-            previewTab:SetFrameLevel(505)
+            previewTab:SetFrameLevel(tabLevel)
             selectTab(previewTab, false)
             local cornerRB = CreateFrame("Frame", nil, previewTab, "InputIconTextureFrameTemplate")
             previewTab.rbIcon = cornerRB

@@ -322,6 +322,8 @@ local function padCreate()
     pad = {}
     local window = CreateFrame("Frame", nil, UIParent, "BackdropTemplate")
     pad.window = window
+    window:SetFrameStrata("TOOLTIP")
+    window:SetFrameLevel(wt.FrameLevel.SOURCES)
     window:SetPoint("CENTER", 0, 30)
     window:SetClampedToScreen(true)
     window:EnableMouse(true)
@@ -348,6 +350,8 @@ local function padCreate()
     pad.pointer.IntroAnim:Stop()
     -- the template's arrow sits at HIGH strata, below this window
     pad.pointer.Icon:SetFrameStrata("TOOLTIP")
+    pad.pointer:SetFrameLevel(window:GetFrameLevel() + 50)
+    pad.pointer.Icon:SetFrameLevel(window:GetFrameLevel() + 60)
     pad.pointer.Icon.Cursor:SetSize(18, 30)
     pad.pointer.Icon.Cursor:ClearAllPoints()
     pad.pointer.Icon.Cursor:SetPoint("RIGHT", pad.pointer.Icon, "CENTER")
@@ -395,12 +399,7 @@ function RS.PinsPad.Hide() if pad then pad.window:Hide() end end
 function RS.PinsPad.Show()
     if #padPins() == 0 then return end
     if not pad then padCreate() end
-    -- controller views sit at TOOLTIP strata
-    pad.window:SetFrameStrata("TOOLTIP")
     pad.window:Show()
-    pad.window:Raise()
-    pad.pointer:SetFrameLevel(pad.window:GetFrameLevel() + 50)
-    pad.pointer.Icon:SetFrameLevel(pad.window:GetFrameLevel() + 60)
     setCapture(true)
     padRefresh()
 end

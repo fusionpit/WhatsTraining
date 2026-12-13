@@ -612,9 +612,11 @@ function RS.Show(row)
     frame.scroll:SetDataProvider(provider)
     local gamepad = wt.isGamepadUIEnabled()
     -- controller views sit at TOOLTIP strata
-    frame:SetFrameStrata((gamepad or wt.ControllerFrame and wt.ControllerFrame:IsShown()) and "TOOLTIP" or "DIALOG")
+    local overlay = gamepad or wt.ControllerFrame and wt.ControllerFrame:IsShown()
+    frame:SetFrameStrata(overlay and "TOOLTIP" or "DIALOG")
+    if overlay then frame:SetFrameLevel(wt.FrameLevel.SOURCES) end
     frame:Show()
-    frame:Raise()
+    if not overlay then frame:Raise() end
     resize()
     if gamepad then startController() else stopController() end
     return frame

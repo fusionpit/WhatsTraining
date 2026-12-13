@@ -7,7 +7,7 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
     root:Hide()
     root:SetAllPoints(book)
     root:SetFrameStrata("TOOLTIP")
-    root:SetFrameLevel(500)
+    root:SetFrameLevel(wt.FrameLevel.OVERLAY)
     local scroll, search = view.scrollBox, view.searchBox
     local _, filters = search:GetPoint()
     local selectedNode, selectedData, selectedIndex, selectedRow
@@ -93,7 +93,6 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
     end
     local function showTooltip()
         if selectedRow and selectedRow.data and selectedRow.data.recipe and not GetCVarBool("GamepadDisableTooltips") then
-            GameTooltip:SetFrameLevel(view:GetFrameLevel() + 100)
             selectedRow:GetScript("OnEnter")(selectedRow)
         end
     end
@@ -160,7 +159,6 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
     local function openPositions()
         local menu = Forever.openContextMenu(launcher, wt.GenerateProfessionTabMenu, contextInput)
         contextKind = "positions"
-        menu:SetFrameLevel(footer:GetFrameLevel() + 10)
         menu:ClearAllPoints()
         menu:SetPoint("BOTTOMRIGHT", footer, "TOPRIGHT", -10, menu.footer:GetHeight() + 10)
     end
@@ -260,7 +258,7 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
         root:SetScale(scale)
         page:SetFrameLevel(root:GetFrameLevel() + 1)
         view:SetFrameStrata("TOOLTIP")
-        view:SetFrameLevel(page:GetFrameLevel() + 1000)
+        view:SetFrameLevel(wt.FrameLevel.RECIPES)
         launcher:SetFrameStrata("TOOLTIP")
         launcher:SetFrameLevel(view:GetFrameLevel() + 3)
         returnTab:SetFrameLevel(view:GetFrameLevel() + 3)
@@ -346,7 +344,7 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
         elseif button == "PADLSTICK" then
             local disable = not GetCVarBool("GamepadDisableTooltips")
             SetCVar("GamepadDisableTooltips", disable)
-            if disable then GameTooltip:Hide() else showTooltip() end
+            if disable then wt.HideTooltip(view.tooltipRow) else showTooltip() end
         elseif button == "PADFORWARD" then toggleMenu(settings, function() settings:Show() end)
         elseif button == "PADBACK" then
             hideMenus()

@@ -30,7 +30,8 @@ function wt.weaponStatus(row)
     return wt.L.LEDGER_WEAPON_AVAILABLE, "available"
 end
 
-function wt.SetTooltip(tooltip, row, palette)
+function wt.SetTooltip(owner, row, palette)
+    local tooltip = wt.PrepareTooltip(owner)
     palette = palette or wt.ClassicPalette
     if row.npc or row.altTooltipType == "weapon" then
         tooltip:ClearLines()
@@ -89,7 +90,7 @@ function wt.SetTooltip(tooltip, row, palette)
     end
     if row.tooltip then tooltip:AddLine(row.tooltip) end
     tooltip:Show()
-    wt.ShowRankComparison(tooltip, tooltip:GetOwner(), wt.knownRankFor(row))
+    wt.ShowRankComparison(tooltip, owner, wt.knownRankFor(row))
 end
 
 local function openContextMenu(owner, generator)

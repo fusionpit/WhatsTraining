@@ -171,9 +171,6 @@ local function colorIgnored(merchantButton, itemButton)
     )
 end
 
-local sayaadTomeSpellTooltip = CreateFrame("GameTooltip", "WhatsTrainingSayaadTomeTooltip",
-    UIParent, "GameTooltipTemplate")
-
 local ICON_SIZE = 16
 local function createIcon(textureId, parent, point)
     local icon = parent:CreateTexture(nil, "OVERLAY")
@@ -193,15 +190,14 @@ for i = 1, MERCHANT_ITEMS_PER_PAGE do
     parent:SetPoint("BOTTOMRIGHT", itemFrame, "BOTTOMRIGHT", -6, 0)
     parent:SetScript("OnEnter", function(self)
         if not self.tooltip then return end
-        sayaadTomeSpellTooltip:SetOwner(self, "ANCHOR_NONE")
-        sayaadTomeSpellTooltip:SetPoint("BOTTOMLEFT", self, "TOPRIGHT")
-        sayaadTomeSpellTooltip:ClearLines()
-        sayaadTomeSpellTooltip:SetText(self.tooltip)
-        sayaadTomeSpellTooltip:Show()
+        local tooltip = wt.PrepareTooltip(self, "ANCHOR_NONE")
+        tooltip:ClearAllPoints()
+        tooltip:SetPoint("BOTTOMLEFT", self, "TOPRIGHT")
+        tooltip:SetText(self.tooltip)
+        tooltip:Show()
     end)
-    parent:SetScript("OnLeave", function()
-        sayaadTomeSpellTooltip:Hide()
-    end)
+    parent:SetScript("OnLeave", wt.HideTooltip)
+    parent:SetScript("OnHide", wt.HideTooltip)
     local succubusIcon = createIcon(wt.WarlockAltIcons.Succubus, parent, "LEFT")
     local incubusIcon = createIcon(wt.WarlockAltIcons.Incubus, parent, "RIGHT")
     iconFrames[i] = {

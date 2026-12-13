@@ -41,6 +41,27 @@ function wt.MakeMovable(frame, saved, save, defaultY)
     end)
 end
 
+wt.FrameLevel = {
+    OVERLAY = 500,
+    DIALOG = 600,
+    RECIPES = 1500,
+    SOURCES = 1600,
+    MENU = 1800,
+    TOOLTIP = 2000,
+}
+
+function wt.PrepareTooltip(owner, anchor)
+    local tooltip = wt.Tooltip
+    if tooltip:IsShown() and not tooltip:IsOwned(owner) then tooltip:Hide() end
+    tooltip:SetOwner(owner, anchor or "ANCHOR_RIGHT")
+    tooltip:SetFrameLevel(wt.FrameLevel.TOOLTIP)
+    return tooltip
+end
+
+function wt.HideTooltip(owner)
+    if owner and wt.Tooltip:IsOwned(owner) then wt.Tooltip:Hide() end
+end
+
 function wt.HideOwnedTooltip(owner)
     if GameTooltip:IsOwned(owner) then GameTooltip:Hide() end
 end
@@ -98,21 +119,16 @@ wt.SpellbookIcon = wt.createIconSetting("WT_SpellbookIcon", {
     {key = "scroll", texture = "Interface\\Icons\\INV_Scroll_03", name = wt.L.ADDON_ICON_SCROLL},
 })
 
-local iconTooltip
 local function iconEnter(button)
     local picker = button.picker
     picker.focusedIconIndex = button.index
     if picker.onEnter then picker.onEnter(picker) end
-    if not iconTooltip then
-        iconTooltip = CreateFrame("GameTooltip", "WhatsTrainingMenuTooltip", UIParent, "GameTooltipTemplate")
-    end
-    iconTooltip:SetOwner(button, "ANCHOR_RIGHT")
-    iconTooltip:SetFrameLevel(picker:GetParent():GetFrameLevel() + 10)
-    iconTooltip:SetText(picker.setting.choices[button.index].name)
-    iconTooltip:Show()
+    local tooltip = wt.PrepareTooltip(button)
+    tooltip:SetText(picker.setting.choices[button.index].name)
+    tooltip:Show()
 end
 local function iconLeave(button)
-    if iconTooltip and iconTooltip:IsOwned(button) then iconTooltip:Hide() end
+    wt.HideTooltip(button)
     if button.picker.onLeave then button.picker.onLeave(button.picker) end
 end
 local function iconClick(button)

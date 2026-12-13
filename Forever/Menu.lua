@@ -469,7 +469,9 @@ function Forever.createMenu(parent, generator, owner, rootMenu)
     menu.y, menu.width = -8, 50 + 16
     if name then tinsert(UISpecialFrames, name) end
     menu:SetFrameStrata("TOOLTIP")
-    menu:SetFrameLevel(parent:GetFrameLevel() + 80)
+    menu:SetFrameLevel(rootMenu and parent:GetFrameLevel() + 10 or wt.FrameLevel.MENU)
+    -- dropdown parents move between the native page and the controller overlay
+    if not rootMenu then menu:SetFixedFrameLevel(true) end
     menu:SetClampedToScreen(true)
     menu.backing = menu:CreateTexture(nil, "BACKGROUND")
     menu.backing:SetPoint("TOPLEFT", -10, 3)
@@ -520,7 +522,6 @@ function Forever.openContextMenu(owner, generator, input)
     if menu:IsShown() and menu.owner ~= owner then menu:Hide() end
     menu.owner, menu.generator = owner, generator
     menu.forwardedInput, menu.closeCallback = input and input.forwardedInput, input and input.onHide
-    menu:SetFrameLevel(owner:GetFrameLevel() + 80)
     menu:SetScale(owner:GetEffectiveScale() / UIParent:GetEffectiveScale())
     menu:ClearAllPoints()
     if wt.isGamepadUIEnabled() then

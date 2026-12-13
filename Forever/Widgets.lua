@@ -8,10 +8,6 @@ local SKILL_HEIGHT = 42
 local CONTENT_RISE = 16
 local HEADER_CAP_FRACTION = 8 / 1024
 
-local tooltip = CreateFrame("GameTooltip", "WhatsTrainingForeverTooltip", UIParent, "GameTooltipTemplate")
-tooltip:HookScript("OnHide", wt.HideRankComparison)
-Forever.tooltip = tooltip
-
 local function label(parent, text, font, x, y)
     local value = parent:CreateFontString(nil, "OVERLAY", font)
     value:SetPoint("TOPLEFT", parent, "TOPLEFT", x, y)
@@ -40,26 +36,19 @@ function Forever.setCollapseIcon(frame, anchor, text, collapsed)
     frame.toggle:Show()
 end
 
-local function hideTooltip(self)
-    if tooltip:IsOwned(self) then
-        tooltip:Hide()
-    end
-end
-
 local function showTooltip(self)
     local row = self.spell
     if not row then return end
     if row.isHeader and not row.npc and not (row.cost and row.cost > 0) then return end
-    tooltip:SetOwner(self, "ANCHOR_RIGHT")
-    wt.SetTooltip(tooltip, row, wt.Theme)
+    wt.SetTooltip(self, row, wt.Theme)
 end
 
 local function categoryScripts(header)
     header:EnableMouse(true)
     header:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     header:SetScript("OnEnter", showTooltip)
-    header:SetScript("OnLeave", hideTooltip)
-    header:SetScript("OnHide", hideTooltip)
+    header:SetScript("OnLeave", wt.HideTooltip)
+    header:SetScript("OnHide", wt.HideTooltip)
     header:SetScript("OnClick", function(self, button)
         -- left click folds the section, except in search results, which show everything
         if button == "LeftButton" and self.collapsible and wt.filter == "" then
@@ -138,8 +127,8 @@ local function createRow(page, parent)
     row:SetHighlightTexture(highlight)
     row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     row:SetScript("OnEnter", showTooltip)
-    row:SetScript("OnLeave", hideTooltip)
-    row:SetScript("OnHide", hideTooltip)
+    row:SetScript("OnLeave", wt.HideTooltip)
+    row:SetScript("OnHide", wt.HideTooltip)
     row:SetScript("OnClick", function(self, button)
         local target = self
         local plainLeft = button == "LeftButton" and not IsShiftKeyDown()
@@ -366,7 +355,7 @@ local function createCityIcon(parent)
     frame.border:SetPoint("CENTER")
     frame.border:SetSize(40, 40)
     frame:SetScript("OnEnter", function(self)
-        tooltip:SetOwner(self, "ANCHOR_RIGHT")
+        local tooltip = wt.PrepareTooltip(self)
         tooltip:SetText(self.city.name)
         if self.spell then
             for _, trainer in ipairs(wt.WeaponSkills[self.spell.id].trainers[wt.playerFaction]) do
@@ -378,13 +367,13 @@ local function createCityIcon(parent)
         end
         tooltip:Show()
     end)
-    frame:SetScript("OnLeave", hideTooltip)
-    frame:SetScript("OnHide", hideTooltip)
+    frame:SetScript("OnLeave", wt.HideTooltip)
+    frame:SetScript("OnHide", wt.HideTooltip)
     return frame
 end
 
 local function setCityIcon(frame, city, spell, available)
-    hideTooltip(frame)
+    wt.HideTooltip(frame)
     frame.city, frame.spell = city, spell
     frame.icon:SetTexture(city.icon)
     frame.icon:SetShown(available)
@@ -472,7 +461,6 @@ Forever.TRAINER_ROW_HEIGHT = TRAINER_ROW_HEIGHT
 Forever.SKILL_HEIGHT = SKILL_HEIGHT
 Forever.CONTENT_RISE = CONTENT_RISE
 Forever.label = label
-Forever.hideTooltip = hideTooltip
 Forever.createCityIcon = createCityIcon
 Forever.setCityIcon = setCityIcon
 Forever.createPage = createPage

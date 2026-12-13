@@ -1,6 +1,5 @@
 local _, wt = ...
 local Forever = wt.Forever
-local tooltip = Forever.tooltip
 local BANNER_TOP, CLIP_TOP = 52, 34
 local CONTROLLER_BANNER_TOP, CONTROLLER_CLIP_TOP = 54, 38
 -- CharacterSelect.xml faction colors.
@@ -97,7 +96,7 @@ local function createCategoryBanner(frame, selectView)
     banner:SetScript("OnEnter", function(self)
         self.glowTarget = 0.25
         self:SetScript("OnUpdate", updateGlow)
-        tooltip:SetOwner(self, "ANCHOR_LEFT")
+        local tooltip = wt.PrepareTooltip(self, "ANCHOR_LEFT")
         tooltip:SetText(showingWeapons(frame) and wt.L.LEDGER_CLASS_SPELLS or wt.L.WEAPON_SKILLS_HEADER)
         tooltip:Show()
     end)
@@ -105,14 +104,14 @@ local function createCategoryBanner(frame, selectView)
         self.glowTarget = 0
         self:SetScript("OnUpdate", updateGlow)
         releaseBadge(self)
-        Forever.hideTooltip(self)
+        wt.HideTooltip(self)
     end)
     banner:SetScript("OnHide", function(self)
         self:SetScript("OnUpdate", nil)
         self.glow:SetAlpha(0)
         self.borderGlow:SetAlpha(0)
         releaseBadge(self)
-        Forever.hideTooltip(self)
+        wt.HideTooltip(self)
     end)
     return banner
 end
@@ -139,7 +138,7 @@ local function updateBanner(mainFrame)
         banner.icon:SetAtlas("pvptalents-warmode-swords", false, nil, true)
         banner.icon:SetSize(32 * 0.62, 32 * 0.62)
     end
-    if tooltip:IsOwned(banner) then banner:GetScript("OnEnter")(banner) end
+    if wt.Tooltip:IsOwned(banner) then banner:GetScript("OnEnter")(banner) end
 end
 
 Forever.createCategoryBanner = createCategoryBanner

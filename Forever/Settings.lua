@@ -328,10 +328,11 @@ end
 function wt.OpenSettings(page)
     local frame = wt.SettingsFrame or createSettings()
     -- the controller spellbook lives in TOOLTIP strata
-    frame:SetFrameStrata(wt.ControllerFrame and wt.ControllerFrame:IsShown() and "TOOLTIP" or "DIALOG")
-    frame:SetFrameLevel(600)
+    local overlay = wt.ControllerFrame and wt.ControllerFrame:IsShown()
+    frame:SetFrameStrata(overlay and "TOOLTIP" or "DIALOG")
+    frame:SetFrameLevel(wt.FrameLevel.DIALOG)
     frame:UpdateCategories()
     frame:SelectPage(page or frame.selectedPage or 1)
     frame:Show()
-    frame:Raise()
+    if not overlay then frame:Raise() end
 end

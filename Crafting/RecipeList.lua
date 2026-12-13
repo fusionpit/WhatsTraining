@@ -23,7 +23,7 @@ end
 
 local function addRecipeTooltip(view, tooltip, tooltipData)
     local row = view.tooltipRow
-    if tooltip ~= GameTooltip or not row or not tooltip:IsOwned(row) then return end
+    if tooltip ~= wt.Tooltip or not row or not tooltip:IsOwned(row) then return end
     local data = row.data
     if not data or not data.recipe or tooltipData.id ~= data.recipe.spell then return end
     tooltip:AddLine(string.format(wt.L.PROFESSION_SKILL, data.profession, data.requiredSkill or wt.L.UNKNOWN_SKILL),
@@ -56,7 +56,7 @@ end
 
 local function hideTooltip(view, row)
     if view.tooltipRow == row then view.tooltipRow = nil end
-    if GameTooltip:IsOwned(row) then GameTooltip:Hide() end
+    wt.HideTooltip(row)
 end
 
 local function layoutRow(row)
@@ -150,9 +150,8 @@ local function createRow(view, row)
     row:SetScript("OnEnter", function(self)
         local data = self.data
         if not data or not data.recipe then return end
-        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         view.tooltipRow = self
-        GameTooltip:SetSpellByID(data.recipe.spell)
+        wt.PrepareTooltip(self):SetSpellByID(data.recipe.spell)
     end)
     local function hide(self) hideTooltip(view, self) end
     row:SetScript("OnLeave", hide)

@@ -1,6 +1,5 @@
 local _, wt = ...
 local Forever = wt.Forever
-local tooltip = Forever.tooltip
 
 local function navigationHeight(row)
     return row.navigationHeight or row:GetHeight()
@@ -171,7 +170,6 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
     end
     local function showSelectedTooltip()
         if selected and not GetCVarBool("GamepadDisableTooltips") then
-            tooltip:SetFrameLevel(root:GetFrameLevel() + 100)
             selected:GetScript("OnEnter")(selected)
         end
     end
@@ -613,7 +611,7 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
             local disable = not GetCVarBool("GamepadDisableTooltips")
             SetCVar("GamepadDisableTooltips", disable)
             if disable then
-                tooltip:Hide()
+                wt.HideTooltip(selected)
             else
                 showSelectedTooltip()
             end

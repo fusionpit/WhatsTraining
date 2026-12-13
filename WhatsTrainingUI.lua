@@ -17,6 +17,7 @@ local RIGHT_BG_TEXTURE_FILEID = GetFileIDFromPath(
 local tooltip = CreateFrame("GameTooltip", "WhatsTrainingTooltip", UIParent,
                             "GameTooltipTemplate")
 tooltip:HookScript("OnHide", wt.HideRankComparison)
+wt.Tooltip = tooltip
 
 local function setRowSpell(row, spell)
     if spell == nil then
@@ -123,7 +124,7 @@ local function setRowSpell(row, spell)
     end
 
     row.currentSpell = spell
-    if (tooltip:IsOwned(row)) then wt.SetTooltip(tooltip, spell, wt.ClassicPalette) end
+    if tooltip:IsOwned(row) then wt.SetTooltip(row, spell) end
     row:Show()
 end
 
@@ -398,13 +399,10 @@ function wt.CreateCompactFrame(mainFrame)
         row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
         row:SetScript("OnClick", function(self, button) wt.RowClick(self, self.currentSpell, button) end)
         row:SetScript("OnEnter", function(self)
-            tooltip:SetOwner(self, "ANCHOR_RIGHT")
-            wt.SetTooltip(tooltip, self.currentSpell, wt.ClassicPalette)
+            wt.SetTooltip(self, self.currentSpell)
         end)
-        row:SetScript("OnLeave", function() tooltip:Hide() end)
-        row:SetScript("OnHide", function(self)
-            if tooltip:IsOwned(self) then tooltip:Hide() end
-        end)
+        row:SetScript("OnLeave", wt.HideTooltip)
+        row:SetScript("OnHide", wt.HideTooltip)
 
         local highlight = row:CreateTexture("$parentHighlight", "HIGHLIGHT")
         highlight:SetAllPoints()
