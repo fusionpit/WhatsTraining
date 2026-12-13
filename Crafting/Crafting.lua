@@ -82,6 +82,8 @@ local function attach()
 
     local page = CreateFrame("Frame", "WhatsTrainingCraftingPage", book)
     page:Hide()
+    page:SetScript("OnShow", wt.onCraftingPageShown)
+    page:SetScript("OnHide", wt.onCraftingPageHidden)
     page:SetPoint("TOPLEFT", book, "TOPLEFT", 3, -24)
     page:SetPoint("BOTTOMRIGHT", book, "BOTTOMRIGHT", -3, 3)
     page:EnableMouse(true)
@@ -321,11 +323,19 @@ local function attach()
         active = not active
         sync()
     end)
-    local function returnToNative(_, button, upInside)
-        if button ~= "LeftButton" or not upInside then return end
+    local function closePage()
         if controller then controller:Hide() end
         active = false
         sync()
+    end
+    function wt.isCraftingPageShown()
+        return page:IsVisible()
+    end
+    function wt.closeCraftingPage()
+        if page:IsShown() then closePage() end
+    end
+    local function returnToNative(_, button, upInside)
+        if button == "LeftButton" and upInside then closePage() end
     end
     returnTab:SetCustomOnMouseUpHandler(returnToNative)
     for _, tab in ipairs(nativeTabs) do

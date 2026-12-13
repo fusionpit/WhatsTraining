@@ -581,7 +581,7 @@ function wt.EnableControllerBook(root, mainFrame, place, updatePreview)
         input:SetCapture(true)
         hideNativeBookTooltip(book)
         root:Show()
-        updatePreview(nil)
+        if root:IsShown() then updatePreview(nil) end
     end
     root.previewTab:SetScript("OnClick", function()
         if root.previewTab:IsVisible() and input.connected then enterBook(activeBook()) end

@@ -286,6 +286,7 @@ local function sync()
     end
     mainFrame:Show()
     root:Show()
+    if not root:IsShown() then return end -- SpellbookOverlayShown callback closed it
     placeToolbar(book)
     if relayout or opening then wt.RefreshUI() end
 end
@@ -464,6 +465,11 @@ local function createLedger(mainFrame)
     end)
 end
 
+local function watchOverlay()
+    root:HookScript("OnShow", wt.onSpellbookOverlayShown)
+    root:HookScript("OnHide", wt.onSpellbookOverlayHidden)
+end
+
 local function attachForeverSpellBook()
     if wt.isGamepadUIEnabled() then return end
     EventUtil.ContinueOnAddOnLoaded("Blizzard_PlayerSpells", function()
@@ -474,6 +480,7 @@ local function attachForeverSpellBook()
         root:SetAllPoints(book)
         wt.ApplyTheme()
         createLedger(wt.MainFrame)
+        watchOverlay()
         -- use events: hooksecurefunc misbehaves with taintLog enabled
         for _, event in ipairs({"SpellBookFrame.Show", "SpellBookFrame.Hide", "SpellBookFrame.DisplayedSpellsChanged"}) do
             EventRegistry:RegisterCallback("PlayerSpellsFrame." .. event, request, root)
@@ -647,10 +654,18 @@ function wt.CreateFrame()
     root.returnTab = returnTab
     selectTab(returnTab, false)
     cover():SetAllPoints(returnTab)
-    returnTab:SetScript("OnClick", function()
-        active = false
-        sync()
-    end)
+    function wt.isSpellbookOverlayShown()
+        return root:IsVisible()
+    end
+    function wt.closeSpellbookOverlay()
+        if controller then
+            root:Hide()
+        elseif active then
+            active = false
+            sync()
+        end
+    end
+    returnTab:SetScript("OnClick", wt.closeSpellbookOverlay)
 
     local mainFrame = CreateFrame("Frame", "WhatsTrainingFrame", root)
     wt.MainFrame = mainFrame
@@ -673,8 +688,7 @@ function wt.CreateFrame()
             selectTab(launcher, true)
             launcher:Show()
             returnTab:SetFrameLevel(tabLevel)
-            launcher:SetScript("OnClick", function() root:Hide() end)
-            returnTab:SetScript("OnClick", function() root:Hide() end)
+            launcher:SetScript("OnClick", wt.closeSpellbookOverlay)
             local rbIcon = CreateFrame("Frame", nil, root, "InputIconTextureFrameTemplate")
             root.controllerRBIcon = rbIcon
             rbIcon.useDropShadow = true
@@ -700,6 +714,7 @@ function wt.CreateFrame()
             cornerRB:Hide()
             mainFrame:Show()
             wt.EnableControllerBook(root, mainFrame, placeControllerBook, updateControllerPreview)
+            watchOverlay()
         end)
     else
         attachForeverSpellBook()

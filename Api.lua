@@ -36,6 +36,7 @@ local status = readOnly({
 })
 
 ---@alias WT_API.Event "Ready"|"SpellsChanged"|"LevelChanged"|"IgnoredChanged"|"ClassReady"
+---| "CraftingPageShown"|"CraftingPageHidden"|"SpellbookOverlayShown"|"SpellbookOverlayHidden"
 ---@alias WT_API.Callback fun(event: WT_API.Event, payload?: (number|string)[]|number|string, ignored?: boolean)
 
 local events = readOnly({
@@ -44,6 +45,10 @@ local events = readOnly({
     LEVEL_CHANGED = "LevelChanged",
     IGNORED_CHANGED = "IgnoredChanged",
     CLASS_READY = "ClassReady",
+    CRAFTING_PAGE_SHOWN = "CraftingPageShown",
+    CRAFTING_PAGE_HIDDEN = "CraftingPageHidden",
+    SPELLBOOK_OVERLAY_SHOWN = "SpellbookOverlayShown",
+    SPELLBOOK_OVERLAY_HIDDEN = "SpellbookOverlayHidden",
 })
 
 local ready, enteredWorld, readyScheduled = false, false, false
@@ -339,13 +344,38 @@ end
 ---GetCatalog is synchronous for every class, independent of Ready, with no status or cache loads.
 ---LoadClass resolves a class's names, rank text, icons and links; ClassReady(classToken) fires
 ---once per class when that completes, independent of Ready, and never during the LoadClass call.
+---On Forever, CraftingPageShown/Hidden and SpellbookOverlayShown/Hidden fire on visibility
+---changes with no payload, independent of Ready. Query initial state with IsCraftingPageShown
+---or IsSpellbookOverlayShown.
 ---@class WT_API
 ---@field RegisterCallback fun(owner: table|string|thread, event: WT_API.Event, fn: WT_API.Callback)
 ---@field UnregisterCallback fun(owner: table|string|thread, event: WT_API.Event)
 ---@field UnregisterAllCallbacks fun(owner: table|string|thread)
 local api = {
     ---Raised when functions are added. Check it before calling a newer function.
-    version = 1,
+    version = 2,
+
+    ---Whether What's Training's page is visible in Forever's professions window.
+    ---@return boolean
+    IsCraftingPageShown = function()
+        return wt.isCraftingPageShown and wt.isCraftingPageShown() or false
+    end,
+
+    ---Dismiss only What's Training's crafting page. Safe before the window loads and on other clients.
+    CloseCraftingPage = function()
+        if wt.closeCraftingPage then wt.closeCraftingPage() end
+    end,
+
+    ---Whether What's Training's overlay is visible in Forever's spellbook.
+    ---@return boolean
+    IsSpellbookOverlayShown = function()
+        return wt.isSpellbookOverlayShown and wt.isSpellbookOverlayShown() or false
+    end,
+
+    ---Leave the native spellbook open. Safe before the overlay loads and on other clients.
+    CloseSpellbookOverlay = function()
+        if wt.closeSpellbookOverlay then wt.closeSpellbookOverlay() end
+    end,
 
     ---Adds a waypoint provider. When two or more are available, players pick one in the settings
     ---menu and the choice is saved account-wide. `id` must be unique, so prefix it with your addon's
@@ -436,6 +466,10 @@ local api = {
 
 local registry = CallbackHandler:New(api)
 fireClassReady = function(token) registry:Fire(events.CLASS_READY, token) end
+wt.onCraftingPageShown = function() registry:Fire(events.CRAFTING_PAGE_SHOWN) end
+wt.onCraftingPageHidden = function() registry:Fire(events.CRAFTING_PAGE_HIDDEN) end
+wt.onSpellbookOverlayShown = function() registry:Fire(events.SPELLBOOK_OVERLAY_SHOWN) end
+wt.onSpellbookOverlayHidden = function() registry:Fire(events.SPELLBOOK_OVERLAY_HIDDEN) end
 
 wt.afterRebuild = function(isLevelUp, level)
     if not ready then return end

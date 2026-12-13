@@ -258,6 +258,8 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
         shoulder:SetShown(edge and not active)
         positionIcon:SetShown(active and contextKind ~= "positions")
         page:SetShown(active)
+        -- CraftingPageShown callback can close the controller during SetShown
+        if active and not self:IsShown() then return end
         returnTab:SetShown(active and nativeTab ~= nil)
         searchIcon:Show(); settingsIcon:Show()
         filters:SetWidth(511) -- 29 search prompt + 340 search + 34 filter prompt/gap + 108 Filter
@@ -288,7 +290,7 @@ function wt.EnableCraftingController(book, page, view, launcher, returnTab, sele
         input:SetCapture(true)
         self:Show()
         self:Sync()
-        restoreSelection()
+        if self:IsShown() then restoreSelection() end
     end
     function root:OpenPositionMenu()
         if not self:IsShown() or InCombatLockdown() or not input.connected or not activeBook() then return end
