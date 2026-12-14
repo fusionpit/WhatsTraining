@@ -11,6 +11,16 @@ wt.ClassicPalette = {
 function wt.SetSpellTooltip(tooltip, spell)
     tooltip:SetSpellByID(spell.tooltipId or spell.id)
     if spell.tooltipType == "item" then tooltip:AddLine(spell.formattedFullName, 1, 1, 1) end
+    if not spell.skills then return end
+    for _, req in ipairs(spell.skills) do
+        local skill = C_SkillInfo.GetSkillLineInfoByID(req.skill)
+        local rank = skill and skill.rank or 0
+        local nameSpell = wt.SkillNameSpells and wt.SkillNameSpells[req.skill]
+        local info = skill or (nameSpell and C_Spell.GetSpellInfo(nameSpell))
+        local name = info and info.name or string.format(wt.L.SKILL, req.skill)
+        local text = string.format(wt.L.RECIPE_SOURCE_REQUIRED_SKILL, name, req.level)
+        if rank < req.level then tooltip:AddLine(text, 1, 0, 0) else tooltip:AddLine(text, 1, 1, 1) end
+    end
 end
 
 function wt.InsertLink(spell)

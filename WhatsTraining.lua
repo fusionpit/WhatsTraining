@@ -197,10 +197,8 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         local slot = ...
         -- the compact list's weapon toggle shows the equipped weapon
         if slot == 16 or slot == 18 then wt.RefreshUI() end
-    elseif event == "SKILL_LINES_CHANGED" then
-        wt.buildCategorizedData(UnitLevel("player"))
-        wt.applyFilter()
-        wt.RefreshUI()
+    elseif event == "SKILL_LINES_CHANGED" and not wt.scanningSkillLines then
+        wt:RebuildData()
     elseif event == "SPELLS_CHANGED" then
         if wt.learnedTrainableSpell() then wt:RebuildData() end
     end

@@ -1,5 +1,6 @@
 local _, wt = ...
 local class = wt.forClass("ROGUE")
+class.skillNameSpells = {[40] = 2842} -- Poisons
 
 local stealth = {1784, 1785, 1786, 1787}
 local backstab = {53, 2589, 2590, 2591, 8721, 11279, 11280, 11281}
@@ -65,7 +66,7 @@ class.spellsByLevel = {
 	[18] = {{id = 8676, cost = 1600}, {id = 1777, cost = 1600, requiredIds = {1776}}, {id = 1328825, cost = 2200}},
 	[20] = {
 		{id = 2590, cost = 4300, requiredIds = {2589}},
-		{id = 3420, cost = 4300, skills = {{skill = 40, level = 1}}},
+		{id = 3420, cost = 4300, skills = {{skill = 40, level = 1}}, creates = 3775},
 		{id = 1943, cost = 4300},
 		{id = 1785, cost = 4300, requiredIds = {1784}}
 	},
@@ -78,7 +79,7 @@ class.spellsByLevel = {
 	[24] = {
 		{id = 2836, cost = 6000},
 		{id = 6762, cost = 6000, requiredIds = {6761}},
-		{id = 5763, cost = 6000, skills = {{skill = 40, level = 100}}},
+		{id = 5763, cost = 6000, skills = {{skill = 40, level = 100}}, creates = 5237},
 		{id = 1329283, cost = 6000}
 	},
 	[26] = {
@@ -90,12 +91,12 @@ class.spellsByLevel = {
 	[28] = {
 		{id = 2591, cost = 8000, requiredIds = {2590}},
 		{id = 6768, cost = 8000, requiredIds = {1966}},
-		{id = 8687, cost = 8000, skills = {{skill = 40, level = 120}}},
+		{id = 8687, cost = 8000, skills = {{skill = 40, level = 120}}, creates = 6949},
 		{id = 8639, cost = 8000, requiredIds = {1943}},
 		{id = 2070, cost = 8000, requiredIds = {6770}}
 	},
 	[30] = {
-		{id = 2835, cost = 9000, skills = {{skill = 40, level = 130}}},
+		{id = 2835, cost = 9000, skills = {{skill = 40, level = 130}}, creates = 2892},
 		{id = 1842, cost = 9000, requiredIds = {2836}},
 		{id = 8632, cost = 9000, requiredIds = {8631}},
 		{id = 408, cost = 9000},
@@ -104,24 +105,24 @@ class.spellsByLevel = {
 	[32] = {
 		{id = 8623, cost = 13000, requiredIds = {6762}},
 		{id = 8629, cost = 13000, requiredIds = {1777}},
-		{id = 13220, cost = 13000, skills = {{skill = 40, level = 140}}}
+		{id = 13220, cost = 13000, skills = {{skill = 40, level = 140}}, creates = 10918}
 	},
 	[34] = {
 		{id = 8725, cost = 14000, requiredIds = {8724}},
 		{id = 2094, cost = 14000, skills = {{skill = 40, level = 1}}},
-		{id = 6510, cost = 14000, skills = {{skill = 40, level = 150}}},
+		{id = 6510, cost = 14000, skills = {{skill = 40, level = 150}}, creates = 5530},
 		{id = 8696, cost = 14000, requiredIds = {2983}}
 	},
 	[36] = {
 		{id = 8721, cost = 15000, requiredIds = {2591}},
 		{id = 8650, cost = 15000, requiredIds = {8649}},
-		{id = 8691, cost = 15000, skills = {{skill = 40, level = 160}}},
+		{id = 8691, cost = 15000, skills = {{skill = 40, level = 160}}, creates = 6950},
 		{id = 8640, cost = 15000, requiredIds = {8639}}
 	},
 	[38] = {
-		{id = 2837, cost = 16000, skills = {{skill = 40, level = 170}}},
+		{id = 2837, cost = 16000, skills = {{skill = 40, level = 170}}, creates = 2893},
 		{id = 8633, cost = 16000, requiredIds = {8632}},
-		{id = 8694, cost = 16000, skills = {{skill = 40, level = 170}}},
+		{id = 8694, cost = 16000, skills = {{skill = 40, level = 170}}, creates = 6951},
 		{id = 8621, cost = 16000, requiredIds = {1760}}
 	},
 	[40] = {
@@ -129,7 +130,7 @@ class.spellsByLevel = {
 		{id = 8637, cost = 19000, requiredIds = {6768}},
 		{id = 1860, cost = 19000},
 		{id = 1786, cost = 19000, requiredIds = {1785}},
-		{id = 13228, cost = 19000, skills = {{skill = 40, level = 180}}}
+		{id = 13228, cost = 19000, skills = {{skill = 40, level = 180}}, creates = 10920}
 	},
 	[42] = {
 		{id = 11267, cost = 22000, requiredIds = {8725}},
@@ -139,12 +140,12 @@ class.spellsByLevel = {
 	},
 	[44] = {
 		{id = 11279, cost = 23000, requiredIds = {8721}},
-		{id = 11341, cost = 23000, skills = {{skill = 40, level = 200}}},
+		{id = 11341, cost = 23000, skills = {{skill = 40, level = 200}}, creates = 8926},
 		{id = 11273, cost = 23000, requiredIds = {8640}},
 		{id = 1329549, cost = 23000, requiredIds = {1329283}}
 	},
 	[46] = {
-		{id = 11357, cost = 25000, skills = {{skill = 40, level = 210}}},
+		{id = 11357, cost = 25000, skills = {{skill = 40, level = 210}}, creates = 8984},
 		{id = 11197, cost = 25000, requiredIds = {8650}},
 		{id = 11289, cost = 25000, requiredIds = {8633}},
 		{id = 11285, cost = 25000, requiredIds = {8629}},
@@ -154,23 +155,23 @@ class.spellsByLevel = {
 		{id = 1325756, cost = 43000, requiredIds = {1316709}, requiredTalentId = 1316709},
 		{id = 11299, cost = 43000, requiredIds = {8624}},
 		{id = 11297, cost = 43000, requiredIds = {2070}},
-		{id = 13229, cost = 43000, skills = {{skill = 40, level = 220}}}
+		{id = 13229, cost = 43000, skills = {{skill = 40, level = 220}}, creates = 10921}
 	},
 	[50] = {
 		{id = 11268, cost = 44000, requiredIds = {11267}},
-		{id = 3421, cost = 44000, skills = {{skill = 40, level = 230}}},
+		{id = 3421, cost = 44000, skills = {{skill = 40, level = 230}}, creates = 3776},
 		{id = 8643, cost = 44000, requiredIds = {408}},
 		{id = 1241582, cost = 44000, requiredIds = {1310706}, requiredTalentId = 1310706}
 	},
 	[52] = {
 		{id = 11280, cost = 45000, requiredIds = {11279}},
 		{id = 11303, cost = 45000, requiredIds = {8637}},
-		{id = 11342, cost = 45000, skills = {{skill = 40, level = 240}}},
-		{id = 11400, cost = 45000, skills = {{skill = 40, level = 240}}},
+		{id = 11342, cost = 45000, skills = {{skill = 40, level = 240}}, creates = 8927},
+		{id = 11400, cost = 45000, skills = {{skill = 40, level = 240}}, creates = 9186},
 		{id = 11274, cost = 45000, requiredIds = {11273}}
 	},
 	[54] = {
-		{id = 11358, cost = 46000, skills = {{skill = 40, level = 250}}},
+		{id = 11358, cost = 46000, skills = {{skill = 40, level = 250}}, creates = 8985},
 		{id = 11290, cost = 46000, requiredIds = {11289}},
 		{id = 11294, cost = 46000, requiredIds = {11293}}
 	},
@@ -178,7 +179,7 @@ class.spellsByLevel = {
 		{id = 1325757, cost = 48000, requiredIds = {1325756}, requiredTalentId = 1316709},
 		{id = 11300, cost = 48000, requiredIds = {11299}},
 		{id = 11198, cost = 48000, requiredIds = {11197}},
-		{id = 13230, cost = 48000, skills = {{skill = 40, level = 260}}}
+		{id = 13230, cost = 48000, skills = {{skill = 40, level = 260}}, creates = 10922}
 	},
 	[58] = {
 		{id = 11269, cost = 50000, requiredIds = {11268}},
@@ -189,7 +190,7 @@ class.spellsByLevel = {
 		{id = 11281, cost = 51000, requiredIds = {11280}},
 		{id = 1325758, cost = 51000, requiredIds = {1325757}, requiredTalentId = 1316709},
 		{id = 11286, cost = 51000, requiredIds = {11285}},
-		{id = 11343, cost = 51000, skills = {{skill = 40, level = 280}}},
+		{id = 11343, cost = 51000, skills = {{skill = 40, level = 280}}, creates = 8928},
 		{id = 1241584, cost = 51000, requiredIds = {1241582}, requiredTalentId = 1310706},
 		{id = 11275, cost = 51000, requiredIds = {11274}},
 		{id = 1787, cost = 51000, requiredIds = {1786}}

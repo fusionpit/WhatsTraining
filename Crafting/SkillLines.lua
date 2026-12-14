@@ -1,4 +1,6 @@
 -- polyfill C_SkillInfo.GetSkillLineInfoByID in Era/TBC
+local _, wt = ...
+
 -- skills can be named differently in different places: e.g., Herbalism/Herb Gathering
 local nameSpells = {
     [129] = 3273, -- First Aid
@@ -14,8 +16,8 @@ local nameSpells = {
     [333] = 7411, -- Enchanting
     [202] = 4036, -- Engineering
     [755] = 25229, -- Jewelcrafting
-    [40] = 2842, -- Poisons
 }
+for id, spell in pairs(wt.SkillNameSpells or {}) do nameSpells[id] = spell end
 
 local skills, scanned, muted = {}, false, false
 
@@ -33,6 +35,8 @@ local function scan()
         if isHeader and not isExpanded then collapsed[name] = true end
     end
     muted = true
+    -- expanding headers can trigger a second spell list rebuild mid-scan
+    wt.scanningSkillLines = true
     if next(collapsed) then ExpandSkillHeader(0) end
     local found, toCollapse = {}, {}
     for i = 1, GetNumSkillLines() do
@@ -47,6 +51,7 @@ local function scan()
     end
     for j = #toCollapse, 1, -1 do CollapseSkillHeader(toCollapse[j]) end
     skills = found
+    wt.scanningSkillLines = false
     if #toCollapse > 0 then
         C_Timer.After(0, function() muted = false end)
     else

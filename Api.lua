@@ -13,7 +13,9 @@ end
 local function copy(values)
     if not values then return nil end
     local result = {}
-    for key, value in pairs(values) do result[key] = value end
+    for key, value in pairs(values) do
+        result[key] = type(value) == "table" and copy(value) or value
+    end
     return result
 end
 
@@ -77,6 +79,10 @@ local function changedSpellIds()
     return changedIds
 end
 
+---@class WT_API.SkillRequirement
+---@field skill number Skill line id.
+---@field level number Minimum skill rank.
+
 ---@class WT_API.Spell
 ---@field id number|string Strings identify separate Succubus/Incubus tomes.
 ---@field name string
@@ -86,6 +92,7 @@ end
 ---@field baseCost number Data-file cost, in copper.
 ---@field status string One of WT_API.Status's values.
 ---@field requiredIds? number[] Copied prerequisite spell ids.
+---@field skills? WT_API.SkillRequirement[]
 ---@field requiredTalentId? number
 ---@field quest boolean
 ---@field isItem boolean
@@ -101,6 +108,7 @@ local function toSpellRecord(info, key)
         id = info.id, name = info.name, subText = info.subText, level = info.level,
         cost = wt.selectedPrice(info), baseCost = info.cost, status = key,
         requiredIds = spell and copy(spell.requiredIds),
+        skills = spell and copy(spell.skills),
         requiredTalentId = spell and spell.requiredTalentId,
         quest = info.quest ~= nil, isItem = isItem, itemId = isItem and info.itemId or nil,
         link = info.link, icon = info.icon,
@@ -173,6 +181,7 @@ end
 ---@field level number Lowest variant level for quests without a race filter.
 ---@field cost number Data-file base cost in copper; quests always zero.
 ---@field requiredIds? number[]
+---@field skills? WT_API.SkillRequirement[]
 ---@field requiredTalentId? number
 ---@field faction? string The entry's own faction tag.
 ---@field races? number[] Normalized race tags.
@@ -211,6 +220,7 @@ local function buildCatalog(class, token, filter)
             tinsert(result, withSpellNames({
                 id = spell.id, kind = "trainer", level = level, cost = spell.cost,
                 requiredIds = copy(spell.requiredIds), requiredTalentId = spell.requiredTalentId,
+                skills = copy(spell.skills),
                 faction = spell.faction, races = copy(spell.races) or (spell.race and {spell.race}),
                 petAbility = petAbilityIds[spell.id] == true,
             }))

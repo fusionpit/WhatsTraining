@@ -119,6 +119,12 @@ local function categorizeGroup(spellGroup, levelGroup, playerLevel)
                         hasReqs = hasReqs and wt.isAbilityKnown(reqId)
                     end
                 end
+                if spell.skills then
+                    for _, req in ipairs(spell.skills) do
+                        local skill = C_SkillInfo.GetSkillLineInfoByID(req.skill)
+                        hasReqs = hasReqs and (skill and skill.rank or 0) >= req.level
+                    end
+                end
                 categoryKey = hasReqs and wt.AVAILABLE_KEY or wt.MISSINGREQS_KEY
             end
 
