@@ -1,3 +1,8 @@
+* 12.1.0
+    - Better Rogue poison support
+    - Fix tooltip issues
+    - Update recipe sources
+
 * 12.0.0
     - Add sources for recipes
     - Forever: collapsing spell and weapon skill sections (Thanks to Krumm123 on GitHub!)

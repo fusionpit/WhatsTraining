@@ -185,6 +185,8 @@ ns.Recipes[333] = {
     { spell = 20034, skill = 300, teach = 16252, source = { "drop" }, bound = false },
     { spell = 20035, skill = 300, teach = 16255, source = { "drop" }, bound = false },
     { spell = 20036, skill = 300, teach = 16249, source = { "drop" }, bound = false },
+    { spell = 22749, skill = 300, teach = 18259, source = { "drop" }, bound = true },
+    { spell = 22750, skill = 300, teach = 18260, source = { "drop" }, bound = true },
     { spell = 23802, skill = 300, teach = 19447, source = { "vendor" }, reputation = { 529, 7, ns.L.FACTION_529 }, bound = true },
     { spell = 23803, skill = 300, teach = 19448, source = { "vendor" }, reputation = { 59, 6, ns.L.FACTION_59 }, bound = true },
     { spell = 23804, skill = 300, teach = 19449, source = { "vendor" }, reputation = { 59, 7, ns.L.FACTION_59 }, bound = true },
