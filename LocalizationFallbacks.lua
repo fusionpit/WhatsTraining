@@ -40,6 +40,7 @@ local fallbacks = {
         FACTION_2740 = "Kirin Tor",
         FACTION_2747 = "Barkskin Burrow",
         FACTION_2758 = "Nightclaw Druids",
+        FACTION_2765 = "Guardians of Hyjal",
         FACTION_2787 = "Earthen Ring",
     },
     frFR = {
@@ -80,6 +81,7 @@ local fallbacks = {
         FACTION_2740 = "Kirin Tor",
         FACTION_2747 = "Terrier des Peau-d’écorce",
         FACTION_2758 = "Druides et druidesses de la Noctegriffe",
+        FACTION_2765 = "Gardiens d'Hyjal",
         FACTION_2787 = "Cercle terrestre",
     },
     ruRU = {
@@ -120,6 +122,7 @@ local fallbacks = {
         FACTION_2740 = "Кирин-Тор",
         FACTION_2747 = "Нора Древокожих",
         FACTION_2758 = "Друиды-ночекогти",
+        FACTION_2765 = "Стражи Хиджала",
         FACTION_2787 = "Служители Земли",
     },
     zhCN = {
@@ -160,6 +163,7 @@ local fallbacks = {
         FACTION_2740 = "肯瑞托",
         FACTION_2747 = "树皮地洞",
         FACTION_2758 = "夜爪德鲁伊",
+        FACTION_2765 = "海加尔守护者",
         FACTION_2787 = "大地之环",
     },
     zhTW = {
@@ -200,6 +204,7 @@ local fallbacks = {
         FACTION_2740 = "祈倫托",
         FACTION_2747 = "樹皮地穴",
         FACTION_2758 = "夜爪德魯伊",
+        FACTION_2765 = "海加爾守護者",
         FACTION_2787 = "陶土議會",
     },
     deDE = {
@@ -240,6 +245,7 @@ local fallbacks = {
         FACTION_2740 = "Kirin Tor",
         FACTION_2747 = "Bau der Baumrindenfurbolgs",
         FACTION_2758 = "Druiden der Nachtklaue",
+        FACTION_2765 = "Wächter des Hyjal",
         FACTION_2787 = "Der Irdene Ring",
     },
     koKR = {
@@ -280,6 +286,7 @@ local fallbacks = {
         FACTION_2740 = "키린 토",
         FACTION_2747 = "나무껍질 땅굴",
         FACTION_2758 = "한밤발톱 드루이드",
+        FACTION_2765 = "하이잘의 수호자",
         FACTION_2787 = "대지 고리회",
     },
     esES = {
@@ -320,6 +327,7 @@ local fallbacks = {
         FACTION_2740 = "Kirin Tor",
         FACTION_2747 = "Madriguera Pielcorteza",
         FACTION_2758 = "Druidas Garranoche",
+        FACTION_2765 = "Guardianes de Hyjal",
         FACTION_2787 = "Anillo de la Tierra",
     },
     esMX = {
@@ -360,6 +368,7 @@ local fallbacks = {
         FACTION_2740 = "Kirin Tor",
         FACTION_2747 = "Madriguera Piel de Corteza",
         FACTION_2758 = "Druidas Garra Nocturna",
+        FACTION_2765 = "Guardianes de Hyjal",
         FACTION_2787 = "Anillo de la Tierra",
     },
     ptBR = {
@@ -400,6 +409,7 @@ local fallbacks = {
         FACTION_2740 = "Kirin Tor",
         FACTION_2747 = "Toca dos Pele de Árvore",
         FACTION_2758 = "Druidas Noctigarra",
+        FACTION_2765 = "Guardiões de Hyjal",
         FACTION_2787 = "Harmonia Telúrica",
     },
 }

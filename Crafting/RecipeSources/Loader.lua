@@ -2,13 +2,14 @@ local _, wt = ...
 local RS = wt.RecipeSources
 
 local ADDON = "WhatsTraining_RecipeSources"
-local sourceBits = {drop = 1, vendor = 2, trainer = 4, quest = 8, crafted = 16, world_object = 32, discovery = 64}
+local sourceBits = {drop = 1, vendor = 2, trainer = 4, quest = 8, crafted = 16, world_object = 32, discovery = 64,
+    fishing = 128, pickpocket = 256, container = 512}
 
 local failed
 
 -- RS.partial holds source bits for recipes with incomplete data
 function RS.HasSource(spell, source)
-    local bits = RS.partial[spell]
+    local bits = RS.partial and RS.partial[spell]
     return not bits or bit.band(bits, sourceBits[source] or 0) ~= 0
 end
 

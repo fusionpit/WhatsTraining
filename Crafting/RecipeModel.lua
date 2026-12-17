@@ -26,7 +26,9 @@ local secondaryProfessions = {
 }
 local requested = {}
 local sourceNames = {trainer = wt.L.TRAINER, vendor = wt.L.VENDOR, drop = wt.L.DROP, quest = wt.L.QUEST,
-    crafted = wt.L.CRAFTED, world_object = wt.L.WORLD_OBJECT, discovery = wt.L.DISCOVERY}
+    fishing = wt.L.RECIPE_SOURCE_FISHING, pickpocket = wt.L.RECIPE_SOURCE_PICKPOCKET,
+    container = wt.L.RECIPE_SOURCE_CONTAINER, crafted = wt.L.CRAFTED, world_object = wt.L.WORLD_OBJECT,
+    discovery = wt.L.DISCOVERY}
 wt.RecipeSourceNames = sourceNames
 -- keep Ignored at 5 for saved expansion choices
 local Category = {AVAILABLE = 1, MISSING = 2, SOON = 3, LATER = 4, IGNORED = 5, LOCKED = 6, UNAVAILABLE = 7}

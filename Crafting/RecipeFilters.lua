@@ -9,7 +9,8 @@ for _, recipes in pairs(wt.Recipes) do
         for _, source in ipairs(wt.GetRecipeSources(recipe)) do usedSources[source] = true end
     end
 end
-for _, source in ipairs({"trainer", "vendor", "quest", "drop", "crafted", "world_object", "discovery"}) do
+for _, source in ipairs({"trainer", "vendor", "quest", "drop", "fishing", "pickpocket", "container", "crafted",
+    "world_object", "discovery"}) do
     if usedSources[source] then tinsert(sourceTypes, source) end
 end
 local defaultSources = {trainer = true, vendor = true, quest = true}

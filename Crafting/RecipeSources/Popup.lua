@@ -34,12 +34,16 @@ local function resize()
     frame:SetHeight(math.min(HEADER + visibleHeight() + footer, math.min(700, UIParent:GetHeight() - 140)))
 end
 
+local function canToggle(data)
+    return data.children ~= nil and data.collapsed ~= nil
+end
+
 local function setToggle(row, node)
     if node:GetData().kind == "section" and wt.SetCategoryHeader then
         row:UpdateCollapsedState(node:IsCollapsed())
         return
     end
-    local expandable = node:GetData().children ~= nil
+    local expandable = canToggle(node:GetData())
     row.toggle:SetShown(expandable)
     if expandable then
         row.toggle:SetTexture(node:IsCollapsed() and "Interface\\Buttons\\UI-PlusButton-Up"
@@ -49,7 +53,7 @@ end
 
 local function onClick(row)
     local node = row:GetElementData()
-    if not node:GetData().children then return end
+    if not canToggle(node:GetData()) then return end
     node:SetCollapsed(not node:IsCollapsed())
     setToggle(row, node)
     resize()
@@ -396,7 +400,7 @@ local function updateLegend()
     local data = pad.node and pad.node:GetData() or {}
     local prompts, place = pad.prompts, data.place ~= nil
     local pinned = place and RS.Pins.Find(frame.current.recipe.spell, data.place)
-    prompts.toggle:SetShown(data.children ~= nil)
+    prompts.toggle:SetShown(canToggle(data))
     prompts.pin:SetShown(place)
     prompts.pin:SetPromptText(pinned and wt.L.RECIPE_SOURCE_UNPIN or wt.L.RECIPE_SOURCE_PIN)
     prompts.map:SetShown(place)
@@ -461,7 +465,7 @@ local function handleButton(button)
         pad.menu = true
         wt.Forever.openContextMenu(frame.cog, cogMenu, frame.menuInput)
     elseif not (data and row) then return
-    elseif button == "PAD1" and data.children then onClick(row)
+    elseif button == "PAD1" and canToggle(data) then onClick(row)
     elseif button == "PAD3" and data.place then RS.Pins.Toggle(frame.current.recipe.spell, data.source, data.place)
     elseif button == "PAD4" and data.place then toggleMap(data)
     elseif button == "PADBACK" and waypointMarks(data) then

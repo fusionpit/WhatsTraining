@@ -71,13 +71,18 @@ function wt.HideTooltipOnLeave(frame)
     frame:SetScript("OnHide", wt.HideOwnedTooltip)
 end
 
+local defaultSources = {
+    trainer = true, vendor = true, quest = true,
+    drop = false, crafted = false, world_object = false,
+    fishing = false, pickpocket = false, container = false
+}
+
 -- settings defaults differ per client (nil vs false matters to the filter menu), so callers fill those
 function wt.InitCraftingSettings()
     WT_Crafting = WT_Crafting or {}
     WT_Crafting.expandedProfessions = wt.RecipeExpansion(WT_Crafting.expandedProfessions)
     WT_Crafting.selectedProfessions = WT_Crafting.selectedProfessions or {}
-    WT_Crafting.selectedSources = WT_Crafting.selectedSources or {trainer = true, vendor = true, quest = true,
-        drop = false, crafted = false, world_object = false}
+    WT_Crafting.selectedSources = WT_Crafting.selectedSources or defaultSources
 end
 
 function wt.SetProfessionsEnabled(enabled)

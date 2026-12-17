@@ -124,9 +124,11 @@ function RS.QuestRequirement(id, missingOnly)
     if #lines > 0 then return lines end
 end
 
-local function skillText(rank, row)
+local function skillText(rank, row, skillLine)
     if not rank then return end
-    return string.format(L.RECIPE_SOURCE_REQUIRED_SKILL, row.profession, rank)
+    -- some Engineering items teach recipes for other professions
+    local profession = skillLine == 202 and spellName(4036) or row.profession
+    return string.format(L.RECIPE_SOURCE_REQUIRED_SKILL, profession, rank)
 end
 
 local function reputationText(id, standing)
@@ -225,6 +227,20 @@ local function sourceNodes(indexes, offerDetails, hiddenLocations)
     return nodes
 end
 
+local function fishing(facts)
+    local places, seen = {}, {}
+    for _, drop in ipairs(facts) do
+        local name = areaName(drop.area)
+        if name and not seen[name] then
+            places[#places + 1] = entry(name, nil, "name")
+            seen[name] = true
+        end
+    end
+    table.sort(places, function(a, b) return textLess(a.text, b.text) end)
+    if #places == 0 then return details(L.RECIPE_SOURCE_DETAILS_UNKNOWN) end
+    return {entry(L.RECIPE_SOURCE_DROP_FISHING, nil, "text", places)}
+end
+
 local function drops(facts)
     local nodes = {}
     for _, drop in ipairs(facts) do
@@ -244,16 +260,10 @@ local function drops(facts)
         local inDungeon = category == "dungeon" or (category == "boss" and drop.instance ~= nil)
         local hiddenLocations = inDungeon and {[area or ""] = true, [instance or ""] = true}
         local sources = sourceNodes(drop.sources or {}, nil, hiddenLocations)
-        if category == "boss" or category == "dungeon" or #sources == 0 then
-            nodes[#nodes + 1] = entry(label, summary, "text", sources)
+        if category == "specific" and not method and #sources > 0 then
+            for _, node in ipairs(sources) do nodes[#nodes + 1] = node end
         else
-            for _, node in ipairs(sources) do
-                if method or category ~= "specific" then
-                    node.detail = detailJoin(label, node.detail or summary)
-                    node.kind = "entry"
-                end
-                nodes[#nodes + 1] = node
-            end
+            nodes[#nodes + 1] = entry(label, summary, "text", sources)
         end
     end
     return nodes
@@ -308,7 +318,10 @@ local function quests(facts)
             node = entry(questName(alternative.id) or quest.name or L.QUEST,
                 levelText(quest.level or alternative.level) or where(alternative), "name", questRoles(alternative))
         end
-        nodes[#nodes + 1] = node
+        if node then
+            node.collapsed = false
+            nodes[#nodes + 1] = node
+        end
     end
     return nodes
 end
@@ -365,7 +378,7 @@ local function other(tags, facts, row)
             local spell = raw.craftSpell and spellName(raw.craftSpell)
             desc = name and string.format(L.RECIPE_SOURCE_CRAFT_ITEM, name)
                 or spell and string.format(L.RECIPE_SOURCE_CRAFT_SPELL, spell)
-            children = details(skillText(raw.skill, row), raw.specializationSpell
+            children = details(skillText(raw.skill, row, raw.skillLine), raw.specializationSpell
                 and string.format(L.REQUIRES_REPUTATION, spellName(raw.specializationSpell)),
                 name and spell and spell ~= name and spell ~= L.RECIPE_SOURCE_UNKNOWN_SPELL
                 and string.format(L.RECIPE_SOURCE_CRAFT_SPELL, spell))
@@ -395,25 +408,45 @@ local function other(tags, facts, row)
     return nodes
 end
 
-local builders = {drops = drops, vendors = vendors, trainers = trainers, quests = quests, other = other}
+local builders = {drops = drops, fishing = fishing, vendors = vendors, trainers = trainers, quests = quests, other = other}
 local sectionTitles = {
     drops = L.RECIPE_SOURCE_SECTION_DROPS,
+    fishing = L.RECIPE_SOURCE_FISHING,
+    pickpocket = L.RECIPE_SOURCE_PICKPOCKET,
+    container = L.RECIPE_SOURCE_CONTAINER,
+    world_object = L.WORLD_OBJECT,
     vendors = L.RECIPE_SOURCE_SECTION_VENDORS,
     trainers = TUTORIAL_TITLE14,
     quests = QUESTS_LABEL,
     other = L.RECIPE_SOURCE_SECTION_OTHER,
 }
 local factKeys = {drop = "drops", vendor = "vendors", trainer = "trainers", quest = "quests",
-    crafted = "other", world_object = "other", discovery = "other"}
-local order = {"drops", "vendors", "trainers", "quests", "other"}
-local questsFirst = {"quests", "drops", "vendors", "trainers", "other"}
+    fishing = "fishing", pickpocket = "pickpocket", container = "container", world_object = "world_object",
+    crafted = "other", discovery = "other"}
+local dropSections = {fishing = "fishing", pickpocket = "pickpocket", container = "container", object = "world_object"}
+local order = {"drops", "fishing", "pickpocket", "container", "world_object", "vendors", "trainers", "quests", "other"}
+local questsFirst = {"quests", "drops", "fishing", "pickpocket", "container", "world_object", "vendors", "trainers", "other"}
 
 function Model.Build(row)
     faction = UnitFactionGroup("player")
     local facts = RS.data.recipes[row.recipe.spell] or {}
     local listed = {}
     for _, source in ipairs(row.sources or {}) do
-        if factKeys[source] then listed[factKeys[source]] = true end
+        local key = factKeys[source]
+        if key then listed[key] = true end
+    end
+    local sections = {drops = {}, fishing = {}, pickpocket = {}, container = {}, world_object = {}, other = {}}
+    local worldObject
+    for _, drop in ipairs(facts.drops or {}) do
+        local content = sections[dropSections[drop.method or drop.category] or "drops"]
+        content[#content + 1] = drop
+    end
+    for _, tag in ipairs(facts.other or {}) do
+        if tag == "world_object" then
+            worldObject = true
+        else
+            sections.other[#sections.other + 1] = tag
+        end
     end
     local alternatives = false
     for _, quest in ipairs(facts.quests or {}) do
@@ -421,9 +454,13 @@ function Model.Build(row)
     end
     local nodes = {}
     for _, key in ipairs(alternatives and questsFirst or order) do
+        local values = sections[key] or facts[key]
         local children
-        if list(facts[key]) then
-            children = list(builders[key](facts[key], facts, row)) -- nil when every fact belongs to the other faction
+        if key == "world_object" and worldObject then
+            children = drops(values)
+            for _, node in ipairs(other({"world_object"}, facts, row)) do children[#children + 1] = node end
+        elseif list(values) then
+            children = list((builders[key] or drops)(values, facts, row)) -- nil when every fact belongs to the other faction
         elseif listed[key] then
             children = {{kind = "line", text = L.RECIPE_SOURCE_DETAILS_UNKNOWN, color = "muted"}}
         end
