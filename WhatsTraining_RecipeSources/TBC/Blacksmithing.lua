@@ -123,7 +123,7 @@ r[10009]={drops={{category="world",levels={40,55}}}}
 r[10011]={trainers={502,503,504,505,506},trainerOffers={{sources={502,503,504,505,506},skill=250,cost=15000}}}
 r[10013]={vendors={507},vendorOffers={{source=507,item=8030,price=10000}}}
 r[10015]={trainers={502,503,504,505,506},trainerOffers={{sources={502,503,504,505,506},skill=260,cost=15000}}}
-r[11454]={acquisition={crafted={item=10713,craftSpell=12895,skill=205,specializationSpell=20219}},other={"crafted"}}
+r[11454]={acquisition={crafted={item=10713,craftSpell=12895,skillLine=202,skill=205,specializationSpell=20219}},other={"crafted"}}
 r[11643]={quests={{name="The Origins of Smithing",level=40,alternatives={{areas={1519},sides={"Alliance"},starts={525},ends={525},id=2758,item=9367}}}}}
 r[12259]={drops={{category="world",levels={20,35}}}}
 r[14379]={trainers={152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172},trainerOffers={{sources={152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172},skill=150,cost=250}}}

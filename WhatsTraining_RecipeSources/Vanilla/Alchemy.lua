@@ -49,7 +49,7 @@ r[11450]={trainers={28,37,39,44},trainerOffers={{sources={28,37,39,44},skill=195
 r[11451]={trainers={28,44},trainerOffers={{sources={28,44},skill=205,cost=7200}}}
 r[11452]={quests={{name="Badlands Reagent Run II",level=40,alternatives={{areas={3},sides={"Horde"},starts={453},ends={453},id=2203},{areas={38},sides={"Alliance"},starts={29},ends={29},id=2501}}}}}
 r[11453]={drops={{category="world",levels={35,50}}}}
-r[11456]={acquisition={crafted={item=10644,craftSpell=12715,skill=205,specializationSpell=20222}},other={"crafted"}}
+r[11456]={acquisition={crafted={item=10644,craftSpell=12715,skillLine=202,skill=205,specializationSpell=20222}},other={"crafted"}}
 r[11457]={trainers={28,44},trainerOffers={{sources={28,44},skill=215,cost=9000}}}
 r[11458]={drops={{category="world",levels={36,52}}}}
 r[11459]={vendors={309},vendorOffers={{source=309,item=9303,price=8000}}}
