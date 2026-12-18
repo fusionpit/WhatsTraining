@@ -27,8 +27,7 @@ libs\LibBabble-CreatureType-3.0\lib.xml
 libs\FusionIgnoreStore\IgnoreStore.lua
 
 Game.lua
-Localization.lua
-LocalizationFallbacks.lua
+Localization\Localization.xml
 Utils.lua
 Cache.lua
 
