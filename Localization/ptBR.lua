@@ -1,0 +1,48 @@
+local _, wt = ...
+
+if wt.locale ~= "ptBR" then return end
+
+for key, value in pairs({
+    RECIPE_SOURCE_CTRL_CLICK_REMOVE = "<Ctrl+clique para remover o marcador>",
+    Alliance = "Aliança",
+    Horde = "Horda",
+    WEAPON_SKILLS_HEADER = "Perícias com Armas",
+    MERCHANTS_FAVOR = "Favor Mercantil",
+    Journeyman = "Profissional",
+    Expert = "Perito",
+    Artisan = "Artífice",
+    FACTION_59 = "Irmandade do Tório",
+    FACTION_92 = "Clã dos Centauros Gelkis",
+    FACTION_93 = "Clã dos Centauros Magram",
+    FACTION_270 = "Tribo Zandalar",
+    FACTION_529 = "Aurora Argêntea",
+    FACTION_576 = "Domínio dos Presamatos",
+    FACTION_609 = "Círculo Cenariano",
+    FACTION_749 = "Senhores das Águas Hidraxianos",
+    FACTION_910 = "Prole de Nozdormu",
+    FACTION_932 = "Os Aldor",
+    FACTION_933 = "O Consórcio",
+    FACTION_934 = "Os Áugures",
+    FACTION_935 = "Os Sha'tar",
+    FACTION_941 = "Os Mag'har",
+    FACTION_942 = "Expedição Cenariana",
+    FACTION_946 = "Fortaleza da Honra",
+    FACTION_947 = "Thrallmar",
+    FACTION_967 = "O Olho Violeta",
+    FACTION_970 = "Sporeggar",
+    FACTION_978 = "Kurenai",
+    FACTION_989 = "Defensores do Tempo",
+    FACTION_990 = "A Escama das Areias",
+    FACTION_1011 = "Bairro Inferior",
+    FACTION_1012 = "Devotos da Morte Grislíngua",
+    FACTION_1077 = "Ofensiva Sol Partido",
+    FACTION_2586 = "Autoridade Comercial de Azeroth",
+    FACTION_2587 = "Logística e Suprimentos de Durotar",
+    FACTION_2740 = "Kirin Tor",
+    FACTION_2747 = "Toca dos Pele de Árvore",
+    FACTION_2758 = "Druidas Noctigarra",
+    FACTION_2765 = "Guardiões de Hyjal",
+    FACTION_2787 = "Harmonia Telúrica",
+}) do
+    wt.L[key] = value
+end
