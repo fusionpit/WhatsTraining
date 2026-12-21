@@ -14,10 +14,13 @@ end
 
 function wt.CreatePanelDialog(name)
     local frame = CreateFrame("Frame", name, UIParent, "UIPanelDialogTemplate")
+    local close = _G[name .. "Close"]
+    -- template calls HideUIPanel, which blocks addon calls in combat even for our own frames
+    close:SetScript("OnClick", function() frame:Hide() end)
     if not wt.isForever() then
         -- era/anni and forever have differently sized close buttons
         -- blizzard nudges it the same way for GearManagerDialog
-        _G[name .. "Close"]:SetPoint("TOPRIGHT", 2.2, 0)
+        close:SetPoint("TOPRIGHT", 2.2, 0)
     end
     return frame
 end

@@ -212,6 +212,8 @@ local function create()
     title:SetText(wt.L.RECIPE_SOURCE_PINS_TITLE)
     local close = CreateFrame("Button", nil, window, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", 0, 0)
+    -- UIPanelCloseButton calls HideUIPanel which can't be called in combat
+    close:SetScript("OnClick", function() window:Hide() end)
 
     local scroll = CreateFrame("Frame", nil, window, "WowScrollBoxList")
     scroll:SetPoint("TOPLEFT", 8, -30)
