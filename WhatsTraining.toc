@@ -28,6 +28,7 @@ libs\FusionIgnoreStore\IgnoreStore.lua
 
 Game.lua
 Localization\Localization.xml
+LocalizationFallbacks.lua
 Utils.lua
 Cache.lua
 

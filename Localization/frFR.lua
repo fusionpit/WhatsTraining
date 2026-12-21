@@ -2,8 +2,6 @@ local _, wt = ...
 
 if wt.locale ~= "frFR" then return end
 
-local isTBC = wt.isTBC()
-
 for key, value in pairs({
     RECIPE_SOURCE_CTRL_CLICK_REMOVE = "<Ctrl+clic pour retirer le repère>",
     AVAILABLE_HEADER = "Disponible",
@@ -149,45 +147,6 @@ for key, value in pairs({
     RANK_SOON = "%s bientôt disponible",
     NO_MATCHING_RECIPES = "Aucune recette non apprise correspondante.",
     LEARN_PROFESSION = "Apprenez un métier pour voir ses recettes.",
-    Alliance = "Alliance",
-    Horde = "Horde",
-    WEAPON_SKILLS_HEADER = isTBC and "Compétences d'armes" or "Compétences d’armes",
-    MERCHANTS_FAVOR = "Faveur marchande",
-    Journeyman = "Compagnon",
-    Expert = "Expert",
-    Artisan = "Artisan",
-    FACTION_59 = "Confrérie du thorium",
-    FACTION_92 = "Centaures (Gelkis)",
-    FACTION_93 = "Centaures (Magram)",
-    FACTION_270 = "Tribu Zandalar",
-    FACTION_529 = "Aube d'argent",
-    FACTION_576 = "Les Grumegueules",
-    FACTION_609 = "Cercle cénarien",
-    FACTION_749 = "Les Hydraxiens",
-    FACTION_910 = "Progéniture de Nozdormu",
-    FACTION_932 = "L'Aldor",
-    FACTION_933 = "Le Consortium",
-    FACTION_934 = "Les Clairvoyants",
-    FACTION_935 = "Les Sha'tar",
-    FACTION_941 = "Mag'har",
-    FACTION_942 = "Expédition cénarienne",
-    FACTION_946 = "Bastion de l'Honneur",
-    FACTION_947 = "Thrallmar",
-    FACTION_967 = "L'Œil pourpre",
-    FACTION_970 = "Sporeggar",
-    FACTION_978 = "Kurenaï",
-    FACTION_989 = "Gardiens du Temps",
-    FACTION_990 = "La Balance des sables",
-    FACTION_1011 = "Ville basse",
-    FACTION_1012 = "Ligemort cendrelangue",
-    FACTION_1077 = "Opération Soleil brisé",
-    FACTION_2586 = "Administration commerciale d’Azeroth",
-    FACTION_2587 = "Transports logistiques Durotar",
-    FACTION_2740 = "Kirin Tor",
-    FACTION_2747 = "Terrier des Peau-d’écorce",
-    FACTION_2758 = "Druides et druidesses de la Noctegriffe",
-    FACTION_2765 = "Gardiens d'Hyjal",
-    FACTION_2787 = "Cercle terrestre",
 }) do
     wt.L[key] = value
 end
