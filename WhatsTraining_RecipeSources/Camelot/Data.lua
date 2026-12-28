@@ -941,7 +941,7 @@ s[920]={kind="object",id=506307,name="Legashi Cauldron",places={{area=16,map=144
 s[921]={kind="npc",id=235906,name="Elder Bramblesnap",places={{area=16,map=1447,pins={41.67,19.54}}}}
 s[922]={kind="npc",id=2589,name="Syndicate Mercenary",places={{area=45,map=1417,cells={66,86},areaWaypoints={0.325,0.2625}}}}
 s[923]={kind="npc",id=5236,name="Gordunni Shaman",places={{area=357,map=1444,cells={171,172,191,192},areaWaypoints={0.575,0.6375}}}}
-s[924]={kind="npc",id=266901,name="Pexmit",places={{area=616,map=2482,pins={58.8,41.8,59.6,49.2}}}}
+s[924]={kind="npc",id=266901,name="Pexmit",places={{area=616,map=2482,pins={46.8,80.4,46.8,80.6,48.2,33.6,49.2,39.8,56.2,44,58.8,34,58.8,41.8,59.6,49.2}}}}
 s[925]={kind="npc",id=1768,name="Vile Fin Tidehunter",places={{area=130,map=1421,cells={32,33,51,52,71},areaWaypoints={0.625,0.1875}}}}
 s[926]={kind="npc",id=2174,name="Coastal Frenzy",places={{area=148,map=1439,pins={45.17,15.66,46.14,15.61},cells={47,48,67,68,166,186,187,206},areaWaypoints={0.375,0.1875,0.325,0.7125}}}}
 s[927]={kind="npc",id=3725,name="Dark Strand Cultist",places={{area=331,map=1440,cells={66,86},areaWaypoints={0.325,0.2625}}}}
