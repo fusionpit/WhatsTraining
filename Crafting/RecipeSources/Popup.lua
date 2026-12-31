@@ -587,7 +587,10 @@ function RS.Show(row)
         print(string.format(wt.L.RECIPE_SOURCE_LOAD_FAILED, reason and _G["ADDON_" .. reason] or reason or UNKNOWN))
         return
     end
-    if not frame then create() end
+    if not frame then
+        if wt.SetCategoryHeader then C_AddOns.LoadAddOn("Blizzard_ProfessionsTemplates") end
+        create()
+    end
     RS.MapPane.Hide()
     local model = RS.Model.Build(row)
     frame.current = row
