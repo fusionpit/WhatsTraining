@@ -49,8 +49,9 @@ local function isKnown(merchantIndex)
     scan:SetHyperlink(link)
     local lines = scan:NumLines()
     for i = lines, 1, -1 do
+        -- a tooltip line can have no left text (GetText returns nil)
         local text =
-            _G['WTWarlockTomeScanningTooltipTextLeft' .. i]:GetText()
+            _G['WTWarlockTomeScanningTooltipTextLeft' .. i]:GetText() or ''
         -- the "Requires Level x" line is above the "Already Known" line
         -- we can stop searching when we hit it
         if (string.match(text, requiresLevelPattern)) then
