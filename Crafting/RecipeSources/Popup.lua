@@ -1,4 +1,4 @@
-local _, wt = ...
+local addonName, wt = ...
 local RS = wt.RecipeSources
 local colors, fonts = RS.Style.colors, RS.Style.fonts
 local classic = RS.Style.classic
@@ -588,7 +588,15 @@ function RS.Show(row)
         return
     end
     if not frame then
-        if wt.SetCategoryHeader then C_AddOns.LoadAddOn("Blizzard_ProfessionsTemplates") end
+        if wt.SetCategoryHeader then
+            local addon = "Blizzard_ProfessionsTemplates"
+            loaded, reason = C_AddOns.LoadAddOn(addon)
+            if not loaded then
+                local detail = reason and _G["ADDON_" .. reason] or reason or UNKNOWN
+                print("[" .. addonName .. "] " .. string.format(ADDON_LOAD_FAILED, addon, detail))
+                return
+            end
+        end
         create()
     end
     RS.MapPane.Hide()

@@ -51,6 +51,7 @@ read_globals = {
     "strtrim",
     "UnitName",
     "UNKNOWN",
+    "ADDON_LOAD_FAILED",
     "FauxScrollFrame_Update",
     "FauxScrollFrame_GetOffset",
     "FauxScrollFrame_OnVerticalScroll",
