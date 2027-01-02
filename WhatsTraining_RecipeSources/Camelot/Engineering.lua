@@ -126,7 +126,7 @@ r[19831]={drops={{category="world",levels={49,60}}}}
 r[19833]={drops={{category="specific",sources={818}}}}
 r[21940]={drops={{category="container",sources={844}}}}
 r[22704]={acquisition={world_object={{source=849,instance=230,skillLine=202,skill=300}}},other={"world_object"}}
-r[22797]={drops={{category="specific",sources={852}}}}
+r[22797]={drops={{category="specific",instance=3052,sources={852}}}}
 r[23066]={vendors={812}}
 r[23067]={vendors={863,513}}
 r[23068]={vendors={864,865}}
@@ -189,11 +189,11 @@ r[1266940]={vendors={1275,1276}}
 r[1286792]={vendors={567,566},quests={{name="Gizmo for Warug",level=30,alternatives={{areas={405},starts={1291},ends={1291},id=1371}}}}}
 r[1286796]={vendors={567,566},quests={{name="Gizmo for Warug",level=30,alternatives={{areas={405},starts={1291},ends={1291},id=1371}}}}}
 r[1293088]={drops={{category="boss",area=721,instance=90,sources={1067}}}}
-r[1293849]={quests={{name="Choice Ammunition",level=60,alternatives={{areas={616},starts={911},ends={911},id=96414}}}}}
-r[1293850]={quests={{name="Choice Ammunition",level=60,alternatives={{areas={616},starts={911},ends={911},id=96414}}}}}
+r[1293849]={quests={{level=60,alternatives={{areas={616},starts={911},ends={911},id=96414}}}}}
+r[1293850]={quests={{level=60,alternatives={{areas={616},starts={911},ends={911},id=96414}}}}}
 r[1302161]={drops={{category="specific",sources={1299}}},quests={{name="Harvesting the Harvesters",level=8,alternatives={{areas={40},sides={"Alliance"},starts={1300},ends={1300},id=92911}}}}}
-r[1306546]={drops={{category="specific",sources={852,853,855,1304,1318,1315}}}}
-r[1306547]={drops={{category="specific",sources={1313}}}}
+r[1306546]={drops={{category="specific",instance=3052,sources={852,853,855,1304,1325,1322}}}}
+r[1306547]={drops={{category="specific",instance=3052,sources={1320}}}}
 r[1308178]={vendors={1275,1276}}
 r[1308179]={vendors={1275,1276}}
 r[1308180]={vendors={1275,1276}}
@@ -201,7 +201,7 @@ r[1308183]={vendors={1275,1276}}
 r[1308184]={vendors={1275,1276}}
 r[1308185]={vendors={1275,1276}}
 r[1308186]={vendors={1275,1276}}
-r[1317270]={drops={{category="specific",sources={1319}}}}
+r[1317270]={drops={{category="specific",sources={1326}}}}
 end fill() end
 do local function fill()
 r[1317958]={vendors={1275,1276}}

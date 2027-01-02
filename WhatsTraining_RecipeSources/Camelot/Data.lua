@@ -1337,17 +1337,24 @@ s[1308]={kind="npc",id=266590,name="Deepscar Yeti",places={{area=16871}}}
 s[1309]={kind="npc",id=267527,name="Blackmaw Totemic",places={{area=16871}}}
 s[1310]={kind="npc",id=266598,name="Deepscar Brute",places={{area=16871}}}
 s[1311]={kind="npc",id=263298,name="Dryad",places={{area=16597}}}
-s[1312]={kind="npc",id=260433,name="Fungal Abomination",places={{area=16871}}}
-s[1313]={kind="npc",id=260151,name="Hoarfrost Revenant",places={{area=16871}}}
-s[1314]={kind="npc",id=267535,name="Blackmaw Ursa",places={{area=16871}}}
-s[1315]={kind="npc",id=271405,name="Legashi Spiritcaller",places={{area=16871}}}
-s[1316]={kind="npc",id=260455,name="Doomed Naturalist",places={{area=16871}}}
-s[1317]={kind="npc",id=271418,name="Fel Imp",places={{area=16871}}}
-s[1318]={kind="npc",id=267533,name="Blackmaw Warrior",places={{area=16871}}}
-s[1319]={kind="npc",id=2287,name="Crushridge Warmonger",places={{area=36,map=1416,cells={127,146,147,148},areaWaypoints={0.375,0.5625}}}}
-s[1320]={kind="npc",id=249229,name="Felguard Sentinel",places={{area=616,map=2482,cells={69,70,71,72,88,89,90,91,92,109,110,111,112,113,131},areaWaypoints={0.575,0.3375}}}}
-s[1321]={kind="npc",id=252457,name="Mazzogore",places={{area=616,map=2482,cells={90,109,110},areaWaypoints={0.525,0.4125}}}}
-s[1322]={kind="object",id=694054,name="Recipe: Raw Plated Armorfish",places={{area=41,map=1430,pins={52.4,34.5,52.5,34.3,52.5,34.5}}}}
+s[1312]={kind="npc",id=265272,name="Blackthorne Ranger",places={{area=16597}}}
+s[1313]={kind="npc",id=266586,name="Deepfrost Weaver",places={{area=16871}}}
+s[1314]={kind="npc",id=266749,name="Ice Elemental",places={{area=16871}}}
+s[1315]={kind="npc",id=267531,name="Blackmaw Defender",places={{area=16871}}}
+s[1316]={kind="npc",id=267968,name="Vor'danaar Sentinel",places={{area=16871}}}
+s[1317]={kind="npc",id=256477,name="Druid of the Talon",places={{area=16597}}}
+s[1318]={kind="npc",id=256506,name="Blackthorne Ranger",places={{area=16597}}}
+s[1319]={kind="npc",id=260433,name="Fungal Abomination",places={{area=16871}}}
+s[1320]={kind="npc",id=260151,name="Hoarfrost Revenant",places={{area=16871}}}
+s[1321]={kind="npc",id=267535,name="Blackmaw Ursa",places={{area=16871}}}
+s[1322]={kind="npc",id=271405,name="Legashi Spiritcaller",places={{area=16871}}}
+s[1323]={kind="npc",id=260455,name="Doomed Naturalist",places={{area=16871}}}
+s[1324]={kind="npc",id=271418,name="Fel Imp",places={{area=16871}}}
+s[1325]={kind="npc",id=267533,name="Blackmaw Warrior",places={{area=16871}}}
+s[1326]={kind="npc",id=2287,name="Crushridge Warmonger",places={{area=36,map=1416,cells={127,146,147,148},areaWaypoints={0.375,0.5625}}}}
+s[1327]={kind="npc",id=249229,name="Felguard Sentinel",places={{area=616,map=2482,cells={69,70,71,72,88,89,90,91,92,109,110,111,112,113,131},areaWaypoints={0.575,0.3375}}}}
+s[1328]={kind="npc",id=252457,name="Mazzogore",places={{area=616,map=2482,cells={90,109,110},areaWaypoints={0.525,0.4125}}}}
+s[1329]={kind="object",id=694054,name="Recipe: Raw Plated Armorfish",places={{area=41,map=1430,pins={52.4,34.5,52.5,34.3,52.5,34.5}}}}
 end fill() end
 WhatsTraining_RecipeSourcesData = { sources = s, recipes = {} }
 WhatsTraining_RecipeSourcesData.itemNames = {[10644]="Recipe: Goblin Rocket Fuel",[10713]="Plans: Inlaid Mithril Cylinder"}

@@ -199,7 +199,7 @@ r[20876]={vendors={836}}
 r[20890]={vendors={836}}
 r[20897]={vendors={836}}
 r[21913]={drops={{category="specific",sources={843}},{category="container",sources={844}}}}
-r[22757]={drops={{category="specific",sources={851,856}}}}
+r[22757]={drops={{category="specific",instance=2981,sources={851}},{category="specific",sources={856}}}}
 r[23632]={vendors={678,679,680}}
 r[23633]={vendors={678,679,680}}
 end fill() end
@@ -390,13 +390,13 @@ r[1301527]={vendors={1297}}
 r[1301534]={vendors={1298}}
 r[1301535]={vendors={1298}}
 r[1302598]={quests={{name="The Quarry's Smith",level=7,alternatives={{areas={1},sides={"Alliance"},starts={1301},ends={1301},id=95217}}},{name="This Is Spinal Axe",level=6,alternatives={{areas={1637},sides={"Horde"},starts={176},ends={176},id=96874}}}}}
-r[1306533]={drops={{category="specific",sources={852,1312}}}}
-r[1306534]={drops={{category="specific",sources={851,852,1310}}}}
-r[1306535]={drops={{category="specific",sources={852,1307}}}}
-r[1306536]={drops={{category="specific",sources={851,1313,852,853,1310,1314}}}}
-r[1306537]={drops={{category="specific",sources={851,852,1302}}}}
-r[1306538]={drops={{category="specific",sources={852,1314,1315}}}}
-r[1306539]={drops={{category="specific",sources={852,853}}}}
+r[1306533]={drops={{category="specific",instance=3052,sources={852,1319}}}}
+r[1306534]={drops={{category="specific",instance=2981,sources={851}},{category="specific",instance=3052,sources={852,1310}}}}
+r[1306535]={drops={{category="specific",instance=3052,sources={852,1307}}}}
+r[1306536]={drops={{category="specific",instance=2981,sources={851}},{category="specific",instance=3052,sources={1320,852,853,1310,1321}}}}
+r[1306537]={drops={{category="specific",instance=2981,sources={851,1302}},{category="specific",instance=3052,sources={852}}}}
+r[1306538]={drops={{category="specific",instance=3052,sources={852,1321,1322}}}}
+r[1306539]={drops={{category="specific",instance=3052,sources={852,853}}}}
 r[1317962]={vendors={1073,1074}}
 r[1317963]={vendors={1073,1074}}
 r[1317964]={vendors={1073,1074}}

@@ -388,10 +388,10 @@ r[1301532]={vendors={1297}}
 r[1301533]={vendors={1297}}
 r[1301540]={vendors={1298}}
 r[1301541]={vendors={1298}}
-r[1306540]={drops={{category="specific",sources={852,1302}}}}
-r[1306541]={drops={{category="specific",sources={851,852,1310,1315}}}}
-r[1306542]={drops={{category="specific",sources={851,852,1316,1317}}}}
-r[1306543]={drops={{category="specific",sources={851,852}}}}
-r[1306544]={drops={{category="specific",sources={851,1310}}}}
-r[1306545]={drops={{category="specific",sources={1315}}}}
+r[1306540]={drops={{category="specific",instance=2981,sources={1302}},{category="specific",instance=3052,sources={852}}}}
+r[1306541]={drops={{category="specific",instance=2981,sources={851}},{category="specific",instance=3052,sources={852,1310,1322}}}}
+r[1306542]={drops={{category="specific",instance=2981,sources={851}},{category="specific",instance=3052,sources={852,1323}},{category="specific",sources={1324}}}}
+r[1306543]={drops={{category="specific",instance=2981,sources={851}},{category="specific",instance=3052,sources={852}}}}
+r[1306544]={drops={{category="specific",instance=2981,sources={851}},{category="specific",instance=3052,sources={852,1310}}}}
+r[1306545]={drops={{category="specific",instance=3052,sources={1322}}}}
 end fill() end

@@ -460,11 +460,11 @@ r[1301537]={vendors={1298}}
 r[1301538]={vendors={1298}}
 r[1301539]={vendors={1298}}
 r[1302604]={vendors={509},quests={{name="Beasts of Thunder Ridge",level=6,alternatives={{areas={1637},sides={"Horde"},starts={18},ends={18},id=96875}}}}}
-r[1306526]={drops={{category="specific",sources={852,1302}}}}
-r[1306527]={drops={{category="specific",sources={1303,852}}}}
-r[1306528]={drops={{category="specific",sources={852,855,1307}}}}
-r[1306529]={drops={{category="specific",sources={852,1308,1309}}}}
-r[1306530]={drops={{category="specific",sources={851,852,1310,1306}}}}
-r[1306531]={drops={{category="specific",sources={851,852,1311,1302,1310}}}}
-r[1306532]={drops={{category="zone",area=16871}}}
+r[1306526]={drops={{category="specific",instance=2981,sources={1302}},{category="specific",instance=3052,sources={852,853}}}}
+r[1306527]={drops={{category="specific",instance=3052,sources={852}},{category="specific",sources={1303}}}}
+r[1306528]={drops={{category="specific",instance=3052,sources={852,855,1307}}}}
+r[1306529]={drops={{category="specific",instance=3052,sources={852,1308,1309}}}}
+r[1306530]={drops={{category="specific",instance=2981,sources={851}},{category="specific",instance=3052,sources={852,1310,1306}}}}
+r[1306531]={drops={{category="specific",instance=2981,sources={851,1302}},{category="specific",instance=3052,sources={852,1310}},{category="specific",sources={1311}}}}
+r[1306532]={drops={{category="specific",instance=2981,sources={851,1302,1312}},{category="specific",instance=3052,sources={852,853,1313,855,1314,1315,1316}},{category="specific",sources={1317,1303,1318}}}}
 end fill() end

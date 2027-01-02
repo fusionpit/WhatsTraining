@@ -99,7 +99,7 @@ r[17636]={drops={{category="specific",area=2017,instance=329,sources={748}}},ven
 r[17637]={drops={{category="boss",area=2057,instance=289,sources={749}}},vendors={746}}
 r[17638]={drops={{category="boss",instance=229,sources={750}}},vendors={746}}
 r[21923]={drops={{category="container",sources={844}}}}
-r[22732]={drops={{category="specific",sources={851,852,853,854}}}}
+r[22732]={drops={{category="specific",instance=2981,sources={851}},{category="specific",instance=3052,sources={852,853}},{category="specific",sources={854}}}}
 end fill() end
 do local function fill()
 r[22808]={trainers={35,45,47,52,58,62,63}}
@@ -170,9 +170,9 @@ r[1251753]={vendors={559},quests={{name="Gettin' Buzzed",level=45,alternatives={
 r[1263005]={drops={{category="boss",area=16611,instance=2999,sources={1265}}}}
 r[1263078]={drops={{category="boss",area=2057,instance=289,sources={749}}}}
 r[1277779]={quests={{name="Letter of Recommendation: Alchemy",level=60,alternatives={{startItems={1289},id=95356}}}}}
-r[1293559]={quests={{name="A Useful Concoction",level=60,alternatives={{areas={616},starts={911},ends={911},id=96404}}}}}
-r[1293560]={quests={{name="A Useful Concoction",level=60,alternatives={{areas={616},starts={911},ends={911},id=96404}}}}}
-r[1293561]={quests={{name="A Useful Concoction",level=60,alternatives={{areas={616},starts={911},ends={911},id=96404}}}}}
-r[1293562]={quests={{name="A Useful Concoction",level=60,alternatives={{areas={616},starts={911},ends={911},id=96404}}}}}
-r[1317279]={drops={{category="specific",sources={1320,1321}}}}
+r[1293559]={quests={{level=60,alternatives={{areas={616},starts={911},ends={911},id=96404}}}}}
+r[1293560]={quests={{level=60,alternatives={{areas={616},starts={911},ends={911},id=96404}}}}}
+r[1293561]={quests={{level=60,alternatives={{areas={616},starts={911},ends={911},id=96404}}}}}
+r[1293562]={quests={{level=60,alternatives={{areas={616},starts={911},ends={911},id=96404}}}}}
+r[1317279]={drops={{category="specific",sources={1327,1328}}}}
 end fill() end

@@ -126,8 +126,8 @@ r[20035]={drops={{category="specific",area=2057,instance=289,sources={687}}}}
 r[20036]={drops={{category="specific",area=2017,instance=329,sources={715}}}}
 r[20051]={vendors={761}}
 r[21931]={drops={{category="container",sources={844}}}}
-r[22749]={drops={{category="specific",sources={851,855}}}}
-r[22750]={drops={{category="specific",sources={851,852}}}}
+r[22749]={drops={{category="specific",instance=2981,sources={851}},{category="specific",instance=3052,sources={855}}}}
+r[22750]={drops={{category="specific",instance=2981,sources={851}},{category="specific",instance=3052,sources={852}}}}
 r[23799]={vendors={836}}
 r[23800]={vendors={110}}
 r[23801]={vendors={678,679,680}}
@@ -144,13 +144,13 @@ r[25128]={vendors={836,417}}
 r[27837]={vendors={110}}
 r[1213622]={vendors={909,910}}
 r[1213626]={vendors={909,910}}
-r[1219577]={quests={{name="Dust to Dust",level=60,alternatives={{areas={616},starts={911},ends={911},id=96422}}}}}
-r[1219578]={quests={{name="Dust to Dust",level=60,alternatives={{areas={616},starts={911},ends={911},id=96422}}}}}
+r[1219577]={quests={{level=60,alternatives={{areas={616},starts={911},ends={911},id=96422}}}}}
+r[1219578]={quests={{level=60,alternatives={{areas={616},starts={911},ends={911},id=96422}}}}}
 r[1219579]={vendors={909,910}}
 r[1219580]={vendors={909,910}}
-r[1219581]={quests={{name="Dust to Dust",level=60,alternatives={{areas={616},starts={911},ends={911},id=96422}}}}}
+r[1219581]={quests={{level=60,alternatives={{areas={616},starts={911},ends={911},id=96422}}}}}
 r[1219587]={vendors={909,910}}
-r[1220623]={quests={{name="Dust to Dust",level=60,alternatives={{areas={616},starts={911},ends={911},id=96422}}}}}
+r[1220623]={quests={{level=60,alternatives={{areas={616},starts={911},ends={911},id=96422}}}}}
 r[1220624]={vendors={909,910}}
 r[1230643]={trainers={386,387,388,403,389,390,391,392,393,404,405,406,407,408,394,395,397,398,399,400,401,402},quests={{name="Camping 101: Enchanting",level=4,alternatives={{areas={1537,1},sides={"Alliance"},starts={404,912},ends={404},id=96059},{areas={14},sides={"Horde"},starts={913},ends={405},id=97901},{areas={12},sides={"Alliance"},starts={914},ends={407,395},id=97917},{areas={215},sides={"Horde"},starts={915},ends={394},id=97929},{areas={141},sides={"Alliance"},starts={916},ends={403},id=97940},{areas={85},sides={"Horde"},starts={917},ends={392},id=97953},{areas={16593},sides={"Horde"},starts={918},ends={400},id=98284},{areas={16593},sides={"Alliance"},starts={918},ends={400},id=98286}}}}}
 r[1248458]={drops={{category="specific",sources={925,926}}}}
@@ -209,11 +209,11 @@ r[1249154]={vendors={909,910}}
 r[1263056]={drops={{category="boss",area=16544,instance=2959,sources={1267}},{category="boss",area=491,instance=47,sources={1055}}}}
 r[1263082]={drops={{category="boss",instance=3001,sources={1273}}}}
 r[1294054]={vendors={745}}
-r[1306520]={drops={{category="specific",sources={852,1302}}}}
-r[1306521]={drops={{category="specific",sources={1303,852}}}}
-r[1306522]={drops={{category="specific",sources={851,852,1304}}}}
-r[1306523]={drops={{category="specific",sources={852,853,1305}}}}
-r[1306524]={drops={{category="specific",sources={1302,1306}}}}
-r[1306525]={drops={{category="specific",sources={851,852}}}}
+r[1306520]={drops={{category="specific",instance=2981,sources={1302}},{category="specific",instance=3052,sources={852}}}}
+r[1306521]={drops={{category="specific",instance=3052,sources={852}},{category="specific",sources={1303}}}}
+r[1306522]={drops={{category="specific",instance=2981,sources={851}},{category="specific",instance=3052,sources={852,1304}}}}
+r[1306523]={drops={{category="specific",instance=3052,sources={852,853,1305}}}}
+r[1306524]={drops={{category="specific",instance=2981,sources={1302}},{category="specific",instance=3052,sources={852,1306}}}}
+r[1306525]={drops={{category="specific",instance=2981,sources={851}},{category="specific",instance=3052,sources={852}}}}
 r[1328948]={vendors={909,910}}
 end fill() end

@@ -121,5 +121,5 @@ r[1291341]={drops={{category="boss",instance=3039,sources={1292}}}}
 r[1294014]={vendors={745}}
 r[1295805]={vendors={891},quests={{name="A Taste of the Sea",level=36,alternatives={{areas={16591},starts={891},ends={891},id=95121}}}}}
 r[1295834]={vendors={1293,1172},quests={{name="Paletusk Harvesting",level=38,alternatives={{areas={16591},sides={"Horde"},starts={1293},ends={1293},id=95162}}}}}
-r[1319313]={drops={{category="object",sources={1322}}}}
+r[1319313]={drops={{category="object",sources={1329}}}}
 end fill() end
