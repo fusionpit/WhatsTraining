@@ -1,3 +1,7 @@
+* 12.2.0
+    - Update recipe data
+    - Fix various issues
+
 * 12.1.1
     - Fix some windows not being closeable in combat
     - Updated Simplified Chinese (zhCN) localization (Thanks to Loukky on GitHub!)
